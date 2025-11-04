@@ -33,7 +33,7 @@ class ProblemData:
 
 def load_problem_from_file(path: str) -> ProblemData:
     """Lit un fichier JSON et retourne un ProblemData (mêmes champs que le notebook)."""
-    with open(path, "r", encoding="utf-8") as f:
+    with open("../donnees/" + path, "r", encoding="utf-8") as f:
         raw = json.load(f)
 
     region_caps_list: List[RegionCap] = []

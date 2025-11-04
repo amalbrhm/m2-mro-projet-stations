@@ -1,0 +1,4 @@
+pycsp3
+matplotlib
+numpy
+toulbar2
