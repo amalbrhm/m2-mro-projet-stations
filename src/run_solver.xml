@@ -326,6 +326,6 @@
     </group>
   </constraints>
   <objectives>
-    <minimize type="nValues"> e[] r[] </minimize>
+    <minimize type="maximum"> e[] r[] </minimize>
   </objectives>
 </instance>

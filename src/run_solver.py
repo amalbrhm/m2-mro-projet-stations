@@ -1,20 +1,35 @@
-import argparse
-from problem_io import load_problem_from_file
-from csp_model import solve_problem
 
-def parse_args():
-    parser = argparse.ArgumentParser(description="Lancer le solveur XCSP3 pour le projet CSP")
-    parser.add_argument("input_json", help="Fichier JSON du problème (format attendu par load_problem_from_file)")
-    parser.add_argument("--objective", "-o", type=int, choices=[1,2,3], default=3, help="Choix de la fonction objectif (1/2/3)")
-    parser.add_argument("--solver", "-s", type=str, default="choco", help="Nom du solveur (passé à pycsp3.solve)")
-    parser.add_argument("--time_limit", "-t", type=int, default=60, help="Limite temporelle en secondes")
-    parser.add_argument("--out", "-f", type=str, default="test", help="Nom du dossier de sortie dans solutions_XCSP")
-    return parser.parse_args()
+
 
 def main():
-    args = parse_args()
-    data = load_problem_from_file(args.input_json)
-    solve_problem(data, i=args.objective, solver_name=args.solver, time_limit=args.time_limit, file_name=args.out)
+    import argparse, os, time
+    from problem_io import load_problem_from_file
+    from csp_model import solve_problem
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("data_path")
+    parser.add_argument("--objective", "-o", type=int, choices=[1, 2, 3], default=3)
+    parser.add_argument("--solver", default="choco")
+    parser.add_argument("--time_limit", type=int, default=60)
+    parser.add_argument("--out", default="run")
+
+    args = parser.parse_args()
+
+    data = load_problem_from_file(args.data_path)
+
+    # nom “propre” du solveur
+    solver_name = (args.solver or "choco").lower()
+
+    # on passe un nom de fichier incluant le solveur pour les XML
+    file_name_for_xml = f"{args.out}_{solver_name}"
+
+    solve_problem(
+        data=data,
+        i=args.objective,
+        solver_name=solver_name,
+        time_limit=args.time_limit,
+        file_name=file_name_for_xml,   # <-- important : suffixe solveur
+    )
 
 if __name__ == "__main__":
     main()
