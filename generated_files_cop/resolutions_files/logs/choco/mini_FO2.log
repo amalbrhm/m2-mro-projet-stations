@@ -1,0 +1,18 @@
+=== CMD ===
+java -jar C:\solveurs\choco\choco-parsers-4.10.15-beta.jar C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_files_cop\XML_files\mini\instance_FO2.xml -limit=600000
+
+=== STDOUT ===
+[C:\Users\AMAL\Desktop\M2 IA\ModÃ©lisation\projetCSP\generated_files_cop\XML_files\mini\instance_FO2.xml, -limit=600000]
+c Choco 231113
+o 196 0.0
+s OPTIMUM FOUND
+v <instantiation id='sol1' type='solution' cost='196' >
+v 	<list>e[0] e[1] e[2] r[0] r[1] r[2] </list>
+v 	<values>154 196 56 14 56 196 </values>
+v </instantiation>
+d FOUND SOLUTIONS 1
+
+
+
+=== STDERR ===
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8

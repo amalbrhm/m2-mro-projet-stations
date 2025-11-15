@@ -1,0 +1,68 @@
+=== CMD ===
+java -jar C:\solveurs\ace\ACE-2.5.jar C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_files_cop\XML_files\mini\instance_FO1.xml -t=600000
+
+=== STDOUT ===
+
+[93mACE v2.5 [0m
+
+  [94minstance[0m
+    name:instance_FO1
+    args:C:\Users\AMAL\Desktop\M2 IA\ModÃ©lisation\projetCSP\generated_files_cop\XML_files\mini\instance_FO1.xml -t=600000
+
+ [33m...Loading[0m variables
+
+ [33m...Loading[0m constraints
+
+  [94mdomains[0m
+    types:1  values:84  sizes:[14:6]
+  [94mvariables[0m
+    count:6  arrays:[e:3,r:3]  degrees:[7:4,8:2]
+  [94mconstraints[0m
+    count:17  specific:17  groups:4  arities:[2:14,4:1,6:2]
+    distribution:[Dist2EQ:3,Dist2GE:8,NValuesCstGE:1,NValuesCstLE:3,Sub2EQ:2]
+    wck:0.20  cpu:0.75  mem:13M830
+  [94mobjective[0m
+    way:min  type:NValuesCstLE  arity:6  bounds:1..6
+
+ [33m...Building[0m solver
+
+  [94msolver[0m
+    guaranteedAC:false
+    wck:0.24  cpu:0.765  mem:18M993
+
+  [94mpreprocessing[0m
+    effs:4  values:48  removedByAC:36  unsat:false
+    cpu:0.781  mem:18M993
+
+  [94msearch[0m
+[92mo 4[0m   0.24  ham=0 (0 0 0 0)  opth=0
+    run1  dpts:0..2  effs:101  fails:5  wrgs:9  wck:0.00  sols:1  bounds:1..3
+
+  [94mglobal[0m
+    effs:101
+    stop:FULL_EXPLORATION  wrgs:9  bound:4  boundWck:0,238  sols:1  sol1Cpu:0,781
+    wck:0.25  cpu:0.781  mem:19M884
+
+
+  Solution 1 in JSON format:
+   {
+    e: [14, 56, 196],
+    r: [154, 196, 56]
+   }
+
+[92ms OPTIMUM FOUND[0m
+[92m
+v[0m  <instantiation id='sol1' type='solution' cost='4'> <list> e[] r[] </list> <values> 14 56 196   154 196 56 </values> </instantiation>
+[92m
+d WRONG DECISIONS[0m  9
+[92md FOUND SOLUTIONS[0m  1
+[92md BOUND[0m  4
+[92md WCK FIRST[0m 0.24 (4)
+[92md WCK LAST[0m  0.24 (4)
+[92md COMPLETE EXPLORATION[0m
+
+c real time : 0.796
+
+
+=== STDERR ===
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8

@@ -1,40 +1,110 @@
-# TODO : Rajoutez vos noms
+# Projet CSP - Génération d'images avec DCGAN
 
-Groupe 20 :
- 
--Amal BOURAHMA
+**Groupe 20:**
+- Amal BOURAHMA
 
-Migration Notebook -> Script
-- dcgans_mnist_start.py : script autonome pour entraîner un DCGAN fully-connected sur MNIST.
-Usage :
-1. Installer dépendances : pip install torch torchvision matplotlib pycsp3
-2. Lancer : python dcgans_mnist_start.py --epochs 10 --batch-size 64 --out_dir ./outputs
-Les modèles et images d'exemple seront sauvegardés dans --out_dir.
+## 📋 Description du Rapport
 
-Ouvrir le projet dans VS Code
-- Ouvrez VS Code et faites "File > Open Folder" sur le dossier `c:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP`.
-- Installez les extensions recommandées : "Python" (Microsoft), "Jupyter" (Microsoft).
-- Créez un environnement virtuel :
-  - Windows (PowerShell) : python -m venv .venv ; .\.venv\Scripts\Activate.ps1
-  - Windows (cmd) : python -m venv .venv ; .\.venv\Scripts\activate
-- Installez les dépendances : pip install -r requirements.txt
-  (si vous n'avez pas de requirements.txt : pip install torch torchvision matplotlib pycsp3)
-- Pour lancer le notebook : ouvrez `projetCSP (1).ipynb` dans l'éditeur Jupyter de VS Code et utilisez les boutons "Run" pour exécuter les cellules.
-- Pour exécuter le script : ouvrez un terminal intégré (Ctrl+`) et lancez :
-  python dcgans_mnist_start.py --epochs 10 --batch-size 64 --out_dir ./outputs
+Ce projet implémente un **Deep Convolutional Generative Adversarial Network (DCGAN)** pour la génération d'images sur le dataset MNIST. 
 
-Données dans le projet
-- Emplacements possibles des données (à la racine du projet) :
-  - donnees.tar.gz         (archive contenant les dossiers ci-dessous)
-  - donnees_cop/           (données COP extraites)
-  - donnees_wcsp/          (données WCSP extraites)
-- Le notebook `projetCSP (1).ipynb` contient une cellule (au début) qui détecte automatiquement la racine du projet et :
-  - extrait `donnees.tar.gz` si présent,
-  - ou liste les dossiers `donnees_cop` / `donnees_wcsp` s'ils existent.
-- Exemple : placez `donnees.tar.gz` ou les dossiers `donnees_cop`/`donnees_wcsp` dans :
-  `c:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP`
-  puis ouvrez le notebook dans VS Code et exécutez la première cellule.
+Le rapport couvre :
+- Architecture et concepts des GANs/DCGANs
+- Processus d'entraînement du discriminateur et générateur
+- Résultats et images générées
+- Analyse comparative avec différentes configurations (epochs, batch-size, etc.)
 
-Conseils pour config VS Code (optionnel)
-- Vous pouvez ajouter un dossier `.vscode` localement et y créer `launch.json` / `tasks.json` pour automatiser exécution/debug.
-- Activez l'interpréteur Python de l'extension (coin inférieur droit) sur `.venv`.
+Les modèles entraînés et images d'exemple sont sauvegardés dans le dossier `./outputs`.
+
+## 📦 Installation
+
+### Prérequis
+- Python 3.8+
+- pip
+
+### Dépendances Obligatoires
+
+```bash
+pip install torch torchvision matplotlib pycsp3
+```
+
+Ou installer depuis `requirements.txt` :
+```bash
+pip install -r requirements.txt
+```
+
+### Configuration VS Code (Optionnel mais Recommandé)
+
+1. **Ouvrir le projet:**
+   - File > Open Folder > `c:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP`
+
+2. **Installer les extensions:**
+   - Python (Microsoft)
+   - Jupyter (Microsoft)
+
+3. **Créer un environnement virtuel:**
+   
+   **Windows (PowerShell):**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   
+   **Windows (cmd):**
+   ```cmd
+   python -m venv .venv
+   .\.venv\Scripts\activate
+   ```
+
+4. **Installer les dépendances:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. **Sélectionner l'interpréteur Python:**
+   - Coin inférieur droit de VS Code > sélectionner `.venv`
+
+## 🚀 Usage
+
+### Option 1 : Exécuter le Script Python
+
+```bash
+python dcgans_mnist_start.py --epochs 10 --batch-size 64 --out_dir ./outputs
+```
+
+**Paramètres:**
+- `--epochs` : nombre d'epochs d'entraînement (défaut: 10)
+- `--batch-size` : taille des batches (défaut: 64)
+- `--out_dir` : dossier de sortie pour modèles et images (défaut: ./outputs)
+
+### Option 2 : Exécuter le Notebook Jupyter
+
+1. Ouvrir `projetCSP (1).ipynb` dans VS Code
+2. Utiliser les boutons "Run" pour exécuter les cellules
+3. Les résultats s'affichent directement dans l'interface Jupyter
+
+### Terminal intégré VS Code
+```bash
+Ctrl + `  # Ouvre le terminal
+python dcgans_mnist_start.py --epochs 10 --batch-size 64 --out_dir ./outputs
+```
+
+## 📂 Structure des Données
+
+Les données MNIST peuvent être placées à la racine du projet :
+
+- `donnees.tar.gz` - Archive compressée des données
+- `donnees_cop/` - Dossier données COP extraites
+- `donnees_wcsp/` - Dossier données WCSP extraites
+
+**Le notebook détecte automatiquement :**
+- Extrait `donnees.tar.gz` s'il est présent
+- Ou utilise les dossiers `donnees_cop` / `donnees_wcsp` s'ils existent
+
+Exemple : placez les données dans `c:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP` et exécutez la première cellule du notebook.
+
+## 📁 Fichiers du Projet
+
+- `dcgans_mnist_start.py` - Script autonome pour entraîner le DCGAN
+- `projetCSP (1).ipynb` - Notebook Jupyter complet
+- `requirements.txt` - Dépendances Python
+- `./outputs/` - Dossier de sortie (modèles et images générées)

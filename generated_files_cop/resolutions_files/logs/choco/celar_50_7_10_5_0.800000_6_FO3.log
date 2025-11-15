@@ -1,0 +1,21 @@
+=== CMD ===
+java -jar C:\solveurs\choco\choco-parsers-4.10.15-beta.jar C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_files_cop\XML_files\celar_50_7_10_5_0.800000_6\instance_FO3.xml -limit=600000
+
+=== STDOUT ===
+[C:\Users\AMAL\Desktop\M2 IA\ModÃ©lisation\projetCSP\generated_files_cop\XML_files\celar_50_7_10_5_0.800000_6\instance_FO3.xml, -limit=600000]
+c Choco 231113
+o 434 7.2
+o 420 7.2
+o 378 7.3
+o 364 7.3
+s OPTIMUM FOUND
+v <instantiation id='sol4' type='solution' cost='364' >
+v 	<list>e[0] e[1] e[2] e[3] e[4] e[5] e[6] e[7] e[8] e[9] e[10] e[11] e[12] e[13] e[14] e[15] e[16] e[17] e[18] e[19] e[20] e[21] e[22] e[23] e[24] e[25] e[26] e[27] e[28] e[29] e[30] e[31] e[32] e[33] e[34] e[35] e[36] e[37] e[38] e[39] e[40] e[41] e[42] e[43] e[44] e[45] e[46] e[47] e[48] e[49] r[0] r[1] r[2] r[3] r[4] r[5] r[6] r[7] r[8] r[9] r[10] r[11] r[12] r[13] r[14] r[15] r[16] r[17] r[18] r[19] r[20] r[21] r[22] r[23] r[24] r[25] r[26] r[27] r[28] r[29] r[30] r[31] r[32] r[33] r[34] r[35] r[36] r[37] r[38] r[39] r[40] r[41] r[42] r[43] r[44] r[45] r[46] r[47] r[48] r[49] aux_gb[0] aux_gb[1] </list>
+v 	<values>378 280 378 56 56 280 280 336 14 56 112 112 112 70 14 280 336 336 14 322 14 280 112 280 56 364 14 70 70 336 280 14 336 70 14 378 322 70 378 14 56 280 14 56 322 56 112 280 280 70 112 14 112 322 322 14 14 70 280 322 378 378 378 336 280 14 70 70 280 56 280 14 378 14 322 98 280 336 336 70 14 280 70 336 280 112 56 336 112 280 322 14 280 322 56 322 378 14 14 336 378 14 </values>
+v </instantiation>
+d FOUND SOLUTIONS 4
+
+
+
+=== STDERR ===
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8

@@ -5,12 +5,15 @@
 - automatiser et stocker les sorties avec choco                     etat: DONE
 - automatiser génération XCSP                                       etat: DONE
 - calculer les 2 comparaisons                                       etat: 
-- resolver les fichiers 150                                         etat:
-- resolver les fichiers 250                                         etat:
-- resolver les fichiers 500                                         etat:
+- resolver les fichiers 150                                         etat: DONE
+- resolver les fichiers 250                                         etat: DONE
+- resolver les fichiers 500 & 50                                    etat: DONE
 - rajouter le temps d'execution pour voir si les optim est fiable   etat: DONE ( y avait un bug dans la lecture des logs sortie )
 - inclure dans le rapport les caractéristiques de l'ordi            etat: 
-- mail au prof pour lui demander sur le temps d'exécution           etat: 
+- mail au prof pour lui demander sur le temps d'exécution           etat: pas besoin
+- ajouter commentaires                                              etat:
+- ajouter usage readme                                              etat:
+- ajouter modification de lien                                      etat:
 
 # depuis projetCSP\src
  # java -jar choco-parsers-4.10.15-beta.jar  ..\run_solver_XMLs\generated_files\cop\xmls\mini\instance_FO1.xml

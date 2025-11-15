@@ -1,1 +1,121 @@
 instance;fo;solver;status;time_sec;objective;num_solutions;log_path;is_optimal
+celar_500_30_20_5_0.870000_45;FO1;choco;OK;601.514;;0;..\logs\choco\celar_500_30_20_5_0.870000_45_FO1.log;False
+celar_500_30_20_5_0.870000_45;FO1;ace;OK;103.619;8.0;10;..\logs\ace\celar_500_30_20_5_0.870000_45_FO1.log;True
+celar_500_30_20_5_0.870000_45;FO2;choco;OK;601.236;;0;..\logs\choco\celar_500_30_20_5_0.870000_45_FO2.log;False
+celar_500_30_20_5_0.870000_45;FO2;ace;OK;2.0;406.0;5;..\logs\ace\celar_500_30_20_5_0.870000_45_FO2.log;True
+celar_500_30_20_5_0.870000_45;FO3;choco;OK;145.415;392.0;3;..\logs\choco\celar_500_30_20_5_0.870000_45_FO3.log;True
+celar_500_30_20_5_0.870000_45;FO3;ace;OK;31.255;392.0;4;..\logs\ace\celar_500_30_20_5_0.870000_45_FO3.log;True
+celar_500_30_20_5_0.870000_48;FO1;choco;OK;601.321;;0;..\logs\choco\celar_500_30_20_5_0.870000_48_FO1.log;False
+celar_500_30_20_5_0.870000_48;FO1;ace;OK;595.919;8.0;20;..\logs\ace\celar_500_30_20_5_0.870000_48_FO1.log;True
+celar_500_30_20_5_0.870000_48;FO2;choco;OK;362.315;308.0;7;..\logs\choco\celar_500_30_20_5_0.870000_48_FO2.log;True
+celar_500_30_20_5_0.870000_48;FO2;ace;OK;2.068;308.0;8;..\logs\ace\celar_500_30_20_5_0.870000_48_FO2.log;True
+celar_500_30_20_5_0.870000_48;FO3;choco;OK;600.971;294.0;6;..\logs\choco\celar_500_30_20_5_0.870000_48_FO3.log;False
+celar_500_30_20_5_0.870000_48;FO3;ace;OK;26.627;294.0;9;..\logs\ace\celar_500_30_20_5_0.870000_48_FO3.log;True
+celar_50_7_10_5_0.800000_0;FO1;choco;OK;83.258;6.0;2;..\logs\choco\celar_50_7_10_5_0.800000_0_FO1.log;True
+celar_50_7_10_5_0.800000_0;FO1;ace;OK;2.397;6.0;7;..\logs\ace\celar_50_7_10_5_0.800000_0_FO1.log;True
+celar_50_7_10_5_0.800000_0;FO2;choco;OK;3.416;350.0;3;..\logs\choco\celar_50_7_10_5_0.800000_0_FO2.log;True
+celar_50_7_10_5_0.800000_0;FO2;ace;OK;1.087;350.0;4;..\logs\ace\celar_50_7_10_5_0.800000_0_FO2.log;True
+celar_50_7_10_5_0.800000_0;FO3;choco;OK;10.647;336.0;2;..\logs\choco\celar_50_7_10_5_0.800000_0_FO3.log;True
+celar_50_7_10_5_0.800000_0;FO3;ace;OK;1.432;336.0;4;..\logs\ace\celar_50_7_10_5_0.800000_0_FO3.log;True
+celar_50_7_10_5_0.800000_1;FO1;choco;OK;476.005;6.0;2;..\logs\choco\celar_50_7_10_5_0.800000_1_FO1.log;True
+celar_50_7_10_5_0.800000_1;FO1;ace;OK;2.851;6.0;6;..\logs\ace\celar_50_7_10_5_0.800000_1_FO1.log;True
+celar_50_7_10_5_0.800000_1;FO2;choco;OK;6.483;378.0;3;..\logs\choco\celar_50_7_10_5_0.800000_1_FO2.log;True
+celar_50_7_10_5_0.800000_1;FO2;ace;OK;1.12;378.0;2;..\logs\ace\celar_50_7_10_5_0.800000_1_FO2.log;True
+celar_50_7_10_5_0.800000_1;FO3;choco;OK;199.258;364.0;2;..\logs\choco\celar_50_7_10_5_0.800000_1_FO3.log;True
+celar_50_7_10_5_0.800000_1;FO3;ace;OK;7.054;364.0;2;..\logs\ace\celar_50_7_10_5_0.800000_1_FO3.log;True
+celar_50_7_10_5_0.800000_6;FO1;choco;OK;600.593;6.0;1;..\logs\choco\celar_50_7_10_5_0.800000_6_FO1.log;False
+celar_50_7_10_5_0.800000_6;FO1;ace;OK;2.88;6.0;6;..\logs\ace\celar_50_7_10_5_0.800000_6_FO1.log;True
+celar_50_7_10_5_0.800000_6;FO2;choco;OK;3.822;378.0;4;..\logs\choco\celar_50_7_10_5_0.800000_6_FO2.log;True
+celar_50_7_10_5_0.800000_6;FO2;ace;OK;1.018;378.0;4;..\logs\ace\celar_50_7_10_5_0.800000_6_FO2.log;True
+celar_50_7_10_5_0.800000_6;FO3;choco;OK;14.314;364.0;4;..\logs\choco\celar_50_7_10_5_0.800000_6_FO3.log;True
+celar_50_7_10_5_0.800000_6;FO3;ace;OK;1.204;364.0;4;..\logs\ace\celar_50_7_10_5_0.800000_6_FO3.log;True
+celar_50_7_10_5_0.800000_7;FO1;choco;OK;600.616;6.0;2;..\logs\choco\celar_50_7_10_5_0.800000_7_FO1.log;False
+celar_50_7_10_5_0.800000_7;FO1;ace;OK;5.057;6.0;9;..\logs\ace\celar_50_7_10_5_0.800000_7_FO1.log;True
+celar_50_7_10_5_0.800000_7;FO2;choco;OK;10.3;252.0;6;..\logs\choco\celar_50_7_10_5_0.800000_7_FO2.log;True
+celar_50_7_10_5_0.800000_7;FO2;ace;OK;1.075;252.0;5;..\logs\ace\celar_50_7_10_5_0.800000_7_FO2.log;True
+celar_50_7_10_5_0.800000_7;FO3;choco;OK;46.987;238.0;6;..\logs\choco\celar_50_7_10_5_0.800000_7_FO3.log;True
+celar_50_7_10_5_0.800000_7;FO3;ace;OK;1.243;238.0;3;..\logs\ace\celar_50_7_10_5_0.800000_7_FO3.log;True
+celar_50_7_10_5_0.800000_8;FO1;choco;OK;314.034;6.0;2;..\logs\choco\celar_50_7_10_5_0.800000_8_FO1.log;True
+celar_50_7_10_5_0.800000_8;FO1;ace;OK;5.023;6.0;10;..\logs\ace\celar_50_7_10_5_0.800000_8_FO1.log;True
+celar_50_7_10_5_0.800000_8;FO2;choco;OK;2.955;266.0;5;..\logs\choco\celar_50_7_10_5_0.800000_8_FO2.log;True
+celar_50_7_10_5_0.800000_8;FO2;ace;OK;1.03;266.0;6;..\logs\ace\celar_50_7_10_5_0.800000_8_FO2.log;True
+celar_50_7_10_5_0.800000_8;FO3;choco;OK;11.427;252.0;4;..\logs\choco\celar_50_7_10_5_0.800000_8_FO3.log;True
+celar_50_7_10_5_0.800000_8;FO3;ace;OK;1.242;252.0;4;..\logs\ace\celar_50_7_10_5_0.800000_8_FO3.log;True
+mini;FO1;choco;OK;0.612;4.0;1;..\logs\choco\mini_FO1.log;True
+mini;FO1;ace;OK;0.866;4.0;1;..\logs\ace\mini_FO1.log;True
+mini;FO2;choco;OK;0.559;196.0;1;..\logs\choco\mini_FO2.log;True
+mini;FO2;ace;OK;0.867;196.0;1;..\logs\ace\mini_FO2.log;True
+mini;FO3;choco;OK;0.551;182.0;1;..\logs\choco\mini_FO3.log;True
+mini;FO3;ace;OK;0.881;182.0;1;..\logs\ace\mini_FO3.log;True
+celar_150_13_15_5_0.800000_2;FO1;choco;OK;601.023;8.0;2;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_2_FO1.log;False
+celar_150_13_15_5_0.800000_2;FO1;ace;OK;25.135;8.0;9;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_2_FO1.log;True
+celar_150_13_15_5_0.800000_2;FO2;choco;OK;17.476;462.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_2_FO2.log;True
+celar_150_13_15_5_0.800000_2;FO2;ace;OK;1.393;462.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_2_FO2.log;True
+celar_150_13_15_5_0.800000_2;FO3;choco;OK;37.14;448.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_2_FO3.log;True
+celar_150_13_15_5_0.800000_2;FO3;ace;OK;3.019;448.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_2_FO3.log;True
+celar_150_13_15_5_0.800000_26;FO1;choco;OK;600.774;8.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_26_FO1.log;False
+celar_150_13_15_5_0.800000_26;FO1;ace;OK;73.277;8.0;9;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_26_FO1.log;True
+celar_150_13_15_5_0.800000_26;FO2;choco;OK;37.221;364.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_26_FO2.log;True
+celar_150_13_15_5_0.800000_26;FO2;ace;OK;1.37;364.0;5;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_26_FO2.log;True
+celar_150_13_15_5_0.800000_26;FO3;choco;OK;154.859;350.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_26_FO3.log;True
+celar_150_13_15_5_0.800000_26;FO3;ace;OK;4.242;350.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_26_FO3.log;True
+celar_150_13_15_5_0.800000_28;FO1;choco;OK;600.788;8.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_28_FO1.log;False
+celar_150_13_15_5_0.800000_28;FO1;ace;OK;21.759;8.0;11;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_28_FO1.log;True
+celar_150_13_15_5_0.800000_28;FO2;choco;OK;34.77;462.0;5;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_28_FO2.log;True
+celar_150_13_15_5_0.800000_28;FO2;ace;OK;1.372;462.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_28_FO2.log;True
+celar_150_13_15_5_0.800000_28;FO3;choco;OK;36.658;448.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_28_FO3.log;True
+celar_150_13_15_5_0.800000_28;FO3;ace;OK;2.666;448.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_28_FO3.log;True
+celar_150_13_15_5_0.800000_29;FO1;choco;OK;600.788;8.0;1;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_29_FO1.log;False
+celar_150_13_15_5_0.800000_29;FO1;ace;OK;545.666;8.0;11;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_29_FO1.log;True
+celar_150_13_15_5_0.800000_29;FO2;choco;OK;36.39;392.0;5;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_29_FO2.log;True
+celar_150_13_15_5_0.800000_29;FO2;ace;OK;1.874;392.0;8;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_29_FO2.log;True
+celar_150_13_15_5_0.800000_29;FO3;choco;OK;600.917;406.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_29_FO3.log;False
+celar_150_13_15_5_0.800000_29;FO3;ace;OK;11.071;378.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_29_FO3.log;True
+celar_150_13_15_5_0.800000_8;FO1;choco;OK;600.774;8.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_8_FO1.log;False
+celar_150_13_15_5_0.800000_8;FO1;ace;OK;61.307;8.0;17;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_8_FO1.log;True
+celar_150_13_15_5_0.800000_8;FO2;choco;OK;92.998;378.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_8_FO2.log;True
+celar_150_13_15_5_0.800000_8;FO2;ace;OK;1.462;378.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_8_FO2.log;True
+celar_150_13_15_5_0.800000_8;FO3;choco;OK;291.293;364.0;5;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_150_13_15_5_0.800000_8_FO3.log;True
+celar_150_13_15_5_0.800000_8;FO3;ace;OK;4.809;364.0;21;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_150_13_15_5_0.800000_8_FO3.log;True
+celar_250_25_15_5_0.820000_20;FO1;choco;OK;601.16;8.0;2;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_20_FO1.log;False
+celar_250_25_15_5_0.820000_20;FO1;ace;OK;11.873;6.0;15;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_20_FO1.log;True
+celar_250_25_15_5_0.820000_20;FO2;choco;OK;378.135;308.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_20_FO2.log;True
+celar_250_25_15_5_0.820000_20;FO2;ace;OK;1.515;308.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_20_FO2.log;True
+celar_250_25_15_5_0.820000_20;FO3;choco;OK;600.785;;0;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_20_FO3.log;False
+celar_250_25_15_5_0.820000_20;FO3;ace;OK;2.164;294.0;18;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_20_FO3.log;True
+celar_250_25_15_5_0.820000_22;FO1;choco;OK;600.967;8.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_22_FO1.log;False
+celar_250_25_15_5_0.820000_22;FO1;ace;OK;54.351;8.0;10;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_22_FO1.log;True
+celar_250_25_15_5_0.820000_22;FO2;choco;OK;124.427;476.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_22_FO2.log;True
+celar_250_25_15_5_0.820000_22;FO2;ace;OK;1.498;476.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_22_FO2.log;True
+celar_250_25_15_5_0.820000_22;FO3;choco;OK;344.405;462.0;2;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_22_FO3.log;True
+celar_250_25_15_5_0.820000_22;FO3;ace;OK;9.46;462.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_22_FO3.log;True
+celar_250_25_15_5_0.820000_5;FO1;choco;OK;600.997;14.0;1;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_5_FO1.log;False
+celar_250_25_15_5_0.820000_5;FO1;ace;OK;11.018;6.0;18;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_5_FO1.log;True
+celar_250_25_15_5_0.820000_5;FO2;choco;OK;600.771;;0;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_5_FO2.log;False
+celar_250_25_15_5_0.820000_5;FO2;ace;OK;1.483;308.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_5_FO2.log;True
+celar_250_25_15_5_0.820000_5;FO3;choco;OK;508.687;294.0;3;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_5_FO3.log;True
+celar_250_25_15_5_0.820000_5;FO3;ace;OK;2.022;294.0;8;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_5_FO3.log;True
+celar_250_25_15_5_0.820000_7;FO1;choco;OK;600.932;8.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_7_FO1.log;False
+celar_250_25_15_5_0.820000_7;FO1;ace;OK;95.158;8.0;10;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_7_FO1.log;True
+celar_250_25_15_5_0.820000_7;FO2;choco;OK;262.315;392.0;9;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_7_FO2.log;True
+celar_250_25_15_5_0.820000_7;FO2;ace;OK;1.46;392.0;7;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_7_FO2.log;True
+celar_250_25_15_5_0.820000_7;FO3;choco;OK;563.052;378.0;5;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_7_FO3.log;True
+celar_250_25_15_5_0.820000_7;FO3;ace;OK;4.372;378.0;7;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_7_FO3.log;True
+celar_250_25_15_5_0.820000_9;FO1;choco;OK;600.849;;0;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_9_FO1.log;False
+celar_250_25_15_5_0.820000_9;FO1;ace;OK;6.826;6.0;16;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_9_FO1.log;True
+celar_250_25_15_5_0.820000_9;FO2;choco;OK;89.029;308.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_9_FO2.log;True
+celar_250_25_15_5_0.820000_9;FO2;ace;OK;1.482;308.0;8;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_9_FO2.log;True
+celar_250_25_15_5_0.820000_9;FO3;choco;OK;600.841;;0;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_250_25_15_5_0.820000_9_FO3.log;False
+celar_250_25_15_5_0.820000_9;FO3;ace;OK;2.223;294.0;18;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_250_25_15_5_0.820000_9_FO3.log;True
+celar_500_30_20_5_0.870000_24;FO1;choco;OK;601.263;;0;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_500_30_20_5_0.870000_24_FO1.log;False
+celar_500_30_20_5_0.870000_24;FO1;ace;OK;20.146;6.0;19;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_500_30_20_5_0.870000_24_FO1.log;True
+celar_500_30_20_5_0.870000_24;FO2;choco;OK;294.574;364.0;5;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_500_30_20_5_0.870000_24_FO2.log;True
+celar_500_30_20_5_0.870000_24;FO2;ace;OK;1.952;364.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_500_30_20_5_0.870000_24_FO2.log;True
+celar_500_30_20_5_0.870000_24;FO3;choco;OK;601.094;350.0;4;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_500_30_20_5_0.870000_24_FO3.log;False
+celar_500_30_20_5_0.870000_24;FO3;ace;OK;8.808;350.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_500_30_20_5_0.870000_24_FO3.log;True
+celar_500_30_20_5_0.870000_29;FO1;choco;OK;601.191;;0;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_500_30_20_5_0.870000_29_FO1.log;False
+celar_500_30_20_5_0.870000_29;FO1;ace;OK;381.002;8.0;17;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_500_30_20_5_0.870000_29_FO1.log;True
+celar_500_30_20_5_0.870000_29;FO2;choco;OK;380.97;308.0;10;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_500_30_20_5_0.870000_29_FO2.log;True
+celar_500_30_20_5_0.870000_29;FO2;ace;OK;2.263;308.0;11;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_500_30_20_5_0.870000_29_FO2.log;True
+celar_500_30_20_5_0.870000_29;FO3;choco;OK;514.305;294.0;6;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\choco\celar_500_30_20_5_0.870000_29_FO3.log;True
+celar_500_30_20_5_0.870000_29;FO3;ace;OK;45.247;294.0;19;C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\resolutions_files\logs\ace\celar_500_30_20_5_0.870000_29_FO3.log;True
