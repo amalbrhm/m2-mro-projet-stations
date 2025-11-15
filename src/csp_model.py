@@ -3,7 +3,7 @@ from problem_io import ProblemData
 import os
 
 from pycsp3 import VarArray, abs, NValues, satisfy, minimize, Maximum, Minimum, compile, solve, clear
-import os
+
 
 def define_vars(data: ProblemData):
     n = len(data.stations)
@@ -67,57 +67,52 @@ def functions_objs(emeteur, recepteur, i: int):
         minimize(Maximum(emeteur + recepteur) - Minimum(emeteur + recepteur))
 
 
-def solve_problem(data, i: int, solver_name: str = "choco", time_limit: int = 60, file_name: str = "test"):
+def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
+    """
+    Construit le modèle PyCSP3 pour l'objectif i, et écrit l'instance XCSP3 sur disque.
+    Ne lance PAS de résolution.
+    Retourne le chemin du fichier XML généré.
+    """
     clear()
     emeteur, recepteur = define_vars(data)
     satisfy(define_constraints(emeteur, recepteur, data))
     functions_objs(emeteur, recepteur, i)
 
-    import os
-    out_dir = os.path.join("run_solver_XMLs", file_name)
+    out_dir = file_name
     os.makedirs(out_dir, exist_ok=True)
-    compile(f"{out_dir}/instance_FO{i}.xml")
-    print(f"Instance XCSP3 écrite : {out_dir}/instance_FO{i}.xml")
+    xml_path = os.path.join(out_dir, f"instance_FO{i}.xml")
+    compile(xml_path)
+    print(f"Instance XCSP3 écrite : {xml_path}")
+    return xml_path
+
+
+# fonction de DEBUG pour tester PyCSP3 en interne
+def debug_solve_with_pycsp3(data: ProblemData, i: int, solver_name: str = "choco", time_limit: int = 60):
+    clear()
+    emeteur, recepteur = define_vars(data)
+    satisfy(define_constraints(emeteur, recepteur, data))
+    functions_objs(emeteur, recepteur, i)
 
     solver_choice = (solver_name or "choco").lower()
-    if solver_choice not in ("choco", "abscon"):
-        print(f"[WARN] solver inconnu '{solver_choice}', bascule sur 'choco'")
-        solver_choice = "choco"
+    options = f"-tl={time_limit * 1000} -limitSolutions=1 -stat -seed=0"
 
-
-    print(f"[DEBUG] solver={solver_choice}")
-
-    # Try chosen solver; if pycsp3 rejects it, fall back to choco
-    try:
-        ok = solve(solver=solver_choice)
-    except AssertionError:
-        if solver_choice != "choco":
-            print("[WARN] solveur non reconnu par pycsp3; bascule sur 'choco'")
-            # recompute options for choco
-            options = "-limitSolutions=1 -stat -seed=0" if not time_limit else f"-tl={time_limit * 1000} -limitSolutions=1 -stat -seed=0"
-            print(f"[DEBUG] fallback solver=choco options='{options}'")
-            ok = solve(solver="choco", options=options)
-        else:
-            raise
-
-    ok = solve(solver="choco")  # sans options, OK
+    from pycsp3 import values
+    ok = solve(solver=solver_choice, options=options)
     if ok:
-        from pycsp3 import values
         e_vals = values(emeteur)
         r_vals = values(recepteur)
-
-        if i == 1:  # FO1 : nb de fréquences distinctes
+        if i == 1:
             obj_val = len(set(e_vals + r_vals))
-        elif i == 2:  # FO2 : fréquence max utilisée
+        elif i == 2:
             obj_val = max(e_vals + r_vals)
-        else:  # FO3 : bande (max - min)
+        else:
             all_vals = e_vals + r_vals
             obj_val = max(all_vals) - min(all_vals)
-
-        print("\nSolution trouvée !\n")
-        print("Valeur de la fonction objectif :", obj_val)
-        print("Émetteurs :", e_vals)
-        print("Récepteurs :", r_vals)
+        print("DEBUG – solution PyCSP3 :")
+        print("FO =", obj_val)
+        print("E =", e_vals)
+        print("R =", r_vals)
     else:
-        print("Aucune solution trouvée.")
+        print("DEBUG – aucune solution trouvée par PyCSP3.")
 
+# exemple d'utilisation de la fonction de debug

@@ -1,4 +1,0 @@
-- faut comparer choco avec abscon ou ace ? avec les deux ?  dans ce cas on compare au niveau de quoi ? temps ? nombre de solutions ? solutions optimums ?
-- j'ai mis des temps limite differents selon lees fichiers cpg ?
-- on aura des exemples de solutions ? ou au moins les instances qui ont une solutions ?
-- date de rendu ?

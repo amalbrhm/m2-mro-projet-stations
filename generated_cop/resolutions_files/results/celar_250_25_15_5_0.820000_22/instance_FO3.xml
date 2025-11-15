@@ -1,0 +1,1636 @@
+<instance format="XCSP3" type="COP">
+  <variables>
+    <array id="e" size="[250]"> 14 28 42 56 70 84 98 112 126 140 154 168 182 196 210 224 238 252 266 280 294 308 322 336 350 364 378 392 406 420 434 448 462 476 490 504 518 532 546 560 574 588 602 616 630 644 658 672 686 700 714 728 </array>
+    <array id="r" size="[250]" as="e"/>
+    <array id="aux_gb" note="aux_gb[i] is the ith auxiliary variable having been automatically introduced" size="[2]" as="e"/>
+  </variables>
+  <constraints>
+    <group>
+      <intension> eq(dist(%0,%1),322) </intension>
+      <args> e[0] r[0] </args>
+      <args> e[1] r[1] </args>
+      <args> e[2] r[2] </args>
+      <args> e[3] r[3] </args>
+      <args> e[4] r[4] </args>
+      <args> e[5] r[5] </args>
+      <args> e[6] r[6] </args>
+      <args> e[7] r[7] </args>
+      <args> e[8] r[8] </args>
+      <args> e[9] r[9] </args>
+      <args> e[10] r[10] </args>
+      <args> e[11] r[11] </args>
+      <args> e[12] r[12] </args>
+      <args> e[13] r[13] </args>
+      <args> e[14] r[14] </args>
+      <args> e[15] r[15] </args>
+      <args> e[16] r[16] </args>
+      <args> e[17] r[17] </args>
+      <args> e[18] r[18] </args>
+      <args> e[19] r[19] </args>
+      <args> e[20] r[20] </args>
+      <args> e[21] r[21] </args>
+      <args> e[22] r[22] </args>
+      <args> e[23] r[23] </args>
+      <args> e[24] r[24] </args>
+      <args> e[25] r[25] </args>
+      <args> e[26] r[26] </args>
+      <args> e[27] r[27] </args>
+      <args> e[28] r[28] </args>
+      <args> e[29] r[29] </args>
+      <args> e[30] r[30] </args>
+      <args> e[31] r[31] </args>
+      <args> e[32] r[32] </args>
+      <args> e[33] r[33] </args>
+      <args> e[34] r[34] </args>
+      <args> e[35] r[35] </args>
+      <args> e[36] r[36] </args>
+      <args> e[37] r[37] </args>
+      <args> e[38] r[38] </args>
+      <args> e[39] r[39] </args>
+      <args> e[40] r[40] </args>
+      <args> e[41] r[41] </args>
+      <args> e[42] r[42] </args>
+      <args> e[43] r[43] </args>
+      <args> e[44] r[44] </args>
+      <args> e[45] r[45] </args>
+      <args> e[46] r[46] </args>
+      <args> e[47] r[47] </args>
+      <args> e[48] r[48] </args>
+      <args> e[49] r[49] </args>
+      <args> e[50] r[50] </args>
+      <args> e[51] r[51] </args>
+      <args> e[52] r[52] </args>
+      <args> e[53] r[53] </args>
+      <args> e[54] r[54] </args>
+      <args> e[55] r[55] </args>
+      <args> e[56] r[56] </args>
+      <args> e[57] r[57] </args>
+      <args> e[58] r[58] </args>
+      <args> e[59] r[59] </args>
+      <args> e[60] r[60] </args>
+      <args> e[61] r[61] </args>
+      <args> e[62] r[62] </args>
+      <args> e[63] r[63] </args>
+      <args> e[64] r[64] </args>
+      <args> e[65] r[65] </args>
+      <args> e[66] r[66] </args>
+      <args> e[67] r[67] </args>
+      <args> e[68] r[68] </args>
+      <args> e[69] r[69] </args>
+      <args> e[70] r[70] </args>
+      <args> e[71] r[71] </args>
+      <args> e[72] r[72] </args>
+      <args> e[73] r[73] </args>
+      <args> e[74] r[74] </args>
+      <args> e[75] r[75] </args>
+      <args> e[76] r[76] </args>
+      <args> e[77] r[77] </args>
+      <args> e[78] r[78] </args>
+      <args> e[79] r[79] </args>
+      <args> e[80] r[80] </args>
+      <args> e[81] r[81] </args>
+      <args> e[82] r[82] </args>
+      <args> e[83] r[83] </args>
+      <args> e[84] r[84] </args>
+      <args> e[85] r[85] </args>
+      <args> e[86] r[86] </args>
+      <args> e[87] r[87] </args>
+      <args> e[88] r[88] </args>
+      <args> e[89] r[89] </args>
+      <args> e[90] r[90] </args>
+      <args> e[91] r[91] </args>
+      <args> e[92] r[92] </args>
+      <args> e[93] r[93] </args>
+      <args> e[94] r[94] </args>
+      <args> e[95] r[95] </args>
+      <args> e[96] r[96] </args>
+      <args> e[97] r[97] </args>
+      <args> e[98] r[98] </args>
+      <args> e[99] r[99] </args>
+      <args> e[100] r[100] </args>
+      <args> e[101] r[101] </args>
+      <args> e[102] r[102] </args>
+      <args> e[103] r[103] </args>
+      <args> e[104] r[104] </args>
+      <args> e[105] r[105] </args>
+      <args> e[106] r[106] </args>
+      <args> e[107] r[107] </args>
+      <args> e[108] r[108] </args>
+      <args> e[109] r[109] </args>
+      <args> e[110] r[110] </args>
+      <args> e[111] r[111] </args>
+      <args> e[112] r[112] </args>
+      <args> e[113] r[113] </args>
+      <args> e[114] r[114] </args>
+      <args> e[115] r[115] </args>
+      <args> e[116] r[116] </args>
+      <args> e[117] r[117] </args>
+      <args> e[118] r[118] </args>
+      <args> e[119] r[119] </args>
+      <args> e[120] r[120] </args>
+      <args> e[121] r[121] </args>
+      <args> e[122] r[122] </args>
+      <args> e[123] r[123] </args>
+      <args> e[124] r[124] </args>
+      <args> e[125] r[125] </args>
+      <args> e[126] r[126] </args>
+      <args> e[127] r[127] </args>
+      <args> e[128] r[128] </args>
+      <args> e[129] r[129] </args>
+      <args> e[130] r[130] </args>
+      <args> e[131] r[131] </args>
+      <args> e[132] r[132] </args>
+      <args> e[133] r[133] </args>
+      <args> e[134] r[134] </args>
+      <args> e[135] r[135] </args>
+      <args> e[136] r[136] </args>
+      <args> e[137] r[137] </args>
+      <args> e[138] r[138] </args>
+      <args> e[139] r[139] </args>
+      <args> e[140] r[140] </args>
+      <args> e[141] r[141] </args>
+      <args> e[142] r[142] </args>
+      <args> e[143] r[143] </args>
+      <args> e[144] r[144] </args>
+      <args> e[145] r[145] </args>
+      <args> e[146] r[146] </args>
+      <args> e[147] r[147] </args>
+      <args> e[148] r[148] </args>
+      <args> e[149] r[149] </args>
+      <args> e[150] r[150] </args>
+      <args> e[151] r[151] </args>
+      <args> e[152] r[152] </args>
+      <args> e[153] r[153] </args>
+      <args> e[154] r[154] </args>
+      <args> e[155] r[155] </args>
+      <args> e[156] r[156] </args>
+      <args> e[157] r[157] </args>
+      <args> e[158] r[158] </args>
+      <args> e[159] r[159] </args>
+      <args> e[160] r[160] </args>
+      <args> e[161] r[161] </args>
+      <args> e[162] r[162] </args>
+      <args> e[163] r[163] </args>
+      <args> e[164] r[164] </args>
+      <args> e[165] r[165] </args>
+      <args> e[166] r[166] </args>
+      <args> e[167] r[167] </args>
+      <args> e[168] r[168] </args>
+      <args> e[169] r[169] </args>
+      <args> e[170] r[170] </args>
+      <args> e[171] r[171] </args>
+      <args> e[172] r[172] </args>
+      <args> e[173] r[173] </args>
+      <args> e[174] r[174] </args>
+      <args> e[175] r[175] </args>
+      <args> e[176] r[176] </args>
+      <args> e[177] r[177] </args>
+      <args> e[178] r[178] </args>
+      <args> e[179] r[179] </args>
+      <args> e[180] r[180] </args>
+      <args> e[181] r[181] </args>
+      <args> e[182] r[182] </args>
+      <args> e[183] r[183] </args>
+      <args> e[184] r[184] </args>
+      <args> e[185] r[185] </args>
+      <args> e[186] r[186] </args>
+      <args> e[187] r[187] </args>
+      <args> e[188] r[188] </args>
+      <args> e[189] r[189] </args>
+      <args> e[190] r[190] </args>
+      <args> e[191] r[191] </args>
+      <args> e[192] r[192] </args>
+      <args> e[193] r[193] </args>
+      <args> e[194] r[194] </args>
+      <args> e[195] r[195] </args>
+      <args> e[196] r[196] </args>
+      <args> e[197] r[197] </args>
+      <args> e[198] r[198] </args>
+      <args> e[199] r[199] </args>
+      <args> e[200] r[200] </args>
+      <args> e[201] r[201] </args>
+      <args> e[202] r[202] </args>
+      <args> e[203] r[203] </args>
+      <args> e[204] r[204] </args>
+      <args> e[205] r[205] </args>
+      <args> e[206] r[206] </args>
+      <args> e[207] r[207] </args>
+      <args> e[208] r[208] </args>
+      <args> e[209] r[209] </args>
+      <args> e[210] r[210] </args>
+      <args> e[211] r[211] </args>
+      <args> e[212] r[212] </args>
+      <args> e[213] r[213] </args>
+      <args> e[214] r[214] </args>
+      <args> e[215] r[215] </args>
+      <args> e[216] r[216] </args>
+      <args> e[217] r[217] </args>
+      <args> e[218] r[218] </args>
+      <args> e[219] r[219] </args>
+      <args> e[220] r[220] </args>
+      <args> e[221] r[221] </args>
+      <args> e[222] r[222] </args>
+      <args> e[223] r[223] </args>
+      <args> e[224] r[224] </args>
+      <args> e[225] r[225] </args>
+      <args> e[226] r[226] </args>
+      <args> e[227] r[227] </args>
+      <args> e[228] r[228] </args>
+      <args> e[229] r[229] </args>
+      <args> e[230] r[230] </args>
+      <args> e[231] r[231] </args>
+      <args> e[232] r[232] </args>
+      <args> e[233] r[233] </args>
+      <args> e[234] r[234] </args>
+      <args> e[235] r[235] </args>
+      <args> e[236] r[236] </args>
+      <args> e[237] r[237] </args>
+      <args> e[238] r[238] </args>
+      <args> e[239] r[239] </args>
+      <args> e[240] r[240] </args>
+      <args> e[241] r[241] </args>
+      <args> e[242] r[242] </args>
+      <args> e[243] r[243] </args>
+      <args> e[244] r[244] </args>
+      <args> e[245] r[245] </args>
+      <args> e[246] r[246] </args>
+      <args> e[247] r[247] </args>
+      <args> e[248] r[248] </args>
+      <args> e[249] r[249] </args>
+    </group>
+    <group>
+      <intension> ge(dist(%0,%1),%2) </intension>
+      <args> e[0] e[200] 40 </args>
+      <args> e[0] r[200] 40 </args>
+      <args> r[0] e[200] 40 </args>
+      <args> r[0] r[200] 40 </args>
+      <args> e[0] e[210] 20 </args>
+      <args> e[0] r[210] 20 </args>
+      <args> r[0] e[210] 20 </args>
+      <args> r[0] r[210] 20 </args>
+      <args> e[0] e[173] 40 </args>
+      <args> e[0] r[173] 40 </args>
+      <args> r[0] e[173] 40 </args>
+      <args> r[0] r[173] 40 </args>
+      <args> e[1] e[241] 50 </args>
+      <args> e[1] r[241] 50 </args>
+      <args> r[1] e[241] 50 </args>
+      <args> r[1] r[241] 50 </args>
+      <args> e[1] e[2] 30 </args>
+      <args> e[1] r[2] 30 </args>
+      <args> r[1] e[2] 30 </args>
+      <args> r[1] r[2] 30 </args>
+      <args> e[1] e[24] 20 </args>
+      <args> e[1] r[24] 20 </args>
+      <args> r[1] e[24] 20 </args>
+      <args> r[1] r[24] 20 </args>
+      <args> e[1] e[55] 30 </args>
+      <args> e[1] r[55] 30 </args>
+      <args> r[1] e[55] 30 </args>
+      <args> r[1] r[55] 30 </args>
+      <args> e[2] e[249] 40 </args>
+      <args> e[2] r[249] 40 </args>
+      <args> r[2] e[249] 40 </args>
+      <args> r[2] r[249] 40 </args>
+      <args> e[2] e[192] 50 </args>
+      <args> e[2] r[192] 50 </args>
+      <args> r[2] e[192] 50 </args>
+      <args> r[2] r[192] 50 </args>
+      <args> e[2] e[16] 20 </args>
+      <args> e[2] r[16] 20 </args>
+      <args> r[2] e[16] 20 </args>
+      <args> r[2] r[16] 20 </args>
+      <args> e[2] e[109] 30 </args>
+      <args> e[2] r[109] 30 </args>
+      <args> r[2] e[109] 30 </args>
+      <args> r[2] r[109] 30 </args>
+      <args> e[2] e[108] 30 </args>
+      <args> e[2] r[108] 30 </args>
+      <args> r[2] e[108] 30 </args>
+      <args> r[2] r[108] 30 </args>
+      <args> e[3] e[88] 40 </args>
+      <args> e[3] r[88] 40 </args>
+      <args> r[3] e[88] 40 </args>
+      <args> r[3] r[88] 40 </args>
+      <args> e[3] e[132] 20 </args>
+      <args> e[3] r[132] 20 </args>
+      <args> r[3] e[132] 20 </args>
+      <args> r[3] r[132] 20 </args>
+      <args> e[3] e[221] 30 </args>
+      <args> e[3] r[221] 30 </args>
+      <args> r[3] e[221] 30 </args>
+      <args> r[3] r[221] 30 </args>
+      <args> e[3] e[228] 40 </args>
+      <args> e[3] r[228] 40 </args>
+      <args> r[3] e[228] 40 </args>
+      <args> r[3] r[228] 40 </args>
+      <args> e[4] e[14] 50 </args>
+      <args> e[4] r[14] 50 </args>
+      <args> r[4] e[14] 50 </args>
+      <args> r[4] r[14] 50 </args>
+      <args> e[5] e[30] 30 </args>
+      <args> e[5] r[30] 30 </args>
+      <args> r[5] e[30] 30 </args>
+      <args> r[5] r[30] 30 </args>
+      <args> e[5] e[207] 20 </args>
+      <args> e[5] r[207] 20 </args>
+      <args> r[5] e[207] 20 </args>
+      <args> r[5] r[207] 20 </args>
+      <args> e[5] e[189] 40 </args>
+      <args> e[5] r[189] 40 </args>
+      <args> r[5] e[189] 40 </args>
+      <args> r[5] r[189] 40 </args>
+      <args> e[5] e[142] 40 </args>
+      <args> e[5] r[142] 40 </args>
+      <args> r[5] e[142] 40 </args>
+      <args> r[5] r[142] 40 </args>
+      <args> e[5] e[18] 50 </args>
+      <args> e[5] r[18] 50 </args>
+      <args> r[5] e[18] 50 </args>
+      <args> r[5] r[18] 50 </args>
+      <args> e[5] e[177] 30 </args>
+      <args> e[5] r[177] 30 </args>
+      <args> r[5] e[177] 30 </args>
+      <args> r[5] r[177] 30 </args>
+      <args> e[6] e[15] 20 </args>
+      <args> e[6] r[15] 20 </args>
+      <args> r[6] e[15] 20 </args>
+      <args> r[6] r[15] 20 </args>
+      <args> e[7] e[54] 50 </args>
+      <args> e[7] r[54] 50 </args>
+      <args> r[7] e[54] 50 </args>
+      <args> r[7] r[54] 50 </args>
+      <args> e[7] e[118] 20 </args>
+      <args> e[7] r[118] 20 </args>
+      <args> r[7] e[118] 20 </args>
+      <args> r[7] r[118] 20 </args>
+      <args> e[8] e[110] 50 </args>
+      <args> e[8] r[110] 50 </args>
+      <args> r[8] e[110] 50 </args>
+      <args> r[8] r[110] 50 </args>
+      <args> e[8] e[119] 50 </args>
+      <args> e[8] r[119] 50 </args>
+      <args> r[8] e[119] 50 </args>
+      <args> r[8] r[119] 50 </args>
+      <args> e[8] e[86] 20 </args>
+      <args> e[8] r[86] 20 </args>
+      <args> r[8] e[86] 20 </args>
+      <args> r[8] r[86] 20 </args>
+      <args> e[8] e[179] 40 </args>
+      <args> e[8] r[179] 40 </args>
+      <args> r[8] e[179] 40 </args>
+      <args> r[8] r[179] 40 </args>
+      <args> e[8] e[181] 30 </args>
+      <args> e[8] r[181] 30 </args>
+      <args> r[8] e[181] 30 </args>
+      <args> r[8] r[181] 30 </args>
+      <args> e[8] e[111] 20 </args>
+      <args> e[8] r[111] 20 </args>
+      <args> r[8] e[111] 20 </args>
+      <args> r[8] r[111] 20 </args>
+      <args> e[9] e[194] 50 </args>
+      <args> e[9] r[194] 50 </args>
+      <args> r[9] e[194] 50 </args>
+      <args> r[9] r[194] 50 </args>
+      <args> e[10] e[234] 30 </args>
+      <args> e[10] r[234] 30 </args>
+      <args> r[10] e[234] 30 </args>
+      <args> r[10] r[234] 30 </args>
+      <args> e[10] e[178] 30 </args>
+      <args> e[10] r[178] 30 </args>
+      <args> r[10] e[178] 30 </args>
+      <args> r[10] r[178] 30 </args>
+      <args> e[10] e[216] 50 </args>
+      <args> e[10] r[216] 50 </args>
+      <args> r[10] e[216] 50 </args>
+      <args> r[10] r[216] 50 </args>
+      <args> e[10] e[137] 20 </args>
+      <args> e[10] r[137] 20 </args>
+      <args> r[10] e[137] 20 </args>
+      <args> r[10] r[137] 20 </args>
+      <args> e[11] e[12] 50 </args>
+      <args> e[11] r[12] 50 </args>
+      <args> r[11] e[12] 50 </args>
+      <args> r[11] r[12] 50 </args>
+      <args> e[12] e[229] 40 </args>
+      <args> e[12] r[229] 40 </args>
+      <args> r[12] e[229] 40 </args>
+      <args> r[12] r[229] 40 </args>
+      <args> e[13] e[153] 20 </args>
+      <args> e[13] r[153] 20 </args>
+      <args> r[13] e[153] 20 </args>
+      <args> r[13] r[153] 20 </args>
+      <args> e[14] e[150] 30 </args>
+      <args> e[14] r[150] 30 </args>
+      <args> r[14] e[150] 30 </args>
+      <args> r[14] r[150] 30 </args>
+      <args> e[14] e[59] 30 </args>
+      <args> e[14] r[59] 30 </args>
+      <args> r[14] e[59] 30 </args>
+      <args> r[14] r[59] 30 </args>
+      <args> e[14] e[172] 20 </args>
+      <args> e[14] r[172] 20 </args>
+      <args> r[14] e[172] 20 </args>
+      <args> r[14] r[172] 20 </args>
+      <args> e[15] e[76] 20 </args>
+      <args> e[15] r[76] 20 </args>
+      <args> r[15] e[76] 20 </args>
+      <args> r[15] r[76] 20 </args>
+      <args> e[15] e[85] 20 </args>
+      <args> e[15] r[85] 20 </args>
+      <args> r[15] e[85] 20 </args>
+      <args> r[15] r[85] 20 </args>
+      <args> e[16] e[109] 20 </args>
+      <args> e[16] r[109] 20 </args>
+      <args> r[16] e[109] 20 </args>
+      <args> r[16] r[109] 20 </args>
+      <args> e[17] e[219] 20 </args>
+      <args> e[17] r[219] 20 </args>
+      <args> r[17] e[219] 20 </args>
+      <args> r[17] r[219] 20 </args>
+      <args> e[17] e[162] 30 </args>
+      <args> e[17] r[162] 30 </args>
+      <args> r[17] e[162] 30 </args>
+      <args> r[17] r[162] 30 </args>
+      <args> e[17] e[236] 50 </args>
+      <args> e[17] r[236] 50 </args>
+      <args> r[17] e[236] 50 </args>
+      <args> r[17] r[236] 50 </args>
+      <args> e[18] e[142] 30 </args>
+      <args> e[18] r[142] 30 </args>
+      <args> r[18] e[142] 30 </args>
+      <args> r[18] r[142] 30 </args>
+      <args> e[18] e[74] 40 </args>
+      <args> e[18] r[74] 40 </args>
+      <args> r[18] e[74] 40 </args>
+      <args> r[18] r[74] 40 </args>
+      <args> e[19] e[233] 40 </args>
+      <args> e[19] r[233] 40 </args>
+      <args> r[19] e[233] 40 </args>
+      <args> r[19] r[233] 40 </args>
+      <args> e[20] e[143] 20 </args>
+      <args> e[20] r[143] 20 </args>
+      <args> r[20] e[143] 20 </args>
+      <args> r[20] r[143] 20 </args>
+      <args> e[20] e[77] 50 </args>
+      <args> e[20] r[77] 50 </args>
+      <args> r[20] e[77] 50 </args>
+      <args> r[20] r[77] 50 </args>
+      <args> e[21] e[130] 40 </args>
+      <args> e[21] r[130] 40 </args>
+      <args> r[21] e[130] 40 </args>
+      <args> r[21] r[130] 40 </args>
+      <args> e[21] e[114] 40 </args>
+      <args> e[21] r[114] 40 </args>
+      <args> r[21] e[114] 40 </args>
+      <args> r[21] r[114] 40 </args>
+      <args> e[21] e[212] 20 </args>
+      <args> e[21] r[212] 20 </args>
+      <args> r[21] e[212] 20 </args>
+      <args> r[21] r[212] 20 </args>
+      <args> e[21] e[26] 30 </args>
+      <args> e[21] r[26] 30 </args>
+      <args> r[21] e[26] 30 </args>
+      <args> r[21] r[26] 30 </args>
+      <args> e[21] e[232] 40 </args>
+      <args> e[21] r[232] 40 </args>
+      <args> r[21] e[232] 40 </args>
+      <args> r[21] r[232] 40 </args>
+      <args> e[22] e[176] 40 </args>
+      <args> e[22] r[176] 40 </args>
+      <args> r[22] e[176] 40 </args>
+      <args> r[22] r[176] 40 </args>
+      <args> e[22] e[115] 30 </args>
+      <args> e[22] r[115] 30 </args>
+      <args> r[22] e[115] 30 </args>
+      <args> r[22] r[115] 30 </args>
+      <args> e[22] e[55] 40 </args>
+      <args> e[22] r[55] 40 </args>
+      <args> r[22] e[55] 40 </args>
+      <args> r[22] r[55] 40 </args>
+      <args> e[23] e[192] 50 </args>
+      <args> e[23] r[192] 50 </args>
+      <args> r[23] e[192] 50 </args>
+      <args> r[23] r[192] 50 </args>
+      <args> e[24] e[248] 20 </args>
+      <args> e[24] r[248] 20 </args>
+      <args> r[24] e[248] 20 </args>
+      <args> r[24] r[248] 20 </args>
+      <args> e[25] e[173] 40 </args>
+      <args> e[25] r[173] 40 </args>
+      <args> r[25] e[173] 40 </args>
+      <args> r[25] r[173] 40 </args>
+      <args> e[26] e[57] 30 </args>
+      <args> e[26] r[57] 30 </args>
+      <args> r[26] e[57] 30 </args>
+      <args> r[26] r[57] 30 </args>
+      <args> e[27] e[136] 20 </args>
+      <args> e[27] r[136] 20 </args>
+      <args> r[27] e[136] 20 </args>
+      <args> r[27] r[136] 20 </args>
+      <args> e[27] e[159] 20 </args>
+      <args> e[27] r[159] 20 </args>
+      <args> r[27] e[159] 20 </args>
+      <args> r[27] r[159] 20 </args>
+      <args> e[27] e[209] 30 </args>
+      <args> e[27] r[209] 30 </args>
+      <args> r[27] e[209] 30 </args>
+      <args> r[27] r[209] 30 </args>
+      <args> e[28] e[46] 20 </args>
+      <args> e[28] r[46] 20 </args>
+      <args> r[28] e[46] 20 </args>
+      <args> r[28] r[46] 20 </args>
+      <args> e[28] e[225] 40 </args>
+      <args> e[28] r[225] 40 </args>
+      <args> r[28] e[225] 40 </args>
+      <args> r[28] r[225] 40 </args>
+      <args> e[28] e[174] 40 </args>
+      <args> e[28] r[174] 40 </args>
+      <args> r[28] e[174] 40 </args>
+      <args> r[28] r[174] 40 </args>
+      <args> e[28] e[72] 30 </args>
+      <args> e[28] r[72] 30 </args>
+      <args> r[28] e[72] 30 </args>
+      <args> r[28] r[72] 30 </args>
+      <args> e[29] e[233] 20 </args>
+      <args> e[29] r[233] 20 </args>
+      <args> r[29] e[233] 20 </args>
+      <args> r[29] r[233] 20 </args>
+      <args> e[30] e[147] 30 </args>
+      <args> e[30] r[147] 30 </args>
+      <args> r[30] e[147] 30 </args>
+      <args> r[30] r[147] 30 </args>
+      <args> e[30] e[70] 20 </args>
+      <args> e[30] r[70] 20 </args>
+      <args> r[30] e[70] 20 </args>
+      <args> r[30] r[70] 20 </args>
+      <args> e[32] e[96] 20 </args>
+      <args> e[32] r[96] 20 </args>
+      <args> r[32] e[96] 20 </args>
+      <args> r[32] r[96] 20 </args>
+      <args> e[33] e[130] 30 </args>
+      <args> e[33] r[130] 30 </args>
+      <args> r[33] e[130] 30 </args>
+      <args> r[33] r[130] 30 </args>
+      <args> e[34] e[64] 20 </args>
+      <args> e[34] r[64] 20 </args>
+      <args> r[34] e[64] 20 </args>
+      <args> r[34] r[64] 20 </args>
+      <args> e[34] e[52] 40 </args>
+      <args> e[34] r[52] 40 </args>
+      <args> r[34] e[52] 40 </args>
+      <args> r[34] r[52] 40 </args>
+      <args> e[34] e[226] 40 </args>
+      <args> e[34] r[226] 40 </args>
+      <args> r[34] e[226] 40 </args>
+      <args> r[34] r[226] 40 </args>
+      <args> e[34] e[127] 30 </args>
+      <args> e[34] r[127] 30 </args>
+      <args> r[34] e[127] 30 </args>
+      <args> r[34] r[127] 30 </args>
+      <args> e[34] e[82] 40 </args>
+      <args> e[34] r[82] 40 </args>
+      <args> r[34] e[82] 40 </args>
+      <args> r[34] r[82] 40 </args>
+      <args> e[35] e[205] 40 </args>
+      <args> e[35] r[205] 40 </args>
+      <args> r[35] e[205] 40 </args>
+      <args> r[35] r[205] 40 </args>
+      <args> e[35] e[74] 50 </args>
+      <args> e[35] r[74] 50 </args>
+      <args> r[35] e[74] 50 </args>
+      <args> r[35] r[74] 50 </args>
+      <args> e[35] e[54] 30 </args>
+      <args> e[35] r[54] 30 </args>
+      <args> r[35] e[54] 30 </args>
+      <args> r[35] r[54] 30 </args>
+      <args> e[36] e[55] 20 </args>
+      <args> e[36] r[55] 20 </args>
+      <args> r[36] e[55] 20 </args>
+      <args> r[36] r[55] 20 </args>
+      <args> e[37] e[191] 40 </args>
+      <args> e[37] r[191] 40 </args>
+      <args> r[37] e[191] 40 </args>
+      <args> r[37] r[191] 40 </args>
+      <args> e[37] e[214] 20 </args>
+      <args> e[37] r[214] 20 </args>
+      <args> r[37] e[214] 20 </args>
+      <args> r[37] r[214] 20 </args>
+      <args> e[37] e[217] 50 </args>
+      <args> e[37] r[217] 50 </args>
+      <args> r[37] e[217] 50 </args>
+      <args> r[37] r[217] 50 </args>
+      <args> e[38] e[125] 50 </args>
+      <args> e[38] r[125] 50 </args>
+      <args> r[38] e[125] 50 </args>
+      <args> r[38] r[125] 50 </args>
+      <args> e[39] e[112] 30 </args>
+      <args> e[39] r[112] 30 </args>
+      <args> r[39] e[112] 30 </args>
+      <args> r[39] r[112] 30 </args>
+      <args> e[40] e[226] 40 </args>
+      <args> e[40] r[226] 40 </args>
+      <args> r[40] e[226] 40 </args>
+      <args> r[40] r[226] 40 </args>
+      <args> e[41] e[60] 50 </args>
+      <args> e[41] r[60] 50 </args>
+      <args> r[41] e[60] 50 </args>
+      <args> r[41] r[60] 50 </args>
+      <args> e[42] e[73] 40 </args>
+      <args> e[42] r[73] 40 </args>
+      <args> r[42] e[73] 40 </args>
+      <args> r[42] r[73] 40 </args>
+      <args> e[42] e[98] 20 </args>
+      <args> e[42] r[98] 20 </args>
+      <args> r[42] e[98] 20 </args>
+      <args> r[42] r[98] 20 </args>
+      <args> e[43] e[91] 50 </args>
+      <args> e[43] r[91] 50 </args>
+      <args> r[43] e[91] 50 </args>
+      <args> r[43] r[91] 50 </args>
+      <args> e[44] e[93] 20 </args>
+      <args> e[44] r[93] 20 </args>
+      <args> r[44] e[93] 20 </args>
+      <args> r[44] r[93] 20 </args>
+      <args> e[45] e[229] 40 </args>
+      <args> e[45] r[229] 40 </args>
+      <args> r[45] e[229] 40 </args>
+      <args> r[45] r[229] 40 </args>
+      <args> e[45] e[165] 20 </args>
+      <args> e[45] r[165] 20 </args>
+      <args> r[45] e[165] 20 </args>
+      <args> r[45] r[165] 20 </args>
+      <args> e[46] e[188] 20 </args>
+      <args> e[46] r[188] 20 </args>
+      <args> r[46] e[188] 20 </args>
+      <args> r[46] r[188] 20 </args>
+      <args> e[46] e[72] 50 </args>
+      <args> e[46] r[72] 50 </args>
+      <args> r[46] e[72] 50 </args>
+      <args> r[46] r[72] 50 </args>
+      <args> e[47] e[130] 30 </args>
+      <args> e[47] r[130] 30 </args>
+      <args> r[47] e[130] 30 </args>
+      <args> r[47] r[130] 30 </args>
+      <args> e[47] e[212] 40 </args>
+      <args> e[47] r[212] 40 </args>
+      <args> r[47] e[212] 40 </args>
+      <args> r[47] r[212] 40 </args>
+      <args> e[47] e[232] 20 </args>
+      <args> e[47] r[232] 20 </args>
+      <args> r[47] e[232] 20 </args>
+      <args> r[47] r[232] 20 </args>
+      <args> e[47] e[175] 20 </args>
+      <args> e[47] r[175] 20 </args>
+      <args> r[47] e[175] 20 </args>
+      <args> r[47] r[175] 20 </args>
+      <args> e[48] e[110] 50 </args>
+      <args> e[48] r[110] 50 </args>
+      <args> r[48] e[110] 50 </args>
+      <args> r[48] r[110] 50 </args>
+      <args> e[48] e[119] 30 </args>
+      <args> e[48] r[119] 30 </args>
+      <args> r[48] e[119] 30 </args>
+      <args> r[48] r[119] 30 </args>
+      <args> e[48] e[163] 50 </args>
+      <args> e[48] r[163] 50 </args>
+      <args> r[48] e[163] 50 </args>
+      <args> r[48] r[163] 50 </args>
+      <args> e[49] e[129] 30 </args>
+      <args> e[49] r[129] 30 </args>
+      <args> r[49] e[129] 30 </args>
+      <args> r[49] r[129] 30 </args>
+      <args> e[49] e[149] 20 </args>
+      <args> e[49] r[149] 20 </args>
+      <args> r[49] e[149] 20 </args>
+      <args> r[49] r[149] 20 </args>
+      <args> e[49] e[51] 40 </args>
+      <args> e[49] r[51] 40 </args>
+      <args> r[49] e[51] 40 </args>
+      <args> r[49] r[51] 40 </args>
+      <args> e[50] e[178] 50 </args>
+      <args> e[50] r[178] 50 </args>
+      <args> r[50] e[178] 50 </args>
+      <args> r[50] r[178] 50 </args>
+      <args> e[50] e[62] 50 </args>
+      <args> e[50] r[62] 50 </args>
+      <args> r[50] e[62] 50 </args>
+      <args> r[50] r[62] 50 </args>
+      <args> e[53] e[136] 50 </args>
+      <args> e[53] r[136] 50 </args>
+      <args> r[53] e[136] 50 </args>
+      <args> r[53] r[136] 50 </args>
+      <args> e[53] e[238] 50 </args>
+      <args> e[53] r[238] 50 </args>
+      <args> r[53] e[238] 50 </args>
+      <args> r[53] r[238] 50 </args>
+      <args> e[53] e[189] 40 </args>
+      <args> e[53] r[189] 40 </args>
+      <args> r[53] e[189] 40 </args>
+      <args> r[53] r[189] 40 </args>
+      <args> e[53] e[209] 30 </args>
+      <args> e[53] r[209] 30 </args>
+      <args> r[53] e[209] 30 </args>
+      <args> r[53] r[209] 30 </args>
+      <args> e[54] e[205] 20 </args>
+      <args> e[54] r[205] 20 </args>
+      <args> r[54] e[205] 20 </args>
+      <args> r[54] r[205] 20 </args>
+      <args> e[54] e[118] 50 </args>
+      <args> e[54] r[118] 50 </args>
+      <args> r[54] e[118] 50 </args>
+      <args> r[54] r[118] 50 </args>
+      <args> e[55] e[249] 20 </args>
+      <args> e[55] r[249] 20 </args>
+      <args> r[55] e[249] 20 </args>
+      <args> r[55] r[249] 20 </args>
+      <args> e[55] e[248] 20 </args>
+      <args> e[55] r[248] 20 </args>
+      <args> r[55] e[248] 20 </args>
+      <args> r[55] r[248] 20 </args>
+      <args> e[55] e[246] 40 </args>
+      <args> e[55] r[246] 40 </args>
+      <args> r[55] e[246] 40 </args>
+      <args> r[55] r[246] 40 </args>
+      <args> e[57] e[198] 20 </args>
+      <args> e[57] r[198] 20 </args>
+      <args> r[57] e[198] 20 </args>
+      <args> r[57] r[198] 20 </args>
+      <args> e[58] e[130] 20 </args>
+      <args> e[58] r[130] 20 </args>
+      <args> r[58] e[130] 20 </args>
+      <args> r[58] r[130] 20 </args>
+      <args> e[58] e[114] 30 </args>
+      <args> e[58] r[114] 30 </args>
+      <args> r[58] e[114] 30 </args>
+      <args> r[58] r[114] 30 </args>
+      <args> e[59] e[106] 40 </args>
+      <args> e[59] r[106] 40 </args>
+      <args> r[59] e[106] 40 </args>
+      <args> r[59] r[106] 40 </args>
+      <args> e[60] e[217] 40 </args>
+      <args> e[60] r[217] 40 </args>
+      <args> r[60] e[217] 40 </args>
+      <args> r[60] r[217] 40 </args>
+      <args> e[61] e[119] 40 </args>
+      <args> e[61] r[119] 40 </args>
+      <args> r[61] e[119] 40 </args>
+      <args> r[61] r[119] 40 </args>
+      <args> e[63] e[236] 20 </args>
+      <args> e[63] r[236] 20 </args>
+      <args> r[63] e[236] 20 </args>
+      <args> r[63] r[236] 20 </args>
+      <args> e[63] e[139] 40 </args>
+      <args> e[63] r[139] 40 </args>
+      <args> r[63] e[139] 40 </args>
+      <args> r[63] r[139] 40 </args>
+      <args> e[63] e[199] 20 </args>
+      <args> e[63] r[199] 20 </args>
+      <args> r[63] e[199] 20 </args>
+      <args> r[63] r[199] 20 </args>
+      <args> e[65] e[118] 20 </args>
+      <args> e[65] r[118] 20 </args>
+      <args> r[65] e[118] 20 </args>
+      <args> r[65] r[118] 20 </args>
+      <args> e[65] e[173] 50 </args>
+      <args> e[65] r[173] 50 </args>
+      <args> r[65] e[173] 50 </args>
+      <args> r[65] r[173] 50 </args>
+      <args> e[66] e[206] 30 </args>
+      <args> e[66] r[206] 30 </args>
+      <args> r[66] e[206] 30 </args>
+      <args> r[66] r[206] 30 </args>
+      <args> e[67] e[246] 50 </args>
+      <args> e[67] r[246] 50 </args>
+      <args> r[67] e[246] 50 </args>
+      <args> r[67] r[246] 50 </args>
+      <args> e[67] e[233] 40 </args>
+      <args> e[67] r[233] 40 </args>
+      <args> r[67] e[233] 40 </args>
+      <args> r[67] r[233] 40 </args>
+      <args> e[67] e[89] 40 </args>
+      <args> e[67] r[89] 40 </args>
+      <args> r[67] e[89] 40 </args>
+      <args> r[67] r[89] 40 </args>
+      <args> e[67] e[90] 20 </args>
+      <args> e[67] r[90] 20 </args>
+      <args> r[67] e[90] 20 </args>
+      <args> r[67] r[90] 20 </args>
+      <args> e[68] e[124] 40 </args>
+      <args> e[68] r[124] 40 </args>
+      <args> r[68] e[124] 40 </args>
+      <args> r[68] r[124] 40 </args>
+      <args> e[69] e[229] 40 </args>
+      <args> e[69] r[229] 40 </args>
+      <args> r[69] e[229] 40 </args>
+      <args> r[69] r[229] 40 </args>
+      <args> e[69] e[165] 40 </args>
+      <args> e[69] r[165] 40 </args>
+      <args> r[69] e[165] 40 </args>
+      <args> r[69] r[165] 40 </args>
+      <args> e[70] e[83] 20 </args>
+      <args> e[70] r[83] 20 </args>
+      <args> r[70] e[83] 20 </args>
+      <args> r[70] r[83] 20 </args>
+      <args> e[70] e[243] 20 </args>
+      <args> e[70] r[243] 20 </args>
+      <args> r[70] e[243] 20 </args>
+      <args> r[70] r[243] 20 </args>
+      <args> e[71] e[219] 20 </args>
+      <args> e[71] r[219] 20 </args>
+      <args> r[71] e[219] 20 </args>
+      <args> r[71] r[219] 20 </args>
+      <args> e[72] e[222] 30 </args>
+      <args> e[72] r[222] 30 </args>
+      <args> r[72] e[222] 30 </args>
+      <args> r[72] r[222] 30 </args>
+      <args> e[72] e[174] 20 </args>
+      <args> e[72] r[174] 20 </args>
+      <args> r[72] e[174] 20 </args>
+      <args> r[72] r[174] 20 </args>
+      <args> e[72] e[125] 50 </args>
+      <args> e[72] r[125] 50 </args>
+      <args> r[72] e[125] 50 </args>
+      <args> r[72] r[125] 50 </args>
+      <args> e[73] e[163] 30 </args>
+      <args> e[73] r[163] 30 </args>
+      <args> r[73] e[163] 30 </args>
+      <args> r[73] r[163] 30 </args>
+      <args> e[74] e[205] 30 </args>
+      <args> e[74] r[205] 30 </args>
+      <args> r[74] e[205] 30 </args>
+      <args> r[74] r[205] 30 </args>
+      <args> e[75] e[213] 40 </args>
+      <args> e[75] r[213] 40 </args>
+      <args> r[75] e[213] 40 </args>
+      <args> r[75] r[213] 40 </args>
+      <args> e[75] e[201] 20 </args>
+      <args> e[75] r[201] 20 </args>
+      <args> r[75] e[201] 20 </args>
+      <args> r[75] r[201] 20 </args>
+      <args> e[75] e[217] 40 </args>
+      <args> e[75] r[217] 40 </args>
+      <args> r[75] e[217] 40 </args>
+      <args> r[75] r[217] 40 </args>
+      <args> e[76] e[242] 40 </args>
+      <args> e[76] r[242] 40 </args>
+      <args> r[76] e[242] 40 </args>
+      <args> r[76] r[242] 40 </args>
+      <args> e[76] e[174] 20 </args>
+      <args> e[76] r[174] 20 </args>
+      <args> r[76] e[174] 20 </args>
+      <args> r[76] r[174] 20 </args>
+      <args> e[77] e[190] 50 </args>
+      <args> e[77] r[190] 50 </args>
+      <args> r[77] e[190] 50 </args>
+      <args> r[77] r[190] 50 </args>
+      <args> e[77] e[236] 50 </args>
+      <args> e[77] r[236] 50 </args>
+      <args> r[77] e[236] 50 </args>
+      <args> r[77] r[236] 50 </args>
+      <args> e[78] e[204] 20 </args>
+      <args> e[78] r[204] 20 </args>
+      <args> r[78] e[204] 20 </args>
+      <args> r[78] r[204] 20 </args>
+      <args> e[78] e[171] 30 </args>
+      <args> e[78] r[171] 30 </args>
+      <args> r[78] e[171] 30 </args>
+      <args> r[78] r[171] 30 </args>
+      <args> e[80] e[205] 40 </args>
+      <args> e[80] r[205] 40 </args>
+      <args> r[80] e[205] 40 </args>
+      <args> r[80] r[205] 40 </args>
+      <args> e[80] e[87] 30 </args>
+      <args> e[80] r[87] 30 </args>
+      <args> r[80] e[87] 30 </args>
+      <args> r[80] r[87] 30 </args>
+      <args> e[81] e[173] 40 </args>
+      <args> e[81] r[173] 40 </args>
+      <args> r[81] e[173] 40 </args>
+      <args> r[81] r[173] 40 </args>
+      <args> e[81] e[217] 40 </args>
+      <args> e[81] r[217] 40 </args>
+      <args> r[81] e[217] 40 </args>
+      <args> r[81] r[217] 40 </args>
+      <args> e[83] e[141] 20 </args>
+      <args> e[83] r[141] 20 </args>
+      <args> r[83] e[141] 20 </args>
+      <args> r[83] r[141] 20 </args>
+      <args> e[83] e[118] 30 </args>
+      <args> e[83] r[118] 30 </args>
+      <args> r[83] e[118] 30 </args>
+      <args> r[83] r[118] 30 </args>
+      <args> e[84] e[139] 20 </args>
+      <args> e[84] r[139] 20 </args>
+      <args> r[84] e[139] 20 </args>
+      <args> r[84] r[139] 20 </args>
+      <args> e[85] e[105] 30 </args>
+      <args> e[85] r[105] 30 </args>
+      <args> r[85] e[105] 30 </args>
+      <args> r[85] r[105] 30 </args>
+      <args> e[85] e[168] 20 </args>
+      <args> e[85] r[168] 20 </args>
+      <args> r[85] e[168] 20 </args>
+      <args> r[85] r[168] 20 </args>
+      <args> e[85] e[185] 30 </args>
+      <args> e[85] r[185] 30 </args>
+      <args> r[85] e[185] 30 </args>
+      <args> r[85] r[185] 30 </args>
+      <args> e[87] e[187] 50 </args>
+      <args> e[87] r[187] 50 </args>
+      <args> r[87] e[187] 50 </args>
+      <args> r[87] r[187] 50 </args>
+      <args> e[88] e[106] 40 </args>
+      <args> e[88] r[106] 40 </args>
+      <args> r[88] e[106] 40 </args>
+      <args> r[88] r[106] 40 </args>
+      <args> e[88] e[172] 20 </args>
+      <args> e[88] r[172] 20 </args>
+      <args> r[88] e[172] 20 </args>
+      <args> r[88] r[172] 20 </args>
+      <args> e[90] e[100] 30 </args>
+      <args> e[90] r[100] 30 </args>
+      <args> r[90] e[100] 30 </args>
+      <args> r[90] r[100] 30 </args>
+      <args> e[90] e[183] 30 </args>
+      <args> e[90] r[183] 30 </args>
+      <args> r[90] e[183] 30 </args>
+      <args> r[90] r[183] 30 </args>
+      <args> e[91] e[187] 40 </args>
+      <args> e[91] r[187] 40 </args>
+      <args> r[91] e[187] 40 </args>
+      <args> r[91] r[187] 40 </args>
+      <args> e[91] e[227] 40 </args>
+      <args> e[91] r[227] 40 </args>
+      <args> r[91] e[227] 40 </args>
+      <args> r[91] r[227] 40 </args>
+      <args> e[92] e[239] 20 </args>
+      <args> e[92] r[239] 20 </args>
+      <args> r[92] e[239] 20 </args>
+      <args> r[92] r[239] 20 </args>
+      <args> e[92] e[203] 20 </args>
+      <args> e[92] r[203] 20 </args>
+      <args> r[92] e[203] 20 </args>
+      <args> r[92] r[203] 20 </args>
+      <args> e[93] e[181] 20 </args>
+      <args> e[93] r[181] 20 </args>
+      <args> r[93] e[181] 20 </args>
+      <args> r[93] r[181] 20 </args>
+      <args> e[94] e[153] 30 </args>
+      <args> e[94] r[153] 30 </args>
+      <args> r[94] e[153] 30 </args>
+      <args> r[94] r[153] 30 </args>
+      <args> e[94] e[116] 50 </args>
+      <args> e[94] r[116] 50 </args>
+      <args> r[94] e[116] 50 </args>
+      <args> r[94] r[116] 50 </args>
+      <args> e[94] e[244] 30 </args>
+      <args> e[94] r[244] 30 </args>
+      <args> r[94] e[244] 30 </args>
+      <args> r[94] r[244] 30 </args>
+      <args> e[94] e[172] 40 </args>
+      <args> e[94] r[172] 40 </args>
+      <args> r[94] e[172] 40 </args>
+      <args> r[94] r[172] 40 </args>
+      <args> e[94] e[204] 30 </args>
+      <args> e[94] r[204] 30 </args>
+      <args> r[94] e[204] 30 </args>
+      <args> r[94] r[204] 30 </args>
+      <args> e[95] e[213] 50 </args>
+      <args> e[95] r[213] 50 </args>
+      <args> r[95] e[213] 50 </args>
+      <args> r[95] r[213] 50 </args>
+      <args> e[95] e[217] 20 </args>
+      <args> e[95] r[217] 20 </args>
+      <args> r[95] e[217] 20 </args>
+      <args> r[95] r[217] 20 </args>
+      <args> e[95] e[212] 30 </args>
+      <args> e[95] r[212] 30 </args>
+      <args> r[95] e[212] 30 </args>
+      <args> r[95] r[212] 30 </args>
+      <args> e[95] e[120] 50 </args>
+      <args> e[95] r[120] 50 </args>
+      <args> r[95] e[120] 50 </args>
+      <args> r[95] r[120] 50 </args>
+      <args> e[97] e[126] 20 </args>
+      <args> e[97] r[126] 20 </args>
+      <args> r[97] e[126] 20 </args>
+      <args> r[97] r[126] 20 </args>
+      <args> e[97] e[162] 20 </args>
+      <args> e[97] r[162] 20 </args>
+      <args> r[97] e[162] 20 </args>
+      <args> r[97] r[162] 20 </args>
+      <args> e[97] e[236] 50 </args>
+      <args> e[97] r[236] 50 </args>
+      <args> r[97] e[236] 50 </args>
+      <args> r[97] r[236] 50 </args>
+      <args> e[98] e[181] 20 </args>
+      <args> e[98] r[181] 20 </args>
+      <args> r[98] e[181] 20 </args>
+      <args> r[98] r[181] 20 </args>
+      <args> e[98] e[157] 50 </args>
+      <args> e[98] r[157] 50 </args>
+      <args> r[98] e[157] 50 </args>
+      <args> r[98] r[157] 50 </args>
+      <args> e[99] e[239] 40 </args>
+      <args> e[99] r[239] 40 </args>
+      <args> r[99] e[239] 40 </args>
+      <args> r[99] r[239] 40 </args>
+      <args> e[99] e[203] 20 </args>
+      <args> e[99] r[203] 20 </args>
+      <args> r[99] e[203] 20 </args>
+      <args> r[99] r[203] 20 </args>
+      <args> e[99] e[217] 40 </args>
+      <args> e[99] r[217] 40 </args>
+      <args> r[99] e[217] 40 </args>
+      <args> r[99] r[217] 40 </args>
+      <args> e[101] e[184] 30 </args>
+      <args> e[101] r[184] 30 </args>
+      <args> r[101] e[184] 30 </args>
+      <args> r[101] r[184] 30 </args>
+      <args> e[102] e[143] 20 </args>
+      <args> e[102] r[143] 20 </args>
+      <args> r[102] e[143] 20 </args>
+      <args> r[102] r[143] 20 </args>
+      <args> e[103] e[235] 50 </args>
+      <args> e[103] r[235] 50 </args>
+      <args> r[103] e[235] 50 </args>
+      <args> r[103] r[235] 50 </args>
+      <args> e[104] e[154] 30 </args>
+      <args> e[104] r[154] 30 </args>
+      <args> r[104] e[154] 30 </args>
+      <args> r[104] r[154] 30 </args>
+      <args> e[104] e[245] 30 </args>
+      <args> e[104] r[245] 30 </args>
+      <args> r[104] e[245] 30 </args>
+      <args> r[104] r[245] 30 </args>
+      <args> e[104] e[130] 20 </args>
+      <args> e[104] r[130] 20 </args>
+      <args> r[104] e[130] 20 </args>
+      <args> r[104] r[130] 20 </args>
+      <args> e[104] e[121] 40 </args>
+      <args> e[104] r[121] 40 </args>
+      <args> r[104] e[121] 40 </args>
+      <args> r[104] r[121] 40 </args>
+      <args> e[106] e[231] 20 </args>
+      <args> e[106] r[231] 20 </args>
+      <args> r[106] e[231] 20 </args>
+      <args> r[106] r[231] 20 </args>
+      <args> e[106] e[244] 50 </args>
+      <args> e[106] r[244] 50 </args>
+      <args> r[106] e[244] 50 </args>
+      <args> r[106] r[244] 50 </args>
+      <args> e[106] e[221] 50 </args>
+      <args> e[106] r[221] 50 </args>
+      <args> r[106] e[221] 50 </args>
+      <args> r[106] r[221] 50 </args>
+      <args> e[106] e[173] 30 </args>
+      <args> e[106] r[173] 30 </args>
+      <args> r[106] e[173] 30 </args>
+      <args> r[106] r[173] 30 </args>
+      <args> e[107] e[152] 20 </args>
+      <args> e[107] r[152] 20 </args>
+      <args> r[107] e[152] 20 </args>
+      <args> r[107] r[152] 20 </args>
+      <args> e[107] e[190] 50 </args>
+      <args> e[107] r[190] 50 </args>
+      <args> r[107] e[190] 50 </args>
+      <args> r[107] r[190] 50 </args>
+      <args> e[109] e[248] 30 </args>
+      <args> e[109] r[248] 30 </args>
+      <args> r[109] e[248] 30 </args>
+      <args> r[109] r[248] 30 </args>
+      <args> e[111] e[202] 50 </args>
+      <args> e[111] r[202] 50 </args>
+      <args> r[111] e[202] 50 </args>
+      <args> r[111] r[202] 50 </args>
+      <args> e[111] e[195] 20 </args>
+      <args> e[111] r[195] 20 </args>
+      <args> r[111] e[195] 20 </args>
+      <args> r[111] r[195] 20 </args>
+      <args> e[111] e[220] 30 </args>
+      <args> e[111] r[220] 30 </args>
+      <args> r[111] e[220] 30 </args>
+      <args> r[111] r[220] 30 </args>
+      <args> e[112] e[174] 20 </args>
+      <args> e[112] r[174] 20 </args>
+      <args> r[112] e[174] 20 </args>
+      <args> r[112] r[174] 20 </args>
+      <args> e[113] e[217] 50 </args>
+      <args> e[113] r[217] 50 </args>
+      <args> r[113] e[217] 50 </args>
+      <args> r[113] r[217] 50 </args>
+      <args> e[114] e[154] 20 </args>
+      <args> e[114] r[154] 20 </args>
+      <args> r[114] e[154] 20 </args>
+      <args> r[114] r[154] 20 </args>
+      <args> e[114] e[173] 50 </args>
+      <args> e[114] r[173] 50 </args>
+      <args> r[114] e[173] 50 </args>
+      <args> r[114] r[173] 50 </args>
+      <args> e[114] e[217] 40 </args>
+      <args> e[114] r[217] 40 </args>
+      <args> r[114] e[217] 40 </args>
+      <args> r[114] r[217] 40 </args>
+      <args> e[114] e[120] 20 </args>
+      <args> e[114] r[120] 20 </args>
+      <args> r[114] e[120] 20 </args>
+      <args> r[114] r[120] 20 </args>
+      <args> e[115] e[210] 50 </args>
+      <args> e[115] r[210] 50 </args>
+      <args> r[115] e[210] 50 </args>
+      <args> r[115] r[210] 50 </args>
+      <args> e[116] e[231] 40 </args>
+      <args> e[116] r[231] 40 </args>
+      <args> r[116] e[231] 40 </args>
+      <args> r[116] r[231] 40 </args>
+      <args> e[117] e[144] 30 </args>
+      <args> e[117] r[144] 30 </args>
+      <args> r[117] e[144] 30 </args>
+      <args> r[117] r[144] 30 </args>
+      <args> e[117] e[203] 20 </args>
+      <args> e[117] r[203] 20 </args>
+      <args> r[117] e[203] 20 </args>
+      <args> r[117] r[203] 20 </args>
+      <args> e[118] e[135] 20 </args>
+      <args> e[118] r[135] 20 </args>
+      <args> r[118] e[135] 20 </args>
+      <args> r[118] r[135] 20 </args>
+      <args> e[119] e[163] 30 </args>
+      <args> e[119] r[163] 30 </args>
+      <args> r[119] e[163] 30 </args>
+      <args> r[119] r[163] 30 </args>
+      <args> e[120] e[128] 30 </args>
+      <args> e[120] r[128] 30 </args>
+      <args> r[120] e[128] 30 </args>
+      <args> r[120] r[128] 30 </args>
+      <args> e[120] e[237] 20 </args>
+      <args> e[120] r[237] 20 </args>
+      <args> r[120] e[237] 20 </args>
+      <args> r[120] r[237] 20 </args>
+      <args> e[120] e[213] 40 </args>
+      <args> e[120] r[213] 40 </args>
+      <args> r[120] e[213] 40 </args>
+      <args> r[120] r[213] 40 </args>
+      <args> e[120] e[217] 30 </args>
+      <args> e[120] r[217] 30 </args>
+      <args> r[120] e[217] 30 </args>
+      <args> r[120] r[217] 30 </args>
+      <args> e[120] e[212] 50 </args>
+      <args> e[120] r[212] 50 </args>
+      <args> r[120] e[212] 50 </args>
+      <args> r[120] r[212] 50 </args>
+      <args> e[120] e[123] 50 </args>
+      <args> e[120] r[123] 50 </args>
+      <args> r[120] e[123] 50 </args>
+      <args> r[120] r[123] 50 </args>
+      <args> e[121] e[138] 20 </args>
+      <args> e[121] r[138] 20 </args>
+      <args> r[121] e[138] 20 </args>
+      <args> r[121] r[138] 20 </args>
+      <args> e[121] e[232] 30 </args>
+      <args> e[121] r[232] 30 </args>
+      <args> r[121] e[232] 30 </args>
+      <args> r[121] r[232] 30 </args>
+      <args> e[122] e[194] 50 </args>
+      <args> e[122] r[194] 50 </args>
+      <args> r[122] e[194] 50 </args>
+      <args> r[122] r[194] 50 </args>
+      <args> e[123] e[212] 30 </args>
+      <args> e[123] r[212] 30 </args>
+      <args> r[123] e[212] 30 </args>
+      <args> r[123] r[212] 30 </args>
+      <args> e[123] e[175] 50 </args>
+      <args> e[123] r[175] 50 </args>
+      <args> r[123] e[175] 50 </args>
+      <args> r[123] r[175] 50 </args>
+      <args> e[124] e[178] 50 </args>
+      <args> e[124] r[178] 50 </args>
+      <args> r[124] e[178] 50 </args>
+      <args> r[124] r[178] 50 </args>
+      <args> e[124] e[216] 30 </args>
+      <args> e[124] r[216] 30 </args>
+      <args> r[124] e[216] 30 </args>
+      <args> r[124] r[216] 30 </args>
+      <args> e[125] e[188] 40 </args>
+      <args> e[125] r[188] 40 </args>
+      <args> r[125] e[188] 40 </args>
+      <args> r[125] r[188] 40 </args>
+      <args> e[126] e[186] 20 </args>
+      <args> e[126] r[186] 20 </args>
+      <args> r[126] e[186] 20 </args>
+      <args> r[126] r[186] 20 </args>
+      <args> e[130] e[229] 30 </args>
+      <args> e[130] r[229] 30 </args>
+      <args> r[130] e[229] 30 </args>
+      <args> r[130] r[229] 30 </args>
+      <args> e[130] e[240] 30 </args>
+      <args> e[130] r[240] 30 </args>
+      <args> r[130] e[240] 30 </args>
+      <args> r[130] r[240] 30 </args>
+      <args> e[131] e[134] 30 </args>
+      <args> e[131] r[134] 30 </args>
+      <args> r[131] e[134] 30 </args>
+      <args> r[131] r[134] 30 </args>
+      <args> e[134] e[214] 50 </args>
+      <args> e[134] r[214] 50 </args>
+      <args> r[134] e[214] 50 </args>
+      <args> r[134] r[214] 50 </args>
+      <args> e[135] e[220] 50 </args>
+      <args> e[135] r[220] 50 </args>
+      <args> r[135] e[220] 50 </args>
+      <args> r[135] r[220] 50 </args>
+      <args> e[135] e[201] 40 </args>
+      <args> e[135] r[201] 40 </args>
+      <args> r[135] e[201] 40 </args>
+      <args> r[135] r[201] 40 </args>
+      <args> e[136] e[207] 20 </args>
+      <args> e[136] r[207] 20 </args>
+      <args> r[136] e[207] 20 </args>
+      <args> r[136] r[207] 20 </args>
+      <args> e[136] e[238] 20 </args>
+      <args> e[136] r[238] 20 </args>
+      <args> r[136] e[238] 20 </args>
+      <args> r[136] r[238] 20 </args>
+      <args> e[140] e[246] 50 </args>
+      <args> e[140] r[246] 50 </args>
+      <args> r[140] e[246] 50 </args>
+      <args> r[140] r[246] 50 </args>
+      <args> e[141] e[187] 40 </args>
+      <args> e[141] r[187] 40 </args>
+      <args> r[141] e[187] 40 </args>
+      <args> r[141] r[187] 40 </args>
+      <args> e[145] e[192] 50 </args>
+      <args> e[145] r[192] 50 </args>
+      <args> r[145] e[192] 50 </args>
+      <args> r[145] r[192] 50 </args>
+      <args> e[146] e[239] 40 </args>
+      <args> e[146] r[239] 40 </args>
+      <args> r[146] e[239] 40 </args>
+      <args> r[146] r[239] 40 </args>
+      <args> e[146] e[203] 50 </args>
+      <args> e[146] r[203] 50 </args>
+      <args> r[146] e[203] 50 </args>
+      <args> r[146] r[203] 50 </args>
+      <args> e[147] e[209] 40 </args>
+      <args> e[147] r[209] 40 </args>
+      <args> r[147] e[209] 40 </args>
+      <args> r[147] r[209] 40 </args>
+      <args> e[148] e[168] 20 </args>
+      <args> e[148] r[168] 20 </args>
+      <args> r[148] e[168] 20 </args>
+      <args> r[148] r[168] 20 </args>
+      <args> e[148] e[167] 30 </args>
+      <args> e[148] r[167] 30 </args>
+      <args> r[148] e[167] 30 </args>
+      <args> r[148] r[167] 30 </args>
+      <args> e[149] e[179] 30 </args>
+      <args> e[149] r[179] 30 </args>
+      <args> r[149] e[179] 30 </args>
+      <args> r[149] r[179] 30 </args>
+      <args> e[149] e[169] 20 </args>
+      <args> e[149] r[169] 20 </args>
+      <args> r[149] e[169] 20 </args>
+      <args> r[149] r[169] 20 </args>
+      <args> e[150] e[204] 20 </args>
+      <args> e[150] r[204] 20 </args>
+      <args> r[150] e[204] 20 </args>
+      <args> r[150] r[204] 20 </args>
+      <args> e[151] e[153] 40 </args>
+      <args> e[151] r[153] 40 </args>
+      <args> r[151] e[153] 40 </args>
+      <args> r[151] r[153] 40 </args>
+      <args> e[154] e[173] 30 </args>
+      <args> e[154] r[173] 30 </args>
+      <args> r[154] e[173] 30 </args>
+      <args> r[154] r[173] 30 </args>
+      <args> e[155] e[204] 50 </args>
+      <args> e[155] r[204] 50 </args>
+      <args> r[155] e[204] 50 </args>
+      <args> r[155] r[204] 50 </args>
+      <args> e[155] e[228] 30 </args>
+      <args> e[155] r[228] 30 </args>
+      <args> r[155] e[228] 30 </args>
+      <args> r[155] r[228] 30 </args>
+      <args> e[156] e[227] 20 </args>
+      <args> e[156] r[227] 20 </args>
+      <args> r[156] e[227] 20 </args>
+      <args> r[156] r[227] 20 </args>
+      <args> e[158] e[210] 50 </args>
+      <args> e[158] r[210] 50 </args>
+      <args> r[158] e[210] 50 </args>
+      <args> r[158] r[210] 50 </args>
+      <args> e[158] e[169] 30 </args>
+      <args> e[158] r[169] 30 </args>
+      <args> r[158] e[169] 30 </args>
+      <args> r[158] r[169] 30 </args>
+      <args> e[159] e[196] 50 </args>
+      <args> e[159] r[196] 50 </args>
+      <args> r[159] e[196] 50 </args>
+      <args> r[159] r[196] 50 </args>
+      <args> e[159] e[189] 50 </args>
+      <args> e[159] r[189] 50 </args>
+      <args> r[159] e[189] 50 </args>
+      <args> r[159] r[189] 50 </args>
+      <args> e[159] e[209] 50 </args>
+      <args> e[159] r[209] 50 </args>
+      <args> r[159] e[209] 50 </args>
+      <args> r[159] r[209] 50 </args>
+      <args> e[160] e[212] 40 </args>
+      <args> e[160] r[212] 40 </args>
+      <args> r[160] e[212] 40 </args>
+      <args> r[160] r[212] 40 </args>
+      <args> e[161] e[171] 20 </args>
+      <args> e[161] r[171] 20 </args>
+      <args> r[161] e[171] 20 </args>
+      <args> r[161] r[171] 20 </args>
+      <args> e[163] e[193] 50 </args>
+      <args> e[163] r[193] 50 </args>
+      <args> r[163] e[193] 50 </args>
+      <args> r[163] r[193] 50 </args>
+      <args> e[164] e[217] 30 </args>
+      <args> e[164] r[217] 30 </args>
+      <args> r[164] e[217] 30 </args>
+      <args> r[164] r[217] 30 </args>
+      <args> e[165] e[208] 20 </args>
+      <args> e[165] r[208] 20 </args>
+      <args> r[165] e[208] 20 </args>
+      <args> r[165] r[208] 20 </args>
+      <args> e[166] e[182] 30 </args>
+      <args> e[166] r[182] 30 </args>
+      <args> r[166] e[182] 30 </args>
+      <args> r[166] r[182] 30 </args>
+      <args> e[166] e[216] 20 </args>
+      <args> e[166] r[216] 20 </args>
+      <args> r[166] e[216] 20 </args>
+      <args> r[166] r[216] 20 </args>
+      <args> e[167] e[168] 30 </args>
+      <args> e[167] r[168] 30 </args>
+      <args> r[167] e[168] 30 </args>
+      <args> r[167] r[168] 30 </args>
+      <args> e[167] e[185] 30 </args>
+      <args> e[167] r[185] 30 </args>
+      <args> r[167] e[185] 30 </args>
+      <args> r[167] r[185] 30 </args>
+      <args> e[169] e[181] 50 </args>
+      <args> e[169] r[181] 50 </args>
+      <args> r[169] e[181] 50 </args>
+      <args> r[169] r[181] 50 </args>
+      <args> e[170] e[188] 50 </args>
+      <args> e[170] r[188] 50 </args>
+      <args> r[170] e[188] 50 </args>
+      <args> r[170] r[188] 50 </args>
+      <args> e[170] e[242] 20 </args>
+      <args> e[170] r[242] 20 </args>
+      <args> r[170] e[242] 20 </args>
+      <args> r[170] r[242] 20 </args>
+      <args> e[171] e[180] 50 </args>
+      <args> e[171] r[180] 50 </args>
+      <args> r[171] e[180] 50 </args>
+      <args> r[171] r[180] 50 </args>
+      <args> e[171] e[173] 50 </args>
+      <args> e[171] r[173] 50 </args>
+      <args> r[171] e[173] 50 </args>
+      <args> r[171] r[173] 50 </args>
+      <args> e[171] e[215] 40 </args>
+      <args> e[171] r[215] 40 </args>
+      <args> r[171] e[215] 40 </args>
+      <args> r[171] r[215] 40 </args>
+      <args> e[172] e[173] 30 </args>
+      <args> e[172] r[173] 30 </args>
+      <args> r[172] e[173] 30 </args>
+      <args> r[172] r[173] 30 </args>
+      <args> e[173] e[215] 30 </args>
+      <args> e[173] r[215] 30 </args>
+      <args> r[173] e[215] 30 </args>
+      <args> r[173] r[215] 30 </args>
+      <args> e[173] e[201] 40 </args>
+      <args> e[173] r[201] 40 </args>
+      <args> r[173] e[201] 40 </args>
+      <args> r[173] r[201] 40 </args>
+      <args> e[175] e[232] 20 </args>
+      <args> e[175] r[232] 20 </args>
+      <args> r[175] e[232] 20 </args>
+      <args> r[175] r[232] 20 </args>
+      <args> e[180] e[195] 50 </args>
+      <args> e[180] r[195] 50 </args>
+      <args> r[180] e[195] 50 </args>
+      <args> r[180] r[195] 50 </args>
+      <args> e[183] e[197] 30 </args>
+      <args> e[183] r[197] 30 </args>
+      <args> r[183] e[197] 30 </args>
+      <args> r[183] r[197] 30 </args>
+      <args> e[184] e[226] 40 </args>
+      <args> e[184] r[226] 40 </args>
+      <args> r[184] e[226] 40 </args>
+      <args> r[184] r[226] 40 </args>
+      <args> e[184] e[203] 20 </args>
+      <args> e[184] r[203] 20 </args>
+      <args> r[184] e[203] 20 </args>
+      <args> r[184] r[203] 20 </args>
+      <args> e[186] e[223] 50 </args>
+      <args> e[186] r[223] 50 </args>
+      <args> r[186] e[223] 50 </args>
+      <args> r[186] r[223] 50 </args>
+      <args> e[186] e[195] 50 </args>
+      <args> e[186] r[195] 50 </args>
+      <args> r[186] e[195] 50 </args>
+      <args> r[186] r[195] 50 </args>
+      <args> e[192] e[249] 40 </args>
+      <args> e[192] r[249] 40 </args>
+      <args> r[192] e[249] 40 </args>
+      <args> r[192] r[249] 40 </args>
+      <args> e[192] e[194] 50 </args>
+      <args> e[192] r[194] 50 </args>
+      <args> r[192] e[194] 50 </args>
+      <args> r[192] r[194] 50 </args>
+      <args> e[194] e[241] 40 </args>
+      <args> e[194] r[241] 40 </args>
+      <args> r[194] e[241] 40 </args>
+      <args> r[194] r[241] 40 </args>
+      <args> e[201] e[218] 50 </args>
+      <args> e[201] r[218] 50 </args>
+      <args> r[201] e[218] 50 </args>
+      <args> r[201] r[218] 50 </args>
+      <args> e[204] e[221] 30 </args>
+      <args> e[204] r[221] 30 </args>
+      <args> r[204] e[221] 30 </args>
+      <args> r[204] r[221] 30 </args>
+      <args> e[205] e[227] 40 </args>
+      <args> e[205] r[227] 40 </args>
+      <args> r[205] e[227] 40 </args>
+      <args> r[205] r[227] 40 </args>
+      <args> e[206] e[238] 50 </args>
+      <args> e[206] r[238] 50 </args>
+      <args> r[206] e[238] 50 </args>
+      <args> r[206] r[238] 50 </args>
+      <args> e[207] e[209] 20 </args>
+      <args> e[207] r[209] 20 </args>
+      <args> r[207] e[209] 20 </args>
+      <args> r[207] r[209] 20 </args>
+      <args> e[209] e[238] 20 </args>
+      <args> e[209] r[238] 20 </args>
+      <args> r[209] e[238] 20 </args>
+      <args> r[209] r[238] 20 </args>
+      <args> e[212] e[217] 50 </args>
+      <args> e[212] r[217] 50 </args>
+      <args> r[212] e[217] 50 </args>
+      <args> r[212] r[217] 50 </args>
+      <args> e[213] e[217] 20 </args>
+      <args> e[213] r[217] 20 </args>
+      <args> r[213] e[217] 20 </args>
+      <args> r[213] r[217] 20 </args>
+      <args> e[214] e[215] 40 </args>
+      <args> e[214] r[215] 40 </args>
+      <args> r[214] e[215] 40 </args>
+      <args> r[214] r[215] 40 </args>
+      <args> e[215] e[218] 20 </args>
+      <args> e[215] r[218] 20 </args>
+      <args> r[215] e[218] 20 </args>
+      <args> r[215] r[218] 20 </args>
+      <args> e[215] e[237] 20 </args>
+      <args> e[215] r[237] 20 </args>
+      <args> r[215] e[237] 20 </args>
+      <args> r[215] r[237] 20 </args>
+      <args> e[216] e[230] 40 </args>
+      <args> e[216] r[230] 40 </args>
+      <args> r[216] e[230] 40 </args>
+      <args> r[216] r[230] 40 </args>
+      <args> e[216] e[224] 30 </args>
+      <args> e[216] r[224] 30 </args>
+      <args> r[216] e[224] 30 </args>
+      <args> r[216] r[224] 30 </args>
+      <args> e[217] e[247] 20 </args>
+      <args> e[217] r[247] 20 </args>
+      <args> r[217] e[247] 20 </args>
+      <args> r[217] r[247] 20 </args>
+      <args> e[217] e[220] 40 </args>
+      <args> e[217] r[220] 40 </args>
+      <args> r[217] e[220] 40 </args>
+      <args> r[217] r[220] 40 </args>
+      <args> e[217] e[218] 40 </args>
+      <args> e[217] r[218] 40 </args>
+      <args> r[217] e[218] 40 </args>
+      <args> r[217] r[218] 40 </args>
+      <args> e[217] e[237] 20 </args>
+      <args> e[217] r[237] 20 </args>
+      <args> r[217] e[237] 20 </args>
+      <args> r[217] r[237] 20 </args>
+      <args> e[226] e[239] 40 </args>
+      <args> e[226] r[239] 40 </args>
+      <args> r[226] e[239] 40 </args>
+      <args> r[226] r[239] 40 </args>
+    </group>
+    <group>
+      <intension> eq(%0,%1) </intension>
+      <args> e[1] r[145] </args>
+      <args> e[145] r[1] </args>
+      <args> e[5] r[238] </args>
+      <args> e[238] r[5] </args>
+      <args> e[9] r[192] </args>
+      <args> e[192] r[9] </args>
+      <args> e[11] r[79] </args>
+      <args> e[79] r[11] </args>
+      <args> e[14] r[106] </args>
+      <args> e[106] r[14] </args>
+      <args> e[15] r[171] </args>
+      <args> e[171] r[15] </args>
+      <args> e[28] r[76] </args>
+      <args> e[76] r[28] </args>
+      <args> e[31] r[218] </args>
+      <args> e[218] r[31] </args>
+      <args> e[32] r[71] </args>
+      <args> e[71] r[32] </args>
+      <args> e[34] r[92] </args>
+      <args> e[92] r[34] </args>
+      <args> e[37] r[201] </args>
+      <args> e[201] r[37] </args>
+      <args> e[45] r[69] </args>
+      <args> e[69] r[45] </args>
+      <args> e[50] r[217] </args>
+      <args> e[217] r[50] </args>
+      <args> e[51] r[217] </args>
+      <args> e[217] r[51] </args>
+      <args> e[56] r[186] </args>
+      <args> e[186] r[56] </args>
+      <args> e[72] r[242] </args>
+      <args> e[242] r[72] </args>
+      <args> e[74] r[177] </args>
+      <args> e[177] r[74] </args>
+      <args> e[76] r[211] </args>
+      <args> e[211] r[76] </args>
+      <args> e[78] r[135] </args>
+      <args> e[135] r[78] </args>
+      <args> e[80] r[177] </args>
+      <args> e[177] r[80] </args>
+      <args> e[82] r[239] </args>
+      <args> e[239] r[82] </args>
+      <args> e[83] r[187] </args>
+      <args> e[187] r[83] </args>
+      <args> e[93] r[157] </args>
+      <args> e[157] r[93] </args>
+      <args> e[95] r[104] </args>
+      <args> e[104] r[95] </args>
+      <args> e[103] r[173] </args>
+      <args> e[173] r[103] </args>
+      <args> e[114] r[160] </args>
+      <args> e[160] r[114] </args>
+      <args> e[114] r[232] </args>
+      <args> e[232] r[114] </args>
+      <args> e[131] r[191] </args>
+      <args> e[191] r[131] </args>
+      <args> e[133] r[151] </args>
+      <args> e[151] r[133] </args>
+      <args> e[135] r[195] </args>
+      <args> e[195] r[135] </args>
+      <args> e[171] r[217] </args>
+      <args> e[217] r[171] </args>
+      <args> e[202] r[217] </args>
+      <args> e[217] r[202] </args>
+      <args> e[227] r[243] </args>
+      <args> e[243] r[227] </args>
+    </group>
+    <group>
+      <nValues>
+        <list> %... </list>
+        <condition> (le,%0) </condition>
+      </nValues>
+      <args> 24 e[21] e[26] e[47] e[57..58] e[104] e[114] e[123] e[128] e[175] e[198] e[212] e[232] r[21] r[26] r[47] r[57..58] r[104] r[114] r[123] r[128] r[175] r[198] r[212] r[232] </args>
+      <args> 31 e[34] e[40] e[52] e[64] e[82] e[92] e[99] e[101] e[117] e[127] e[144] e[146] e[184] e[203] e[226] e[239] r[34] r[40] r[52] r[64] r[82] r[92] r[99] r[101] r[117] r[127] r[144] r[146] r[184] r[203] r[226] r[239] </args>
+      <args> 22 e[44] e[49] e[51] e[93] e[98] e[111] e[129] e[169] e[181] e[202] e[247] r[44] r[49] r[51] r[93] r[98] r[111] r[129] r[169] r[181] r[202] r[247] </args>
+      <args> 26 e[27] e[30] e[53] e[66] e[136] e[147] e[159] e[189] e[196] e[206..207] e[209] e[238] r[27] r[30] r[53] r[66] r[136] r[147] r[159] r[189] r[196] r[206..207] r[209] r[238] </args>
+      <args> 24 e[10] e[50] e[62] e[68] e[124] e[137] e[166] e[178] e[182] e[216] e[224] e[230] e[234] r[10] r[50] r[62] r[68] r[124] r[137] r[166] r[178] r[182] r[216] r[224] r[230] r[234] </args>
+      <args> 2 e[81] e[237] r[81] r[237] </args>
+      <args> 18 e[19] e[29] e[89] e[100] e[140] e[183] e[197] e[233] e[246] r[19] r[29] r[89] r[100] r[140] r[183] r[197] r[233] r[246] </args>
+      <args> 16 e[78] e[155] e[158] e[180] e[195] e[220] e[223] e[228] r[78] r[155] r[158] r[180] r[195] r[220] r[223] r[228] </args>
+      <args> 24 e[8] e[42] e[48] e[61] e[73] e[86] e[110] e[119] e[149] e[157] e[163] e[179] e[193] r[8] r[42] r[48] r[61] r[73] r[86] r[110] r[119] r[149] r[157] r[163] r[179] r[193] </args>
+      <args> 29 e[28] e[38..39] e[46] e[72] e[76] e[112] e[125] e[170] e[174] e[188] e[211] e[222] e[225] e[242] r[28] r[38..39] r[46] r[72] r[76] r[112] r[125] r[170] r[174] r[188] r[211] r[222] r[225] r[242] </args>
+      <args> 24 e[43] e[65] e[70] e[80] e[83] e[87] e[91] e[113] e[118] e[141] e[187] e[243] r[43] r[65] r[70] r[80] r[83] r[87] r[91] r[113] r[118] r[141] r[187] r[243] </args>
+      <args> 17 e[17] e[32] e[56] e[71] e[96..97] e[126] e[162] e[219] r[17] r[32] r[56] r[71] r[96..97] r[126] r[162] r[219] </args>
+      <args> 12 e[75] e[95] e[120] e[154] e[160] e[213] e[245] r[75] r[95] r[120] r[154] r[160] r[213] r[245] </args>
+      <args> 18 e[6] e[15] e[85] e[105] e[148] e[161] e[167..168] e[185] r[6] r[15] r[85] r[105] r[148] r[161] r[167..168] r[185] </args>
+      <args> 12 e[0] e[22] e[115] e[164] e[176] e[200] e[210] r[0] r[22] r[115] r[164] r[176] r[200] r[210] </args>
+      <args> 8 e[36] e[55] e[67] e[90] r[36] r[55] r[67] r[90] </args>
+      <args> 10 e[25] e[103] e[135] e[171] e[173] e[235] r[25] r[103] r[135] r[171] r[173] r[235] </args>
+      <args> 23 e[31] e[37] e[41] e[60] e[131] e[134] e[191] e[201] e[214..215] e[217..218] r[31] r[37] r[41] r[60] r[131] r[134] r[191] r[201] r[214..215] r[217..218] </args>
+      <args> 21 e[5] e[7] e[18] e[35] e[54] e[74] e[142] e[156] e[177] e[205] e[227] r[5] r[7] r[18] r[35] r[54] r[74] r[142] r[156] r[177] r[205] r[227] </args>
+      <args> 24 e[4] e[13..14] e[59] e[94] e[116] e[133] e[150] e[153] e[172] e[231] e[244] r[4] r[13..14] r[59] r[94] r[116] r[133] r[150] r[153] r[172] r[231] r[244] </args>
+      <args> 29 e[1..2] e[9] e[16] e[23..24] e[108..109] e[122] e[145] e[192] e[194] e[241] e[248..249] r[1..2] r[9] r[16] r[23..24] r[108..109] r[122] r[145] r[192] r[194] r[241] r[248..249] </args>
+      <args> 12 e[20] e[77] e[102] e[107] e[143] e[152] e[190] r[20] r[77] r[102] r[107] r[143] r[152] r[190] </args>
+      <args> 26 e[11..12] e[33] e[45] e[69] e[79] e[121] e[130] e[138] e[165] e[208] e[229] e[240] r[11..12] r[33] r[45] r[69] r[79] r[121] r[130] r[138] r[165] r[208] r[229] r[240] </args>
+      <args> 15 e[3] e[88] e[106] e[132] e[151] e[186] e[204] e[221] r[3] r[88] r[106] r[132] r[151] r[186] r[204] r[221] </args>
+      <args> 10 e[63] e[84] e[139] e[199] e[236] r[63] r[84] r[139] r[199] r[236] </args>
+    </group>
+    <maximum>
+      <list> e[] r[] </list>
+      <condition> (eq,aux_gb[0]) </condition>
+    </maximum>
+    <minimum>
+      <list> e[] r[] </list>
+      <condition> (eq,aux_gb[1]) </condition>
+    </minimum>
+  </constraints>
+  <objectives>
+    <minimize> sub(aux_gb[0],aux_gb[1]) </minimize>
+  </objectives>
+</instance>

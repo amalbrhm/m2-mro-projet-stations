@@ -1,0 +1,137 @@
+=== CMD ===
+java -jar C:\solveurs\ace\ACE-2.5.jar C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\XML_files\celar_150_13_15_5_0.800000_29\instance_FO3.xml -t=600000
+
+=== STDOUT ===
+
+[93mACE v2.5 [0m
+
+  [94minstance[0m
+    name:instance_FO3
+    args:C:\Users\AMAL\Desktop\M2 IA\ModÃ©lisation\projetCSP\generated_cop\XML_files\celar_150_13_15_5_0.800000_29\instance_FO3.xml -t=600000
+
+ [33m...Loading[0m variables
+
+ [33m...Loading[0m constraints
+  clique 1 of size 6 {e[36] e[56] e[100] r[36] r[56] r[100]}
+  clique 2 of size 6 {e[30] e[48] e[107] r[30] r[48] r[107]}
+  clique 3 of size 6 {e[40] e[53] e[72] r[40] r[53] r[72]}
+  clique 4 of size 6 {e[12] e[24] e[105] r[12] r[24] r[105]}
+
+  [94mdomains[0m
+    types:2  values:15.807  sizes:[52:302,103:1]
+  [94mvariables[0m
+    count:303  auxiliary:1  arrays:[e:150,r:150,aux_gb:2,_ax_:1]  degrees:[2:2,3:1,5:4,6:38...22:2,23:4,31:2,35:2]
+  [94mconstraints[0m
+    count:1.158  specific:1.158  groups:4  cliques:4  arities:[1:2,2:1136,3:1,6:4...26:1,28:2,30:2,301:2]
+    distribution:[Add3EQ:1,AllDifferentWeak:4,Dist2EQ:150,Dist2GE:916,Maximum:1,Minimum:1,NValuesCstLE:13,ObjVarGE_1:1,ObjVarLE_1:1,Sub2EQ:70]
+    wck:0.48  cpu:1.015  mem:38M858
+  [94mobjective[0m
+    way:min  type:ObjVarLE  arity:1  bounds:-714..714
+
+ [33m...Building[0m solver
+
+  [94msolver[0m
+    guaranteedAC:false
+    wck:0.54  cpu:1.062  mem:45M308
+
+  [94mpreprocessing[0m
+    values:15.807  unsat:false
+    wck:0,004  cpu:1.078  mem:45M308
+
+  [94msearch[0m
+[92mo 476[0m   0.58  ham=0 (0 0 0 0 0)  opth=0
+[92mo 462[0m   0.60  ham=6 (2 2 1 0 1)  opth=1
+    run1  dpts:68..115  effs:4.436  fails:100  wrgs:144  wck:0.00  ngds:7  sols:2  bounds:-714..461
+    run2  dpts:4..45  effs:7.926  fails:200  wrgs:263  wck:0.11  ngds:16  sols:2  bounds:-714..461
+    run3  dpts:6..14  effs:14.586  fails:310  wrgs:395  wck:0.14  ngds:17  sols:2  bounds:-714..461
+[92mo 420[0m   0.73  ham=204 (101 101 1 0 1)  opth=1
+[92mo 406[0m   0.74  ham=123 (60 60 2 0 1)  opth=1
+    run4  dpts:2..117  effs:21.796  fails:431  wrgs:556  wck:0.18  ngds:25  sols:4  bounds:-714..405
+    run5  dpts:3..11  effs:28.703  fails:531  wrgs:679  wck:0.21  ngds:31  sols:4  bounds:-714..405
+    run6  dpts:2..12  effs:36.337  fails:641  wrgs:820  wck:0.23  ngds:44  sols:4  bounds:-714..405
+    run7  dpts:4..8  effs:42.189  fails:762  wrgs:977  wck:0.25  ngds:60  sols:4  bounds:-714..405
+[92mo 392[0m   0.82  ham=278 (137 138 2 0 1)  opth=1
+    run8  dpts:1..115  effs:49.256  fails:895  wrgs:1.154  wck:0.27  ngds:69  sols:5  bounds:-714..391
+    run9  dpts:5..14  effs:53.534  fails:995  wrgs:1.299  wck:0.29  ngds:76  sols:5  bounds:-714..391
+    run10  dpts:1..9  effs:62.786  fails:1.105  wrgs:1.449  wck:0.30  ngds:84  sols:5  bounds:-714..391
+    run11  dpts:3..8  effs:70.223  fails:1.226  wrgs:1.604  wck:0.31  ngds:100  sols:5  bounds:-714..391
+    run12  dpts:2..10  effs:74.733  fails:1.359  wrgs:1.766  wck:0.34  ngds:111  sols:5  bounds:-714..391
+    run13  dpts:2..16  effs:84.080  fails:1.505  wrgs:1.958  wck:0.35  ngds:129  sols:5  bounds:-714..391
+    run14  dpts:2..9  effs:95.570  fails:1.666  wrgs:2.158  wck:0.37  ngds:150  sols:5  bounds:-714..391
+    run15  dpts:3..11  effs:106.938  fails:1.843  wrgs:2.395  wck:0.40  ngds:172  sols:5  bounds:-714..391
+    run16  dpts:2..10  effs:118.544  fails:2.037  wrgs:2.652  wck:0.42  ngds:189  sols:5  bounds:-714..391
+    run17  dpts:2..64  effs:129.056  fails:2.251  wrgs:2.916  wck:0.45  ngds:224  sols:5  bounds:-714..391
+    run18  dpts:2..9  effs:142.667  fails:2.486  wrgs:3.223  wck:0.47  ngds:233  sols:5  bounds:-714..391
+[92mo 378[0m   1.07  ham=259 (128 128 2 0 1)  opth=1
+    run19  dpts:2..115  effs:159.838  fails:2.745  wrgs:3.534  wck:0.50  ngds:260  sols:6  bounds:-714..377
+    run20  dpts:1..5  effs:165.378  fails:2.845  wrgs:3.660  wck:0.56  ngds:274  sols:6  bounds:-714..377
+    run21  dpts:2..5  effs:169.275  fails:2.955  wrgs:3.782  wck:0.60  ngds:314  sols:6  bounds:-714..377
+    run22  dpts:1..4  effs:181.016  fails:3.076  wrgs:3.932  wck:0.61  ngds:339  sols:6  bounds:-714..377
+    run23  dpts:1..5  effs:190.779  fails:3.209  wrgs:4.104  wck:0.65  ngds:370  sols:6  bounds:-714..377
+    run24  dpts:1..5  effs:200.346  fails:3.355  wrgs:4.301  wck:0.68  ngds:374  sols:6  bounds:-714..377
+    run25  dpts:1..5  effs:212.917  fails:3.516  wrgs:4.497  wck:0.72  ngds:400  sols:6  bounds:-714..377
+    run26  dpts:1..4  effs:227.369  fails:3.693  wrgs:4.730  wck:0.75  ngds:416  sols:6  bounds:-714..377
+    run27  dpts:1..4  effs:234.891  fails:3.887  wrgs:4.943  wck:0.80  ngds:437  sols:6  bounds:-714..377
+    run28  dpts:1..5  effs:249.351  fails:4.101  wrgs:5.202  wck:0.83  ngds:457  sols:6  bounds:-714..377
+    run29  dpts:1..4  effs:260.605  fails:4.336  wrgs:5.467  wck:0.87  ngds:490  sols:6  bounds:-714..377
+    run30  dpts:0..5  effs:276.321  fails:4.595  wrgs:5.781  wck:0.91  ngds:508  sols:6  bounds:-714..377
+    run31  dpts:1..5  effs:294.230  fails:4.880  wrgs:6.121  wck:0.96  ngds:620  sols:6  bounds:-714..377
+    run32  dpts:1..6  effs:321.084  fails:5.193  wrgs:6.535  wck:1.03  ngds:628  sols:6  bounds:-714..377
+    run33  dpts:1..5  effs:341.916  fails:5.538  wrgs:6.944  wck:1.11  ngds:726  sols:6  bounds:-714..377
+    run34  dpts:0..6  effs:363.953  fails:5.917  wrgs:7.426  wck:1.16  ngds:741  sols:6  bounds:-714..377
+    run35  dpts:0..7  effs:384.341  fails:6.334  wrgs:7.932  wck:1.23  ngds:742  sols:6  bounds:-714..377
+    run36  dpts:0..5  effs:404.398  fails:6.793  wrgs:8.506  wck:1.28  ngds:754  sols:6  bounds:-714..377
+    run37  dpts:0..4  effs:435.892  fails:7.298  wrgs:9.148  wck:1.32  ngds:777  sols:6  bounds:-714..377
+    run38  dpts:0..4  effs:468.034  fails:7.853  wrgs:9.831  wck:1.39  ngds:792  sols:6  bounds:-714..377
+    run39  dpts:1..7  effs:526.565  fails:8.464  wrgs:10.616  wck:1.46  ngds:840  sols:6  bounds:-714..377
+    run40  dpts:0..5  effs:562.882  fails:9.136  wrgs:11.463  wck:1.65  ngds:853  sols:6  bounds:-714..377
+    run41  dpts:0..7  effs:609.510  fails:9.876  wrgs:12.416  wck:1.78  ngds:886  sols:6  bounds:-714..377
+    run42  dpts:0..4  effs:654.672  fails:10.690  wrgs:13.392  wck:1.89  ngds:904  sols:6  bounds:-714..377
+    run43  dpts:0..5  effs:725.453  fails:11.585  wrgs:14.580  wck:2.01  ngds:913  sols:6  bounds:-714..377
+    run44  dpts:0..5  effs:800.966  fails:12.569  wrgs:15.834  wck:2.21  ngds:925  sols:6  bounds:-714..377
+    run45  dpts:0..7  effs:884.220  fails:13.652  wrgs:17.239  wck:2.44  ngds:934  sols:6  bounds:-714..377
+    run46  dpts:0..7  effs:978.380  fails:14.843  wrgs:18.731  wck:2.70  ngds:956  sols:6  bounds:-714..377
+    run47  dpts:0..6  effs:1.086.029  fails:16.153  wrgs:20.404  wck:2.98  ngds:961  sols:6  bounds:-714..377
+    run48  dpts:0..6  effs:1.195.863  fails:17.595  wrgs:22.243  wck:3.29  ngds:1.002  sols:6  bounds:-714..377
+[33m ...resetting [0mweights (nValues: 15.625)
+    run49  dpts:0..6  effs:1.316.240  fails:19.181  wrgs:24.215  wck:3.61  ngds:1.021  sols:6  bounds:-714..377
+    run50  dpts:0..6  effs:1.470.379  fails:20.925  wrgs:26.525  wck:3.98  ngds:1.042  sols:6  bounds:-714..377
+    run51  dpts:0..6  effs:1.617.639  fails:22.844  wrgs:28.984  wck:4.44  ngds:1.063  sols:6  bounds:-714..377
+    run52  dpts:0..6  effs:1.764.553  fails:24.955  wrgs:31.574  wck:4.89  ngds:1.074  sols:6  bounds:-714..377
+    run53  dpts:0..6  effs:1.951.137  fails:27.277  wrgs:34.479  wck:5.35  ngds:1.084  sols:6  bounds:-714..377
+    run54  dpts:0..6  effs:2.140.722  fails:29.831  wrgs:37.578  wck:5.94  ngds:1.109  sols:6  bounds:-714..377
+    run55  dpts:0..6  effs:2.371.434  fails:32.641  wrgs:41.088  wck:6.48  ngds:1.117  sols:6  bounds:-714..377
+    run56  dpts:0..5  effs:2.607.569  fails:35.732  wrgs:44.919  wck:7.20  ngds:1.128  sols:6  bounds:-714..377
+    run57  dpts:0..6  effs:2.859.226  fails:39.132  wrgs:49.147  wck:7.85  ngds:1.148  sols:6  bounds:-714..377
+    run58  dpts:0..6  effs:3.131.285  fails:42.872  wrgs:53.777  wck:8.56  ngds:1.152  sols:6  bounds:-714..377
+    run59  dpts:0..6  effs:3.312.234  fails:45.305  wrgs:56.850  wck:9.30  ngds:1.152  sols:6  bounds:378..377
+
+  [94mglobal[0m
+    effs:3.312.234  ngds:1.152
+    stop:FULL_EXPLORATION  wrgs:56.850  bound:378  boundWck:1,066  sols:6  sol1Cpu:1,109
+    wck:10.4  cpu:10.796  mem:98M513
+
+
+  Solution 6 in JSON format:
+   {
+    e: [392, 112, 56, 322, 84, 168, 434, 406, 322, 168, 56, 168, 126, 322, 56, 434, 322, 322, 98, 140, 168, 378, 56, 322, 168, 56, 98, 98, 434, 112, 322, 98, 168, 112, 56, 84, 168, 434, 154, 154, 84, 56, 140, 98, 168, 56, 434, 56, 420, 56, 322, 378, 84, 434, 56, 434, 56, 56, 420, 56, 56, 168, 56, 168, 56, 434, 56, 98, 168, 56, 168, 322, 56, 168, 168, 322, 378, 168, 168, 140, 434, 98, 56, 98, 98, 168, 322, 56, 112, 168, 364, 140, 168, 322, 56, 112, 56, 56, 168, 112, 112, 322, 434, 56, 434, 322, 378, 112, 98, 56, 98, 84, 168, 322, 56, 420, 322, 168, 378, 98, 322, 434, 112, 322, 140, 56, 56, 322, 168, 126, 364, 364, 56, 56, 154, 322, 140, 56, 98, 56, 378, 98, 364, 84, 322, 98, 392, 98, 168, 154],
+    r: [126, 378, 322, 56, 350, 434, 168, 140, 56, 434, 322, 434, 392, 56, 322, 168, 56, 56, 364, 406, 434, 112, 322, 56, 434, 322, 364, 364, 168, 378, 56, 364, 434, 378, 322, 350, 434, 168, 420, 420, 350, 322, 406, 364, 434, 322, 168, 322, 154, 322, 56, 112, 350, 168, 322, 168, 322, 322, 154, 322, 322, 434, 322, 434, 322, 168, 322, 364, 434, 322, 434, 56, 322, 434, 434, 56, 112, 434, 434, 406, 168, 364, 322, 364, 364, 434, 56, 322, 378, 434, 98, 406, 434, 56, 322, 378, 322, 322, 434, 378, 378, 56, 168, 322, 168, 56, 112, 378, 364, 322, 364, 350, 434, 56, 322, 154, 56, 434, 112, 364, 56, 168, 378, 56, 406, 322, 322, 56, 434, 392, 98, 98, 322, 322, 420, 56, 406, 322, 364, 322, 112, 364, 98, 350, 56, 364, 126, 364, 434, 420],
+    aux_gb: [434, 56]
+   }
+
+[92ms OPTIMUM FOUND[0m
+[92m
+v[0m  <instantiation id='sol6' type='solution' cost='378'> <list> e[] r[] aux_gb[] </list> <values> 392 112 56 322 84 168 434 406 322 168 56 168 126 322 56 434 322 322 98 140 168 378 56 322 168 56 98 98 434 112 322 98 168 112 56 84 168 434 154 154 84 56 140 98 168 56 434 56 420 56 322 378 84 434 56 434 56 56 420 56 56 168 56 168 56 434 56 98 168 56 168 322 56 168 168 322 378 168 168 140 434 98 56 98 98 168 322 56 112 168 364 140 168 322 56 112 56 56 168 112 112 322 434 56 434 322 378 112 98 56 98 84 168 322 56 420 322 168 378 98 322 434 112 322 140 56 56 322 168 126 364 364 56 56 154 322 140 56 98 56 378 98 364 84 322 98 392 98 168 154   126 378 322 56 350 434 168 140 56 434 322 434 392 56 322 168 56 56 364 406 434 112 322 56 434 322 364 364 168 378 56 364 434 378 322 350 434 168 420 420 350 322 406 364 434 322 168 322 154 322 56 112 350 168 322 168 322 322 154 322 322 434 322 434 322 168 322 364 434 322 434 56 322 434 434 56 112 434 434 406 168 364 322 364 364 434 56 322 378 434 98 406 434 56 322 378 322 322 434 378 378 56 168 322 168 56 112 378 364 322 364 350 434 56 322 154 56 434 112 364 56 168 378 56 406 322 322 56 434 392 98 98 322 322 420 56 406 322 364 322 112 364 98 350 56 364 126 364 434 420   434 56 </values> </instantiation>
+[92m
+d WRONG DECISIONS[0m  56.850
+[92md FOUND SOLUTIONS[0m  6
+[92md BOUND[0m  378
+[92md WCK FIRST[0m 0.58 (476)
+[92md WCK LAST[0m  1.07 (378)
+[92md COMPLETE EXPLORATION[0m
+
+c real time : 10.812
+
+
+=== STDERR ===
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8

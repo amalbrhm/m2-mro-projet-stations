@@ -1,0 +1,13 @@
+=== CMD ===
+java -jar C:\solveurs\choco\choco-parsers-4.10.15-beta.jar C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\XML_files\celar_250_25_15_5_0.820000_20\instance_FO3.xml -limit=600000
+
+=== STDOUT ===
+[C:\Users\AMAL\Desktop\M2 IA\ModÃ©lisation\projetCSP\generated_cop\XML_files\celar_250_25_15_5_0.820000_20\instance_FO3.xml, -limit=600000]
+c Choco 231113
+s UNKNOWN
+d FOUND SOLUTIONS 0
+
+
+
+=== STDERR ===
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8

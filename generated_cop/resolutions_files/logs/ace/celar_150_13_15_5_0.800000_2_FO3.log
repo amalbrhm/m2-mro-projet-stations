@@ -1,0 +1,93 @@
+=== CMD ===
+java -jar C:\solveurs\ace\ACE-2.5.jar C:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP\generated_cop\XML_files\celar_150_13_15_5_0.800000_2\instance_FO3.xml -t=600000
+
+=== STDOUT ===
+
+[93mACE v2.5 [0m
+
+  [94minstance[0m
+    name:instance_FO3
+    args:C:\Users\AMAL\Desktop\M2 IA\ModÃ©lisation\projetCSP\generated_cop\XML_files\celar_150_13_15_5_0.800000_2\instance_FO3.xml -t=600000
+
+ [33m...Loading[0m variables
+
+ [33m...Loading[0m constraints
+  clique 1 of size 6 {e[3] e[24] e[113] r[3] r[24] r[113]}
+  clique 2 of size 6 {e[5] e[26] e[142] r[5] r[26] r[142]}
+  clique 3 of size 6 {e[15] e[16] e[106] r[15] r[16] r[106]}
+  clique 4 of size 6 {e[54] e[88] e[109] r[54] r[88] r[109]}
+
+  [94mdomains[0m
+    types:2  values:15.807  sizes:[52:302,103:1]
+  [94mvariables[0m
+    count:303  auxiliary:1  arrays:[e:150,r:150,aux_gb:2,_ax_:1]  degrees:[2:2,3:1,5:6,6:38...22:2,24:2,28:2,33:2]
+  [94mconstraints[0m
+    count:1.102  specific:1.102  groups:4  cliques:4  arities:[1:2,2:1080,3:1,6:4...26:2,28:2,30:1,301:2]
+    distribution:[Add3EQ:1,AllDifferentWeak:4,Dist2EQ:150,Dist2GE:884,Maximum:1,Minimum:1,NValuesCstLE:13,ObjVarGE_1:1,ObjVarLE_1:1,Sub2EQ:46]
+    wck:0.48  cpu:1.046  mem:36M298
+  [94mobjective[0m
+    way:min  type:ObjVarLE  arity:1  bounds:-714..714
+
+ [33m...Building[0m solver
+
+  [94msolver[0m
+    guaranteedAC:false
+    wck:0.53  cpu:1.062  mem:42M202
+
+  [94mpreprocessing[0m
+    values:15.807  unsat:false
+    wck:0,006  cpu:1.078  mem:42M202
+
+  [94msearch[0m
+[92mo 490[0m   0.58  ham=0 (0 0 0 0 0)  opth=0
+[92mo 476[0m   0.62  ham=14 (6 6 1 0 1)  opth=1
+    run1  dpts:27..127  effs:3.677  fails:100  wrgs:117  wck:0.00  ngds:7  sols:2  bounds:-714..475
+    run2  dpts:13..29  effs:7.624  fails:200  wrgs:235  wck:0.11  ngds:13  sols:2  bounds:-714..475
+[92mo 462[0m   0.71  ham=40 (19 19 1 0 1)  opth=1
+    run3  dpts:4..127  effs:15.231  fails:310  wrgs:380  wck:0.16  ngds:22  sols:3  bounds:-714..461
+    run4  dpts:4..24  effs:23.250  fails:410  wrgs:516  wck:0.26  ngds:35  sols:3  bounds:-714..461
+[92mo 448[0m   0.86  ham=60 (29 29 1 0 1)  opth=1
+    run5  dpts:1..127  effs:30.415  fails:520  wrgs:673  wck:0.32  ngds:54  sols:4  bounds:-714..447
+    run6  dpts:1..5  effs:36.958  fails:620  wrgs:791  wck:0.34  ngds:69  sols:4  bounds:-714..447
+    run7  dpts:0..2  effs:48.471  fails:730  wrgs:936  wck:0.36  ngds:87  sols:4  bounds:-714..447
+    run8  dpts:0..2  effs:59.936  fails:851  wrgs:1.114  wck:0.47  ngds:89  sols:4  bounds:-714..447
+    run9  dpts:0..2  effs:75.096  fails:984  wrgs:1.288  wck:0.53  ngds:100  sols:4  bounds:-714..447
+    run10  dpts:0..2  effs:89.875  fails:1.130  wrgs:1.484  wck:0.66  ngds:109  sols:4  bounds:-714..447
+    run11  dpts:0..2  effs:105.626  fails:1.291  wrgs:1.687  wck:0.73  ngds:118  sols:4  bounds:-714..447
+    run12  dpts:0..2  effs:127.993  fails:1.468  wrgs:1.911  wck:0.84  ngds:124  sols:4  bounds:-714..447
+    run13  dpts:0..2  effs:145.968  fails:1.662  wrgs:2.141  wck:0.97  ngds:134  sols:4  bounds:-714..447
+    run14  dpts:0..2  effs:166.794  fails:1.876  wrgs:2.408  wck:1.08  ngds:152  sols:4  bounds:-714..447
+    run15  dpts:0..2  effs:191.358  fails:2.111  wrgs:2.703  wck:1.24  ngds:158  sols:4  bounds:-714..447
+    run16  dpts:0..2  effs:216.278  fails:2.370  wrgs:3.019  wck:1.40  ngds:159  sols:4  bounds:-714..447
+    run17  dpts:0..2  effs:241.875  fails:2.655  wrgs:3.369  wck:1.58  ngds:170  sols:4  bounds:-714..447
+    run18  dpts:0..2  effs:262.160  fails:2.849  wrgs:3.606  wck:1.72  ngds:170  sols:4  bounds:448..447
+
+  [94mglobal[0m
+    effs:262.160  ngds:170
+    stop:FULL_EXPLORATION  wrgs:3.606  bound:448  boundWck:0,861  sols:4  sol1Cpu:1,125
+    wck:2.37  cpu:2.828  mem:52M687
+
+
+  Solution 4 in JSON format:
+   {
+    e: [126, 70, 14, 14, 14, 14, 14, 42, 14, 336, 56, 14, 14, 14, 14, 98, 56, 14, 112, 42, 70, 14, 14, 56, 98, 14, 126, 56, 392, 14, 14, 70, 112, 70, 336, 42, 56, 112, 56, 336, 14, 14, 14, 42, 14, 14, 14, 84, 56, 14, 14, 84, 14, 70, 392, 14, 98, 336, 14, 14, 70, 42, 140, 14, 336, 42, 98, 14, 14, 56, 56, 14, 14, 336, 56, 126, 14, 98, 364, 70, 14, 56, 336, 448, 14, 14, 14, 14, 42, 56, 14, 14, 56, 126, 84, 84, 56, 336, 112, 42, 14, 126, 14, 14, 98, 140, 336, 112, 140, 140, 70, 112, 126, 392, 98, 70, 140, 336, 126, 14, 112, 126, 126, 112, 112, 14, 14, 336, 14, 42, 126, 434, 14, 84, 14, 392, 42, 14, 14, 448, 14, 126, 392, 70, 14, 84, 70, 336, 336, 56],
+    r: [448, 392, 336, 336, 336, 336, 336, 364, 336, 14, 378, 336, 336, 336, 336, 420, 378, 336, 434, 364, 392, 336, 336, 378, 420, 336, 448, 378, 70, 336, 336, 392, 434, 392, 14, 364, 378, 434, 378, 14, 336, 336, 336, 364, 336, 336, 336, 406, 378, 336, 336, 406, 336, 392, 70, 336, 420, 14, 336, 336, 392, 364, 462, 336, 14, 364, 420, 336, 336, 378, 378, 336, 336, 14, 378, 448, 336, 420, 42, 392, 336, 378, 14, 126, 336, 336, 336, 336, 364, 378, 336, 336, 378, 448, 406, 406, 378, 14, 434, 364, 336, 448, 336, 336, 420, 462, 14, 434, 462, 462, 392, 434, 448, 70, 420, 392, 462, 14, 448, 336, 434, 448, 448, 434, 434, 336, 336, 14, 336, 364, 448, 112, 336, 406, 336, 70, 364, 336, 336, 126, 336, 448, 70, 392, 336, 406, 392, 14, 14, 378],
+    aux_gb: [462, 14]
+   }
+
+[92ms OPTIMUM FOUND[0m
+[92m
+v[0m  <instantiation id='sol4' type='solution' cost='448'> <list> e[] r[] aux_gb[] </list> <values> 126 70 14x5 42 14 336 56 14x4 98 56 14 112 42 70 14 14 56 98 14 126 56 392 14 14 70 112 70 336 42 56 112 56 336 14x3 42 14x3 84 56 14 14 84 14 70 392 14 98 336 14 14 70 42 140 14 336 42 98 14 14 56 56 14 14 336 56 126 14 98 364 70 14 56 336 448 14x4 42 56 14 14 56 126 84 84 56 336 112 42 14 126 14 14 98 140 336 112 140 140 70 112 126 392 98 70 140 336 126 14 112 126 126 112 112 14 14 336 14 42 126 434 14 84 14 392 42 14 14 448 14 126 392 70 14 84 70 336 336 56   448 392 336x5 364 336 14 378 336x4 420 378 336 434 364 392 336 336 378 420 336 448 378 70 336 336 392 434 392 14 364 378 434 378 14 336x3 364 336x3 406 378 336 336 406 336 392 70 336 420 14 336 336 392 364 462 336 14 364 420 336 336 378 378 336 336 14 378 448 336 420 42 392 336 378 14 126 336x4 364 378 336 336 378 448 406 406 378 14 434 364 336 448 336 336 420 462 14 434 462 462 392 434 448 70 420 392 462 14 448 336 434 448 448 434 434 336 336 14 336 364 448 112 336 406 336 70 364 336 336 126 336 448 70 392 336 406 392 14 14 378   462 14 </values> </instantiation>
+[92m
+d WRONG DECISIONS[0m  3.606
+[92md FOUND SOLUTIONS[0m  4
+[92md BOUND[0m  448
+[92md WCK FIRST[0m 0.58 (490)
+[92md WCK LAST[0m  0.86 (448)
+[92md COMPLETE EXPLORATION[0m
+
+c real time : 2.843
+
+
+=== STDERR ===
+Picked up JAVA_TOOL_OPTIONS: -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
