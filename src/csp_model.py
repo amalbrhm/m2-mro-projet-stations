@@ -115,7 +115,7 @@ def functions_objs(emeteur, recepteur, i: int):
 def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
     """
     Construit le modèle PyCSP3 pour l'objectif i, et écrit l'instance XCSP3 sur disque.
-    Ne lance PAS de résolution.
+    Ne lance PAS de résolution !!!
 
     Paramètres
     ----------
@@ -142,43 +142,3 @@ def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
     print(f"Instance XCSP3 écrite : {xml_path}")
     return xml_path
 
-
-# fonction de DEBUG pour tester PyCSP3 en interne
-def debug_solve_with_pycsp3(data: ProblemData, i: int, solver_name: str = "choco", time_limit: int = 60):
-    """
-    Petite fonction pratique pour résoudre directement le modèle avec PyCSP3,
-    sans passer par les solveurs externes (Choco/ACE en Java).
-
-    Elle n'est pas utilisée dans la chaîne principale du projet, mais elle m'a
-    servi à déboguer la modélisation sur des petites instances.
-    """
-    clear()
-    emeteur, recepteur = define_vars(data)
-    satisfy(define_constraints(emeteur, recepteur, data))
-    functions_objs(emeteur, recepteur, i)
-
-    solver_choice = (solver_name or "choco").lower()
-    options = f"-tl={time_limit * 1000} -limitSolutions=1 -stat -seed=0"
-
-    from pycsp3 import values
-    ok = solve(solver=solver_choice, options=options)
-    if ok:
-        e_vals = values(emeteur)
-        r_vals = values(recepteur)
-        if i == 1:
-            obj_val = len(set(e_vals + r_vals))
-        elif i == 2:
-            obj_val = max(e_vals + r_vals)
-        else:
-            all_vals = e_vals + r_vals
-            obj_val = max(all_vals) - min(all_vals)
-        print("DEBUG – solution PyCSP3 :")
-        print("FO =", obj_val)
-        print("E =", e_vals)
-        print("R =", r_vals)
-    else:
-        print("DEBUG – aucune solution trouvée par PyCSP3.")
-
-# exemple d'utilisation de la fonction de debug (commenté dans le projet final)
-# if __name__ == "__main__":
-#     ...

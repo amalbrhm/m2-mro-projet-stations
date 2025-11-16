@@ -3,12 +3,12 @@ generate_xmls.py
 
 Script pour générer les fichiers XCSP3 (XML) à partir des fichiers JSON de données.
 
-Workflow :
+
 - on lit un fichier JSON avec `load_problem_from_file`,
 - on construit le modèle COP avec `build_xcsp_instance` (`csp_model.py`),
 - on écrit le XML dans generated_files_cop/XML_files/<instance>/instance_FOi.xml
 
-Ce script sert surtout à préparer les données pour `run_xml_solvers.py`.
+Ce script sert à préparer les données pour `run_xml_solvers.py`.
 """
 
 import os
@@ -66,7 +66,6 @@ def generate_all_from_directory(directory: str):
 
 
 if __name__ == "__main__":
-    # Exemple d'utilisation :
     # à lancer depuis /projetCSP avec la commande :
     #   python src/generate_xmls.py
     #

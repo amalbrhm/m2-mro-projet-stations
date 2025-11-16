@@ -5,7 +5,7 @@ Script pour lancer les solveurs Java (Choco et ACE) sur les fichiers XML XCSP3
 générés précédemment, puis agréger les résultats dans :
 
 - generated_files_cop/resolutions_files/logs/  : logs détaillés par solveur,
-- generated_files_cop/resolutions_files/results/summary.txt : résumé lisible,
+- generated_files_cop/resolutions_files/results/summary.txt : résumé lisible de toute les sorties,
 - generated_files_cop/resolutions_files/results/summary.csv : tableau pour stats.
 
 C'est ce script qui est utilisé pour faire la comparaison Choco / ACE dans le rapport.
@@ -20,7 +20,7 @@ import subprocess
 import re
 from pathlib import Path
 
-# Regex pour enlever les codes couleurs ANSI (quand ils apparaissent dans les logs)
+# pour enlever les codes couleurs ANSI (quand ils apparaissent dans les logs)
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -29,12 +29,10 @@ def strip_ansi(s: str) -> str:
     return ANSI_ESCAPE.sub("", s)
 
 
-# --- CONFIG PAR RAPPORT À TON ARBORESCENCE -----------------------
-
 # On part du dossier du script : projetCSP/src/
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
-# Résoudre chemins en suivant ton arbo
+# Résoudre chemins de dossiers
 XML_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "XML_files")
 LOG_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files", "logs")
 RESULT_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files", "results")
@@ -46,7 +44,7 @@ os.makedirs(RESULT_ROOT, exist_ok=True)
 CHOCO_JAR = r"C:\solveurs\choco\choco-parsers-4.10.15-beta.jar"
 ACE_JAR   = r"C:\solveurs\ace\ACE-2.5.jar"
 
-# Temps limite pour chaque résolution (en secondes / millisecondes)
+# Temps limite pour chaque résolution (en secondes / puis en millisecondes)
 TIME_LIMIT_SEC = 600  # 10 minutes , 300 = 5 minutes
 TIME_LIMIT_MS = TIME_LIMIT_SEC * 1000
 
@@ -56,7 +54,7 @@ TIME_LIMIT_MS = TIME_LIMIT_SEC * 1000
 def parse_num_solutions(out: str):
     """
     Extrait le nombre de solutions depuis une ligne de type 'd FOUND SOLUTIONS  <n>'.
-    Fonctionne pour ACE et Choco (dès lors qu'ils respectent cette convention).
+    Fonctionne pour ACE et Choco 
     """
     clean = strip_ansi(out)
 
@@ -103,7 +101,7 @@ def parse_objective(out: str):
     if best is not None:
         return best
 
-    # fallback éventuel (Objective = ...)
+    # (Objective = ...)
     clean_out = strip_ansi(out)
     patterns = [
         r"objectiveValue\s*[:=]\s*(-?\d+)",
@@ -141,7 +139,7 @@ def run_solver(solver: str, xml_path: str) -> dict:
     xml_path = os.path.abspath(xml_path)
     xml = Path(xml_path)
 
-    inst_name = xml.parent.name  # mini / celar_xxx
+    inst_name = xml.parent.name  #  celar_xxx
     m = re.search(r"FO(\d+)", xml.name)
     fo = m.group(1) if m else "?"
 
@@ -176,7 +174,7 @@ def run_solver(solver: str, xml_path: str) -> dict:
     # On combine stdout + stderr pour le parsing
     combined = (result.stdout or "") + "\n" + (result.stderr or "")
 
-    # LOG DÉTAILLÉ (utile pour vérifier après coup)
+    # LOG DÉTAILLÉ (pour vérifier après coup)
     with open(log_path, "w", encoding="utf-8") as f:
         f.write("=== CMD ===\n")
         f.write(" ".join(cmd) + "\n\n")
@@ -227,7 +225,7 @@ def main():
     - génère summary.txt et summary.csv.
     """
     xml_files = collect_xml_files()
-    print(f"\n📂 Trouvé {len(xml_files)} fichiers XML à traiter.")
+    print(f"\n Trouvé {len(xml_files)} fichiers XML à traiter.")
 
     summary_txt_path = os.path.join(RESULT_ROOT, "summary.txt")
     summary_csv_path = os.path.join(RESULT_ROOT, "summary.csv")
@@ -242,7 +240,7 @@ def main():
                 row = run_solver(solver, xml_path)
                 all_rows.append(row)
 
-                # Écriture dans summary.txt (version "humaine")
+                # Écriture dans summary.txt version lisible detaillée
                 txt.write(f"Instance : {row['instance']}\n")
                 txt.write(f"Objectif : {row['fo']}\n")
                 txt.write(f"Solveur  : {row['solver']}\n")
@@ -260,7 +258,7 @@ def main():
 
                 txt.write("\n" + "-" * 60 + "\n\n")
 
-    # summary.csv : version "tableau" pour les scripts de stats
+    # summary.csv : version "tableau csv" pour les scripts de stats
     with open(summary_csv_path, "w", newline="", encoding="utf-8") as csvfile:
         fieldnames = ["instance", "fo", "solver", "status", "time_sec",
                       "objective", "num_solutions", "log_path", "is_optimal"]

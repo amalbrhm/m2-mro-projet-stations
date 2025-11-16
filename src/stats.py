@@ -9,7 +9,7 @@ et calculer différentes statistiques :
 - temps moyens (toutes instances),
 - temps moyens et objectifs moyens pour les instances où le solveur est optimal.
 
-Les résultats sont :
+Les résultats suivants sont stockées dans le dossier `generated_files_cop/resolutions_files/results/` :
 - affichés dans la console,
 - écrits dans `stats_means.csv`,
 - et deux petits graphiques (temps moyens) sont sauvegardés en .png.
@@ -29,13 +29,13 @@ SOLVERS = ["choco", "ace"]
 
 
 def parse_bool(x: str) -> bool:
-    """Convertit une chaîne 'true'/'false' (insensible à la casse) en booléen."""
+    """Convertit une chaîne 'true'/'false' en booléen."""
     return str(x).strip().lower() == "true"
 
 
 def safe_float(x: str):
     """
-    Convertit une chaîne en float, en gérant les valeurs vides ou 'nan'.
+    Convertit une chaîne en float
     Retourne math.nan si la conversion échoue.
     """
     x = str(x).strip()
@@ -48,7 +48,7 @@ def safe_float(x: str):
 
 
 def main():
-    # --- 1) Lecture du CSV ---
+    #  1) Lecture du CSV 
     rows = []
     with open(SUMMARY_PATH, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f, delimiter=";")
@@ -69,12 +69,12 @@ def main():
             }
             rows.append(row_parsed)
 
-    # --- 2) Stats d'optimalité comme dans le rapport ---
+    #  2) Stats d'optimalité 
     stats_opt = {
         fo: {"choco": 0, "ace": 0, "both": 0}
         for fo in FO_LIST
     }
-    # opt_flags[(instance, fo)] = { "choco": bool, "ace": bool }
+    # [(instance, fo)] = { "choco": bool, "ace": bool }
     opt_flags = defaultdict(lambda: {"choco": False, "ace": False})
 
     for r in rows:
@@ -87,12 +87,12 @@ def main():
         if d["choco"] and d["ace"]:
             stats_opt[fo]["both"] += 1
 
-    print("=== Statistiques d'optimalité (comme dans le rapport) ===")
+    print("=== Statistiques d'optimalité  ===")
     print(stats_opt)
     print()
 
-    # --- 3) Temps moyens et objectifs moyens ---
-    # On agrège par (fo, solver)
+    # 3) Temps moyens et objectifs moyens 
+    # par (fo, solver)
     agg = {
         fo: {
             solv: {
@@ -167,7 +167,7 @@ def main():
                 f"mean_obj_opt={m['mean_obj_opt']:.3f}"
             )
 
-    # --- 4) Export d'une petite table CSV pour les moyennes ---
+    # 4) Export d'une petite table CSV pour les moyennes 
     out_means_path = os.path.join(
         "generated_files_cop", "resolutions_files", "results", "stats_means.csv"
     )
@@ -193,7 +193,7 @@ def main():
 
     print(f"\n[OK] Fichier de moyennes écrit dans : {out_means_path}")
 
-    # --- 5) Graphiques temps moyens par FO ---
+    # 5) Graphiques temps moyens par FO 
 
     # Graphique 1 : temps moyen (toutes instances) par FO et solveur
     try:
@@ -245,7 +245,7 @@ def main():
         print(f"[OK] Graphique des temps moyens (optima) sauvegardé dans : {out_plot2}")
 
     except Exception as e:
-        # Si jamais matplotlib n'est pas dispo ou autre problème, on ne bloque pas tout
+        # Si matplotlib n'est pas dispo on ne bloque pas tout
         print("[WARN] Impossible de générer les graphiques :", e)
 
 
