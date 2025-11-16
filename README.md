@@ -1,110 +1,218 @@
-# Projet CSP - Génération d'images avec DCGAN
 
-**Groupe 20:**
-- Amal BOURAHMA
+# Projet partie COP – Attribution de fréquences radio
 
-## 📋 Description du Rapport
+Ce projet est réalisé dans le cadre du module **Modélisation & Programmation par Contraintes** du Master IAAA (Aix-Marseille Université).  
+L’objectif est de modéliser et résoudre un problème d’attribution de fréquences radio en utilisant :
 
-Ce projet implémente un **Deep Convolutional Generative Adversarial Network (DCGAN)** pour la génération d'images sur le dataset MNIST. 
+- **PyCSP3** pour la modélisation et la génération d’instances XCSP3 (XML),
+- les solveurs **Choco** et **ACE** (Java),
+- des scripts Python pour automatiser les expériences et l’analyse statistique.
 
-Le rapport couvre :
-- Architecture et concepts des GANs/DCGANs
-- Processus d'entraînement du discriminateur et générateur
-- Résultats et images générées
-- Analyse comparative avec différentes configurations (epochs, batch-size, etc.)
+---
 
-Les modèles entraînés et images d'exemple sont sauvegardés dans le dossier `./outputs`.
+#  1. Organisation du projet
 
-## 📦 Installation
-
-### Prérequis
-- Python 3.8+
-- pip
-
-### Dépendances Obligatoires
-
-```bash
-pip install torch torchvision matplotlib pycsp3
+```
+projetCSP/
+│
+├── donnees/
+│   └── donnees_cop/         # JSON du problème COP
+│
+├── src/
+│   ├── problem_io.py        # Lecture JSON → ProblemData
+│   ├── csp_model.py         # Modélisation COP (PyCSP3)
+│   ├── generate_xmls.py     # Génération des fichiers XCSP3
+│   ├── run_xml_solvers.py   # Exécution Choco & ACE
+│   ├── stats.py             # Analyse statistique
+│   
+└── generated_files_cop/
+    ├── XML_files/           # XML générés depuis les JSON
+    └── resolutions_files/
+        ├── logs/            # logs/sorties solveurs
+        └── results/
+            ├── summary.txt             # Résumé des résultats détaillé
+            ├── summary.csv             # Résumé des résultats (CSV)
+            ├── stats_means.csv         # Analyse statistique des temps
+            ├── mean_times_all.png      # Graphique temps moyens
+            └── mean_times_optimal.png  # Graphique temps optimaux
 ```
 
-Ou installer depuis `requirements.txt` :
-```bash
-pip install -r requirements.txt
-```
+---
 
-### Configuration VS Code (Optionnel mais Recommandé)
+#  2. Installation
 
-1. **Ouvrir le projet:**
-   - File > Open Folder > `c:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP`
+## 2.1. Python
 
-2. **Installer les extensions:**
-   - Python (Microsoft)
-   - Jupyter (Microsoft)
-
-3. **Créer un environnement virtuel:**
-   
-   **Windows (PowerShell):**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-   
-   **Windows (cmd):**
-   ```cmd
-   python -m venv .venv
-   .\.venv\Scripts\activate
-   ```
-
-4. **Installer les dépendances:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-5. **Sélectionner l'interpréteur Python:**
-   - Coin inférieur droit de VS Code > sélectionner `.venv`
-
-## 🚀 Usage
-
-### Option 1 : Exécuter le Script Python
+Créer un environnement :
 
 ```bash
-python dcgans_mnist_start.py --epochs 10 --batch-size 64 --out_dir ./outputs
+python -m venv venv
+source venv/bin/activate      # Linux / Mac
+venv\Scripts\activate         # Windows
 ```
 
-**Paramètres:**
-- `--epochs` : nombre d'epochs d'entraînement (défaut: 10)
-- `--batch-size` : taille des batches (défaut: 64)
-- `--out_dir` : dossier de sortie pour modèles et images (défaut: ./outputs)
+Installer les dépendances :
 
-### Option 2 : Exécuter le Notebook Jupyter
-
-1. Ouvrir `projetCSP (1).ipynb` dans VS Code
-2. Utiliser les boutons "Run" pour exécuter les cellules
-3. Les résultats s'affichent directement dans l'interface Jupyter
-
-### Terminal intégré VS Code
 ```bash
-Ctrl + `  # Ouvre le terminal
-python dcgans_mnist_start.py --epochs 10 --batch-size 64 --out_dir ./outputs
+pip install pycsp3 matplotlib
 ```
 
-## 📂 Structure des Données
+## 2.2. Java
 
-Les données MNIST peuvent être placées à la racine du projet :
+Les solveurs Choco et ACE nécessitent Java :
 
-- `donnees.tar.gz` - Archive compressée des données
-- `donnees_cop/` - Dossier données COP extraites
-- `donnees_wcsp/` - Dossier données WCSP extraites
+```bash
+java -version
+```
 
-**Le notebook détecte automatiquement :**
-- Extrait `donnees.tar.gz` s'il est présent
-- Ou utilise les dossiers `donnees_cop` / `donnees_wcsp` s'ils existent
+→ Java 11+ recommandé.
 
-Exemple : placez les données dans `c:\Users\AMAL\Desktop\M2 IA\Modélisation\projetCSP` et exécutez la première cellule du notebook.
+## 2.3. Solveurs Choco & ACE
 
-## 📁 Fichiers du Projet
+### Choco (XCSP3)
 
-- `dcgans_mnist_start.py` - Script autonome pour entraîner le DCGAN
-- `projetCSP (1).ipynb` - Notebook Jupyter complet
-- `requirements.txt` - Dépendances Python
-- `./outputs/` - Dossier de sortie (modèles et images générées)
+Téléchargement :  
+https://github.com/xcsp3team/pycsp3/tree/master/pycsp3/solvers/choco
+
+Chemin utilisé dans le projet :
+
+```
+C:/solveurs/choco/choco-parsers-4.10.15-beta.jar
+```
+
+À modifier dans `src/run_xml_solvers.py` :
+
+```python
+CHOCO_JAR = r"C:\solveurs\choco\choco-parsers-4.10.15-beta.jar"
+```
+
+### ACE
+
+Dépôt :  
+https://github.com/xcsp3team/pycsp3/tree/master/pycsp3/solvers/ace
+
+Chemin utilisé :
+
+```
+C:/solveurs/ace/ACE-2.5.jar
+```
+
+À modifier dans `src/run_xml_solvers.py` :
+
+```python
+ACE_JAR = r"C:\solveurs\ace\ACE-2.5.jar"
+```
+
+---
+
+# 🧩 3. Données (JSON)
+
+Les données du problème COP sont dans :
+
+```
+donnees/donnees_cop/
+```
+
+Structure JSON :
+- stations (domaines, delta, région)
+- interférences
+- liaisons bidirectionnelles
+- capacités régionales
+
+Lecture assurée par :
+
+```
+problem_io.load_problem_from_file()
+```
+
+---
+
+#  4. Modélisation (csp_model.py)
+
+Variables :
+- `e[i]` : fréquence émetteur station *i*
+- `r[i]` : fréquence récepteur station *i*
+
+Contraintes :
+1. `|e[i] - r[i]| = delta_i`  
+2. Interférences (4 combinaisons)
+3. Liaisons bidirectionnelles
+4. Fréquences distinctes ≤ capacité régionale
+
+Objectifs :
+- **FO1** : minimiser le nombre total de fréquences distinctes  
+- **FO2** : minimiser la fréquence maximale  
+- **FO3** : minimiser `max(freq) - min(freq)`
+
+Génération XCSP3 :
+
+```python
+build_xcsp_instance(data, objective, out_dir)
+```
+
+---
+
+#  5. Pipeline d’exécution (scripts principaux)
+
+##  Étape 1 — Générer les XML
+
+Depuis `src/` :
+
+```bash
+python generate_xmls.py
+```
+
+Cela génère pour chaque instance :
+
+```
+generated_files_cop/XML_files/<instance>/instance_FO1.xml
+generated_files_cop/XML_files/<instance>/instance_FO2.xml
+generated_files_cop/XML_files/<instance>/instance_FO3.xml
+```
+
+---
+
+## Étape 2 — Lancer Choco & ACE
+
+```bash
+python run_xml_solvers.py
+```
+
+Sorties principales :
+
+```
+generated_files_cop/resolutions_files/results/summary.txt
+generated_files_cop/resolutions_files/results/summary.csv
+```
+
+Les logs complets des solveurs sont dans :
+
+```
+generated_files_cop/resolutions_files/logs/
+```
+
+---
+
+##  Étape 3 — Analyse statistique
+
+```bash
+python stats.py
+```
+
+Cela génère :
+- `stats_means.csv`
+- `mean_times_all.png`
+- `mean_times_optimal.png`
+
+Ces résultats correspondent à l’analyse du rapport (comparaison ACE vs Choco).
+
+---
+
+# 6. Notes
+
+- Les chemins des solveurs sont modifiables dans `run_xml_solvers.py`.  
+- Le pipeline final officiel utilise uniquement :
+  1. `generate_xmls.py`
+  2. `run_xml_solvers.py`
+  3. `stats.py`  
+

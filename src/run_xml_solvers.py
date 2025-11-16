@@ -1,3 +1,15 @@
+"""
+run_xml_solvers.py
+
+Script pour lancer les solveurs Java (Choco et ACE) sur les fichiers XML XCSP3
+générés précédemment, puis agréger les résultats dans :
+
+- generated_files_cop/resolutions_files/logs/  : logs détaillés par solveur,
+- generated_files_cop/resolutions_files/results/summary.txt : résumé lisible,
+- generated_files_cop/resolutions_files/results/summary.csv : tableau pour stats.
+
+C'est ce script qui est utilisé pour faire la comparaison Choco / ACE dans le rapport.
+"""
 
 # depuis projetCSP
 
@@ -7,10 +19,15 @@ import time
 import subprocess
 import re
 from pathlib import Path
+
+# Regex pour enlever les codes couleurs ANSI (quand ils apparaissent dans les logs)
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
 
+
 def strip_ansi(s: str) -> str:
+    """Supprime les séquences ANSI d'une chaîne (utile pour parser les logs)."""
     return ANSI_ESCAPE.sub("", s)
+
 
 # --- CONFIG PAR RAPPORT À TON ARBORESCENCE -----------------------
 
@@ -18,18 +35,19 @@ def strip_ansi(s: str) -> str:
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 # Résoudre chemins en suivant ton arbo
-XML_ROOT = os.path.join(BASE_DIR, "generated_files_cop","XML_files")
-LOG_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files","logs")
+XML_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "XML_files")
+LOG_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files", "logs")
 RESULT_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files", "results")
 
 os.makedirs(LOG_ROOT, exist_ok=True)
 os.makedirs(RESULT_ROOT, exist_ok=True)
 
-# Solveurs (à la racine du projet)
+# Solveurs (chemins vers les .jar installés localement)
 CHOCO_JAR = r"C:\solveurs\choco\choco-parsers-4.10.15-beta.jar"
 ACE_JAR   = r"C:\solveurs\ace\ACE-2.5.jar"
 
-TIME_LIMIT_SEC = 600 # 10 minutes , 300 = 5 minutes
+# Temps limite pour chaque résolution (en secondes / millisecondes)
+TIME_LIMIT_SEC = 600  # 10 minutes , 300 = 5 minutes
 TIME_LIMIT_MS = TIME_LIMIT_SEC * 1000
 
 # -----------------------------------------------------------------
@@ -37,8 +55,8 @@ TIME_LIMIT_MS = TIME_LIMIT_SEC * 1000
 
 def parse_num_solutions(out: str):
     """
-    Extrait le nombre de solutions depuis 'd FOUND SOLUTIONS  <n>'.
-    Fonctionne pour ACE et Choco.
+    Extrait le nombre de solutions depuis une ligne de type 'd FOUND SOLUTIONS  <n>'.
+    Fonctionne pour ACE et Choco (dès lors qu'ils respectent cette convention).
     """
     clean = strip_ansi(out)
 
@@ -53,12 +71,22 @@ def parse_num_solutions(out: str):
 
     return None
 
+
 def is_optimal_solution(out: str):
+    """
+    Détecte si le solveur annonce explicitement qu'il a trouvé un optimum.
+    """
     clean = strip_ansi(out)
     return "OPTIMUM FOUND" in clean or "s OPTIMUM FOUND" in clean
 
 
 def parse_objective(out: str):
+    """
+    Extrait la meilleure valeur d'objectif rencontrée dans le flux de sortie.
+
+    On regarde d'abord les lignes qui commencent par 'o <valeur>',
+    puis on a un fallback qui cherche des motifs 'Objective = ...'.
+    """
     best = None
     for line in out.splitlines():
         clean = strip_ansi(line).strip()
@@ -91,10 +119,11 @@ def parse_objective(out: str):
 
     return None
 
+
 def extract_solution_lines(out: str):
     """
-    Extrait les lignes pertinentes de solution (v / o / s),
-    après suppression des codes ANSI.
+    Extrait uniquement les lignes de solution pertinentes (v / o / s)
+    après suppression des codes ANSI. C'est ce qui est écrit dans summary.txt.
     """
     sol = []
     for line in out.splitlines():
@@ -105,6 +134,10 @@ def extract_solution_lines(out: str):
 
 
 def run_solver(solver: str, xml_path: str) -> dict:
+    """
+    Lance un solveur (choco ou ace) sur un fichier XML donné,
+    renvoie un dictionnaire récapitulatif des résultats.
+    """
     xml_path = os.path.abspath(xml_path)
     xml = Path(xml_path)
 
@@ -112,6 +145,7 @@ def run_solver(solver: str, xml_path: str) -> dict:
     m = re.search(r"FO(\d+)", xml.name)
     fo = m.group(1) if m else "?"
 
+    # Dossier pour les logs du solveur
     solver_log_dir = os.path.join(LOG_ROOT, solver)
     os.makedirs(solver_log_dir, exist_ok=True)
     log_path = os.path.join(solver_log_dir, f"{inst_name}_FO{fo}.log")
@@ -142,7 +176,7 @@ def run_solver(solver: str, xml_path: str) -> dict:
     # On combine stdout + stderr pour le parsing
     combined = (result.stdout or "") + "\n" + (result.stderr or "")
 
-    # LOG DÉTAILLÉ
+    # LOG DÉTAILLÉ (utile pour vérifier après coup)
     with open(log_path, "w", encoding="utf-8") as f:
         f.write("=== CMD ===\n")
         f.write(" ".join(cmd) + "\n\n")
@@ -158,24 +192,25 @@ def run_solver(solver: str, xml_path: str) -> dict:
     sol_lines = extract_solution_lines(combined)
     num_solutions = parse_num_solutions(combined)
 
-
-
     return {
-    "instance": inst_name,
-    "fo": f"FO{fo}",
-    "solver": solver,
-    "status": status,
-    "time_sec": round(elapsed, 3),
-    "objective": obj,
-    "num_solutions": num_solutions,
-    "log_path": log_path,
-    "solution_lines": sol_lines,
-    "is_optimal" : is_optimal_solution(combined)
-}
-
+        "instance": inst_name,
+        "fo": f"FO{fo}",
+        "solver": solver,
+        "status": status,
+        "time_sec": round(elapsed, 3),
+        "objective": obj,
+        "num_solutions": num_solutions,
+        "log_path": log_path,
+        "solution_lines": sol_lines,
+        "is_optimal": is_optimal_solution(combined),
+    }
 
 
 def collect_xml_files():
+    """
+    Balaye XML_ROOT et retourne la liste de tous les fichiers .xml
+    correspondant aux différentes fonctions objectives.
+    """
     xml_files = []
     for root, dirs, files in os.walk(XML_ROOT):
         for name in files:
@@ -185,6 +220,12 @@ def collect_xml_files():
 
 
 def main():
+    """
+    Point d'entrée du script :
+    - collecte tous les fichiers XML,
+    - lance Choco et ACE dessus,
+    - génère summary.txt et summary.csv.
+    """
     xml_files = collect_xml_files()
     print(f"\n📂 Trouvé {len(xml_files)} fichiers XML à traiter.")
 
@@ -201,7 +242,7 @@ def main():
                 row = run_solver(solver, xml_path)
                 all_rows.append(row)
 
-                # Écriture dans summary.txt
+                # Écriture dans summary.txt (version "humaine")
                 txt.write(f"Instance : {row['instance']}\n")
                 txt.write(f"Objectif : {row['fo']}\n")
                 txt.write(f"Solveur  : {row['solver']}\n")
@@ -219,24 +260,26 @@ def main():
 
                 txt.write("\n" + "-" * 60 + "\n\n")
 
-    # summary.csv
+    # summary.csv : version "tableau" pour les scripts de stats
     with open(summary_csv_path, "w", newline="", encoding="utf-8") as csvfile:
-        fieldnames = ["instance", "fo", "solver", "status", "time_sec", "objective", "num_solutions", "log_path","is_optimal"]
+        fieldnames = ["instance", "fo", "solver", "status", "time_sec",
+                      "objective", "num_solutions", "log_path", "is_optimal"]
 
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames, delimiter=";")
         writer.writeheader()
         for row in all_rows:
             writer.writerow({
-    "instance": row["instance"],
-    "fo": row["fo"],
-    "solver": row["solver"],
-    "status": row["status"],
-    "time_sec": row["time_sec"],
-    "objective": row["objective"],
-    "num_solutions": row["num_solutions"],
-    "log_path": os.path.relpath(row["log_path"], start=RESULT_ROOT),
-    "is_optimal":row["is_optimal"]
-})
+                "instance": row["instance"],
+                "fo": row["fo"],
+                "solver": row["solver"],
+                "status": row["status"],
+                "time_sec": row["time_sec"],
+                "objective": row["objective"],
+                "num_solutions": row["num_solutions"],
+                # chemin du log relatif au dossier results
+                "log_path": os.path.relpath(row["log_path"], start=RESULT_ROOT),
+                "is_optimal": row["is_optimal"],
+            })
 
     print(f"\n[OK] summary.txt généré dans : {summary_txt_path}")
     print(f"[OK] summary.csv généré dans : {summary_csv_path}")

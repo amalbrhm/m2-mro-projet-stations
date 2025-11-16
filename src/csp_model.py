@@ -1,3 +1,21 @@
+"""
+csp_model.py
+
+Ce fichier contient la modélisation COP du problème d'attribution de fréquences radio,
+telle que décrite dans le rapport :
+
+- variables : pour chaque station i, ei (émetteur) et ri (récepteur),
+- contraintes :
+    * contrainte interne |ei - ri| = delta_i
+    * contraintes d'interférences entre stations voisines
+    * contraintes de liaisons bidirectionnelles
+    * contrainte régionale sur le nombre de fréquences distinctes
+- fonctions objectives FO1, FO2, FO3.
+
+Le but de ce fichier est de construire un modèle PyCSP3 et de générer une instance
+XCSP3 (XML) sans lancer la résolution.
+"""
+
 from typing import Tuple
 from problem_io import ProblemData
 import os
@@ -6,6 +24,14 @@ from pycsp3 import VarArray, abs, NValues, satisfy, minimize, Maximum, Minimum, 
 
 
 def define_vars(data: ProblemData):
+    """
+    Crée les variables PyCSP3 pour les émetteurs et récepteurs.
+
+    emeteur[j] : fréquence de l'émetteur de la station j
+    recepteur[j] : fréquence du récepteur de la station j
+
+    Les domaines sont récupérés depuis data.stations[i].e_dom / r_dom.
+    """
     n = len(data.stations)
     emeteur = VarArray(size=n, dom=[data.stations[i].e_dom for i in range(n)], id="e")
     recepteur = VarArray(size=n, dom=[data.stations[i].r_dom for i in range(n)], id="r")
@@ -13,6 +39,14 @@ def define_vars(data: ProblemData):
 
 
 def define_constraints(emeteur, recepteur, data):
+    """
+    Construit la liste des contraintes du modèle COP :
+
+    1) contrainte interne : |ei - ri| = delta_i
+    2) contraintes d'interférences (4 paires) entre deux stations i et j
+    3) contraintes de liaisons pour les stations liées
+    4) contrainte régionale : nombre de fréquences distinctes par région.
+    """
     contraintes = []
     n = len(data.stations)
 
@@ -23,6 +57,7 @@ def define_constraints(emeteur, recepteur, data):
     seen_pairs = set()
     for interfer in data.interferences:
         i, j, dij = interfer.i, interfer.j, interfer.delta
+        # on évite de traiter deux fois (i,j) et (j,i)
         a, b = (i, j) if i <= j else (j, i)
         if (a, b) in seen_pairs:
             continue
@@ -46,9 +81,10 @@ def define_constraints(emeteur, recepteur, data):
             emeteur[j] == recepteur[i],
         ]
 
-    # 4) quota régional
+    # 4) quota régional : nombre de valeurs distinctes ≤ capacité de la région
     for rc in data.region_caps:
         idxs = [st.id for st in rc.listStations]
+        # on prend toutes les variables e et r de la région
         vars_region = [emeteur[k] for k in idxs] + [recepteur[k] for k in idxs]
         contraintes += [NValues(vars_region) <= rc.limit]
 
@@ -56,6 +92,15 @@ def define_constraints(emeteur, recepteur, data):
 
 
 def functions_objs(emeteur, recepteur, i: int):
+    """
+    Ajoute la fonction objective en fonction du numéro i :
+
+    - FO1 : minimiser le nombre total de fréquences distinctes utilisées,
+    - FO2 : minimiser la fréquence maximale utilisée,
+    - FO3 : minimiser l'écart bande (max - min).
+
+    La fonction ne retourne rien car PyCSP3 gère l'optimisation en interne.
+    """
     if i == 1:
         print("fonction objectif 1 : minimiser le nombre total de fréquences distinctes utilisées")
         minimize(NValues(emeteur + recepteur))
@@ -71,7 +116,19 @@ def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
     """
     Construit le modèle PyCSP3 pour l'objectif i, et écrit l'instance XCSP3 sur disque.
     Ne lance PAS de résolution.
-    Retourne le chemin du fichier XML généré.
+
+    Paramètres
+    ----------
+    data : ProblemData
+        Données du problème (stations, interférences, etc.).
+    i : int
+        Numéro de la fonction objective (1, 2 ou 3).
+    file_name : str
+        Nom du dossier de sortie où sera écrit le XML.
+
+    Retour
+    ------
+    str : chemin du fichier XML généré.
     """
     clear()
     emeteur, recepteur = define_vars(data)
@@ -88,6 +145,13 @@ def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
 
 # fonction de DEBUG pour tester PyCSP3 en interne
 def debug_solve_with_pycsp3(data: ProblemData, i: int, solver_name: str = "choco", time_limit: int = 60):
+    """
+    Petite fonction pratique pour résoudre directement le modèle avec PyCSP3,
+    sans passer par les solveurs externes (Choco/ACE en Java).
+
+    Elle n'est pas utilisée dans la chaîne principale du projet, mais elle m'a
+    servi à déboguer la modélisation sur des petites instances.
+    """
     clear()
     emeteur, recepteur = define_vars(data)
     satisfy(define_constraints(emeteur, recepteur, data))
@@ -115,4 +179,6 @@ def debug_solve_with_pycsp3(data: ProblemData, i: int, solver_name: str = "choco
     else:
         print("DEBUG – aucune solution trouvée par PyCSP3.")
 
-# exemple d'utilisation de la fonction de debug
+# exemple d'utilisation de la fonction de debug (commenté dans le projet final)
+# if __name__ == "__main__":
+#     ...

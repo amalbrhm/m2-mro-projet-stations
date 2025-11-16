@@ -1,4 +1,15 @@
-# example_generate_xml.py
+"""
+generate_xmls.py
+
+Script pour générer les fichiers XCSP3 (XML) à partir des fichiers JSON de données.
+
+Workflow :
+- on lit un fichier JSON avec `load_problem_from_file`,
+- on construit le modèle COP avec `build_xcsp_instance` (`csp_model.py`),
+- on écrit le XML dans generated_files_cop/XML_files/<instance>/instance_FOi.xml
+
+Ce script sert surtout à préparer les données pour `run_xml_solvers.py`.
+"""
 
 import os
 from problem_io import load_problem_from_file
@@ -6,18 +17,24 @@ from csp_model import build_xcsp_instance
 
 
 def generate_one_instance(json_path: str, objective: int):
-    base = os.path.basename(json_path)           
-    inst_name = os.path.splitext(base)[0]        
+    """
+    Génère un fichier XML XCSP3 pour une instance donnée et une FO donnée.
+
+    json_path : chemin du fichier JSON
+    objective : 1, 2 ou 3 (FO1, FO2 ou FO3)
+    """
+    base = os.path.basename(json_path)
+    inst_name = os.path.splitext(base)[0]
 
     # chemin de sortie pour cette instance
-    output_dir = os.path.join("generated_files_cop","XML_files", inst_name)
+    output_dir = os.path.join("generated_files_cop", "XML_files", inst_name)
 
     print(f"\n=== Génération XML pour instance {inst_name}, FO{objective} ===")
 
     # charger données
     data = load_problem_from_file(json_path)
 
-    # générer XML
+    # générer XML via csp_model.build_xcsp_instance
     xml_path = build_xcsp_instance(
         data=data,
         i=objective,
@@ -30,8 +47,8 @@ def generate_one_instance(json_path: str, objective: int):
 
 def generate_all_from_directory(directory: str):
     """
-    Génère XML pour toutes les instances JSON du dossier `directory`
-    et pour FO1, FO2, FO3.
+    Génère les fichiers XML pour toutes les instances JSON du dossier `directory`
+    et pour les trois fonctions objectives FO1, FO2, FO3.
     """
     directory = os.path.abspath(directory)
 
@@ -39,7 +56,7 @@ def generate_all_from_directory(directory: str):
 
     for filename in os.listdir(directory):
         if not filename.endswith(".json"):
-            continue  # ignorer autres fichiers
+            continue  # ignorer les autres fichiers
 
         json_path = os.path.join(directory, filename)
 
@@ -49,6 +66,9 @@ def generate_all_from_directory(directory: str):
 
 
 if __name__ == "__main__":
-    # génére toutes les instances du dossier donnees_cop
-    # il faut le lancer depuis /projetCSP avec la commande : python src/generate_xmls.py 
+    # Exemple d'utilisation :
+    # à lancer depuis /projetCSP avec la commande :
+    #   python src/generate_xmls.py
+    #
+    # Ici, on génère tous les XML pour les instances COP.
     generate_all_from_directory("../projetCSP/donnees/donnees_cop")
