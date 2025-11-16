@@ -105,7 +105,7 @@ ACE_JAR = r"C:\solveurs\ace\ACE-2.5.jar"
 
 ---
 
-# 🧩 3. Données (JSON)
+# 3. Données (JSON)
 
 Les données du problème COP sont dans :
 
