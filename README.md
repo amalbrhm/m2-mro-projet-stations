@@ -235,7 +235,7 @@ avec
 Cela génère pour chaque instance :
 
 ```
-files_wcsp/cellar[0-19].wcs[]
+files_wcsp/cellar[0-19].wcsp
 ```
 ---
 ## Étape 2 — Lancer toulbar2
