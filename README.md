@@ -16,6 +16,7 @@ L’objectif est de modéliser et résoudre un problème d’attribution de fré
 projetCSP/
 │
 ├── donnees/
+|   ├──donnees_wcsp/         # JSON du problème CSPV
 │   └── donnees_cop/         # JSON du problème COP
 │
 ├── src/
@@ -24,7 +25,16 @@ projetCSP/
 │   ├── generate_xmls.py     # Génération des fichiers XCSP3
 │   ├── run_xml_solvers.py   # Exécution Choco & ACE
 │   ├── stats.py             # Analyse statistique
-│   
+|   ├── projet_csp.py        # genere les fichier .wcsp
+|   ├── resolution_with_toulbar2.py # Execution toulbar2 sur tout les fichier wcsp generer
+│
+│
+│
+├── file_wcsp      # contient les fichiers wcsp générés depuis les JSON
+│
+│
+│
+│
 └── generated_files_cop/
     ├── XML_files/           # XML générés depuis les JSON
     └── resolutions_files/
@@ -152,7 +162,7 @@ build_xcsp_instance(data, objective, out_dir)
 
 ---
 
-#  5. Pipeline d’exécution (scripts principaux)
+#  5. Pipeline d’exécution (scripts principaux) pour COP
 
 ##  Étape 1 — Générer les XML
 
@@ -208,7 +218,40 @@ Ces résultats correspondent à l’analyse du rapport (comparaison ACE vs Choco
 
 ---
 
-# 6. Notes
+
+#   5. Pipeline d’exécution (scripts principaux) pour CSPV
+
+##  Étape 1 — Générer les WCSP
+
+Depuis `src/` :
+
+```bash
+python3 ../projet_csp.py c1 c2 c3 
+```
+avec 
+    c1=cout contrainte liaison ,
+    c2= cout contrainte interne ,
+    c3= cout contraint interference
+Cela génère pour chaque instance :
+
+```
+files_wcsp/cellar[0-19].wcs[]
+```
+---
+## Étape 2 — Lancer toulbar2
+
+```bash
+python resolution_with_toulbar2.py
+```
+
+Sorties principales :
+
+```
+affiche les resultats dans le terminal 
+```
+
+---
+#   7. Notes
 
 - Les chemins des solveurs sont modifiables dans `run_xml_solvers.py`.  
 - Le pipeline final officiel utilise uniquement :

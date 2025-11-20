@@ -1,9 +1,26 @@
+"""ce fichier .py permet de genere les fichiers .wscp qui seront donnees au solver toulbar2 pour la resolution du probleme a fin de 
+trouver un optimal.
+
+pour le lancer depuis le terminal taper python3 ../projet_csp.py c1 c2 c3 
+
+avec 
+    c1=cout contrainte liaison ,
+    c2= cout contrainte interne ,
+    c3= cout contraint interference
+    
+"""
+
+
 from typing_extensions import Concatenate
 import os
 import re
 from itertools import product
+from problem_io import load_problem_from_file
+
+import sys
 
 def contrainte_liaison(data,cout):
+    """calculer l'ensemble des entête et tuples pour les contraintes de liaison"""
     n = len(data.stations)
     list_final = []
     list_des_porter = []
@@ -70,6 +87,8 @@ def contrainte_em_re_station(data,cout):
 
 
 def sous_fonction_contrainte_interference(stations, x, y, delta,cout):
+    """calculer l'ensemble des entête et tuples pour les contraintes interne
+    """
     n = len(stations)
     em_i, em_j = stations[x].e_dom, stations[y].e_dom
     rec_i, rec_j = stations[x].r_dom, stations[y].r_dom
@@ -100,6 +119,8 @@ def sous_fonction_contrainte_interference(stations, x, y, delta,cout):
 
 
 def contrainte_interference(data,cout):
+    """calculer l'ensemble des entête et tuples pour les contraintes d'interference
+    """
     list_des_porter = []
     list_final = []
 
@@ -114,10 +135,14 @@ def contrainte_interference(data,cout):
 
 
 def taille_dom(data):
+    """calculer la taille des domaine de chaque variable
+    """
     return [len(st.e_dom) for st in data.stations] + [len(st.r_dom) for st in data.stations]
 
 
 def ecriture_cost_fonc(f, ariete, list_des_porter, default_cost,list_final):
+    """ecrit les deux premières lignes du fichier wcsp
+    """
     for entete, contraintes in zip(list_des_porter, list_final):
         if contraintes:
             f.write(f"{ariete} {entete} {default_cost} {len(contraintes)} \n")
@@ -128,40 +153,57 @@ def ecrire_entete(f, name, nb_variable, dom_max, nb_f_count, list_taille_dom):
     f.write(f"{name} {nb_variable} {dom_max} {nb_f_count} 45000\n")
     f.write(' '.join(map(str, list_taille_dom)) + "\n")
 
-def ecriture_file(f,data,name):
+def ecriture_file(f,data,name,c1,c2,c3):
+    """calcule les contrainte et les entête pour les fichier wcsp
+    c1=cout contrainte liaison ,
+    c2= cout contrainte interne ,
+    c3= cout contraint interference
+    """
     list_taille_dom= taille_dom(data)
     #dom_max=max(list(data.E)+list(data.R))
     dom_max=max(list_taille_dom)
     nb_variable= 2* len(data.stations)
     nb_f_count=0
-    list_des_porter1,list_final1=contrainte_liaison(data,1)
+    list_des_porter1,list_final1=contrainte_liaison(data,c1)
     nb_f_count+= len(list_des_porter1)
-    list_des_porter2,list_final2=contrainte_em_re_station(data,10)
+    list_des_porter2,list_final2=contrainte_em_re_station(data,c2)
     nb_f_count+= len(list_des_porter2)
-    list_des_porter3,list_final3=contrainte_interference(data,100)
+    list_des_porter3,list_final3=contrainte_interference(data,c3)
     nb_f_count+= len(list_des_porter3)
     ecrire_entete(f,name,nb_variable, dom_max,nb_f_count,list_taille_dom)
     ecriture_cost_fonc(f,2,list_des_porter1,0,list_final1 )
     ecriture_cost_fonc(f,2,list_des_porter2,0,list_final2)
     ecriture_cost_fonc(f,2,list_des_porter3,0,list_final3)
 
-def ecriture(fichier_wcsp,i):
-    name="cellar"+str(i)+".wcsp"
+def ecriture(fichier_wcsp,i,c1,c2,c3):
+    """ecriture des fichier wcsp pour toulbar 2 avec 
+    c1=cout contrainte liaison ,
+    c2= cout contrainte interne ,
+    c3= cout contraint interference
+    """
+    name="file_wcsp/cellar"+str(i)+".wcsp"
     print(name)
     data = load_problem_from_file(fichier_wcsp)
     f= open(name,"w")
-    ecriture_file(f,data,"cellar"+str(i))
+    ecriture_file(f,data,"cellar"+str(i),c1,c2,c3)
     f.close()
-
-
-
 
 def extract_nums(filename):
     nums = re.findall(r'[\d.]+', filename)
     return [float(x) for x in nums]
 
-fichier_wcsp = sorted(fichier_wcsp, key=extract_nums)
-for files in range(10):
-    file= fichier_wcsp[files]
-    print(file)
-    ecriture(file,files)
+if __name__=="__main__":
+    if len(sys.argv)<4:
+        print("il faut c1=cout contrainte liaison ,c2= cout contrainte interne ,c3= cout contraint interference")
+        
+    c1,c2,c3= 1,10,100
+    if sys.argv[1] is not  None or sys.argv[2] is not None or sys.argv[3] is not  None :
+        c1,c2,c3=sys.argv[1],sys.argv[2],sys.argv[3]
+    fichiers= os.listdir("donnees/donnees_wcsp")
+    fichier_wcsp= ["donnees/donnees_wcsp"+"/"+f for f in fichiers if os.path.isfile(os.path.join("donnees/donnees_wcsp", f))]
+
+    fichier_wcsp = sorted(fichier_wcsp, key=extract_nums)
+    for files in range(0,20):
+        file= fichier_wcsp[files]
+        print(file)
+        ecriture(file,files,c1,c2,c3)
