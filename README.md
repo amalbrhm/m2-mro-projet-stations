@@ -25,12 +25,12 @@ projetCSP/
 │   ├── generate_xmls.py     # Génération des fichiers XCSP3
 │   ├── run_xml_solvers.py   # Exécution Choco & ACE
 │   ├── stats.py             # Analyse statistique
-|   ├── projet_csp.py        # genere les fichier .wcsp
+|   ├── generate_wcsp.py        # genere les fichier .wcsp
 |   ├── resolution_with_toulbar2.py # Execution toulbar2 sur tout les fichier wcsp generer
 │
 │
 │
-├── file_wcsp      # contient les fichiers wcsp générés depuis les JSON
+├── generated_files_wcsp      # contient les fichiers wcsp générés depuis les JSON
 │
 │
 │
@@ -113,6 +113,16 @@ C:/solveurs/ace/ACE-2.5.jar
 ACE_JAR = r"C:\solveurs\ace\ACE-2.5.jar"
 ```
 
+---
+
+### Toulbar2 
+Dépôt :  
+https://github.com/toulbar2/toulbar2
+
+Installer les dépendances :
+ ```bash
+ pip install toulbar2 
+```
 ---
 
 # 3. Données (JSON)
@@ -226,7 +236,7 @@ Ces résultats correspondent à l’analyse du rapport (comparaison ACE vs Choco
 Depuis `src/` :
 
 ```bash
-python3 ../projet_csp.py c1 c2 c3 
+python3 ../generate_wcsp.py c1 c2 c3 
 ```
 avec 
     c1=cout contrainte liaison ,
