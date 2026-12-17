@@ -11,8 +11,6 @@ générés précédemment, puis agréger les résultats dans :
 C'est ce script qui est utilisé pour faire la comparaison Choco / ACE dans le rapport.
 """
 
-# depuis projetCSP
-
 import os
 import csv
 import time
@@ -29,7 +27,7 @@ def strip_ansi(s: str) -> str:
     return ANSI_ESCAPE.sub("", s)
 
 
-# On part du dossier du script : projetCSP/src/
+# On part du dossier du script : <racine du projet>/src/
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 # Résoudre chemins de dossiers
@@ -40,12 +38,29 @@ RESULT_ROOT = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files",
 os.makedirs(LOG_ROOT, exist_ok=True)
 os.makedirs(RESULT_ROOT, exist_ok=True)
 
-# Solveurs (chemins vers les .jar installés localement)
-CHOCO_JAR = r"C:\solveurs\choco\choco-parsers-4.10.15-beta.jar"
-ACE_JAR   = r"C:\solveurs\ace\ACE-2.5.jar"
+
+
+def _default_jar(solver: str, pattern: str) -> str:
+    """Retourne le .jar fourni avec PyCSP3 pour ce solveur (s'il existe)."""
+    try:
+        import pycsp3
+        solver_dir = Path(pycsp3.__file__).parent / "solvers" / solver
+        jars = sorted(solver_dir.glob(pattern))
+        if jars:
+            return str(jars[-1])
+    except ImportError:
+        pass
+    return ""
+
+
+# Solveurs : chemins vers les .jar.
+# Par défaut on utilise ceux fournis avec PyCSP3 ; on peut les remplacer
+# avec les variables d'environnement CHOCO_JAR et ACE_JAR.
+CHOCO_JAR = os.environ.get("CHOCO_JAR") or _default_jar("choco", "choco*.jar")
+ACE_JAR = os.environ.get("ACE_JAR") or _default_jar("ace", "ACE*.jar")
 
 # Temps limite pour chaque résolution (en secondes / puis en millisecondes)
-TIME_LIMIT_SEC = 600  # 10 minutes , 300 = 5 minutes
+TIME_LIMIT_SEC = int(os.environ.get("TIME_LIMIT_SEC", 600))  # 600 s = 10 minutes
 TIME_LIMIT_MS = TIME_LIMIT_SEC * 1000
 
 # -----------------------------------------------------------------

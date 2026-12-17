@@ -1,271 +1,182 @@
+<img src="docs/logo.svg" alt="Logo" width="72" align="right">
 
-# Projet partie COP – Attribution de fréquences radio
+# Attribution de fréquences radio par programmation par contraintes
 
-Ce projet est réalisé dans le cadre du module **Modélisation & Programmation par Contraintes** du Master IAAA (Aix-Marseille Université).  
-L’objectif est de modéliser et résoudre un problème d’attribution de fréquences radio en utilisant :
+Par [Amy](https://amalbrhm.github.io/) · projet du module **Modélisation & Programmation par Contraintes** du Master IAAA (Aix-Marseille Université).
 
-- **PyCSP3** pour la modélisation et la génération d’instances XCSP3 (XML),
-- les solveurs **Choco** et **ACE** (Java),
-- des scripts Python pour automatiser les expériences et l’analyse statistique.
+On attribue des fréquences d'émission et de réception à un réseau de stations radio (instances de type **CELAR**) en respectant des contraintes d'écart, d'interférence, de liaison et de capacité régionale. Le problème est traité de deux façons :
 
----
+- **COP** (problème d'optimisation sous contraintes) : modèle **PyCSP3**, export **XCSP3**, résolution et comparaison des solveurs **Choco** et **ACE** sur trois fonctions objectives.
+- **WCSP** (CSP valué) : génération de fichiers `.wcsp` avec des coûts sur les contraintes, résolution avec **toulbar2**.
 
-#  1. Organisation du projet
+### Gains et résultats en bref
 
-```
-projetCSP/
-│
-├── donnees/
-|   ├──donnees_wcsp/         # JSON du problème CSPV
-│   └── donnees_cop/         # JSON du problème COP
-│
-├── src/
-│   ├── problem_io.py        # Lecture JSON → ProblemData
-│   ├── csp_model.py         # Modélisation COP (PyCSP3)
-│   ├── generate_xmls.py     # Génération des fichiers XCSP3
-│   ├── run_xml_solvers.py   # Exécution Choco & ACE
-│   ├── stats.py             # Analyse statistique
-|   ├── generate_wcsp.py        # genere les fichier .wcsp
-|   ├── resolution_with_toulbar2.py # Execution toulbar2 sur tout les fichier wcsp generer
-│
-│
-│
-├── generated_files_wcsp      # contient les fichiers wcsp générés depuis les JSON
-│
-│
-│
-│
-└── generated_files_cop/
-    ├── XML_files/           # XML générés depuis les JSON
-    └── resolutions_files/
-        ├── logs/            # logs/sorties solveurs
-        └── results/
-            ├── summary.txt             # Résumé des résultats détaillé
-            ├── summary.csv             # Résumé des résultats (CSV)
-            ├── stats_means.csv         # Analyse statistique des temps
-            ├── mean_times_all.png      # Graphique temps moyens
-            └── mean_times_optimal.png  # Graphique temps optimaux
-```
+Moyennes sur 20 instances de 50 à 500 stations, solutions optimales prouvées par ACE :
+
+| | Spectre disponible | Solution optimale | Gain |
+|---|---|---|---|
+| **FO1** : fréquences distinctes | 52 fréquences | **6,9** fréquences | **−87 %** |
+| **FO2** : fréquence maximale | jusqu'à 728 | **353** | **−52 %**, le haut du spectre est libéré |
+| **FO3** : largeur de bande | 714 | **339** | **−53 %** |
+
+- **ACE prouve l'optimum sur 60 résolutions sur 60**, contre 37 sur 60 pour Choco (limite de 10 min).
+- ACE est **5× plus rapide** que Choco pour FO1, **34×** pour FO3 et **114×** pour FO2 (1,5 s contre 167 s en moyenne).
+- Toutes les contraintes sont respectées : les solutions sont vérifiées une à une (`demo.py` et interface web).
 
 ---
 
-#  2. Installation
-
-## 2.1. Python
-
-Créer un environnement :
+## Démo rapide
 
 ```bash
-python -m venv venv
-source venv/bin/activate      # Linux / Mac
-venv\Scripts\activate         # Windows
+pip install -r requirements.txt   # Java 11+ doit aussi être installé
+python demo.py
 ```
 
-Installer les dépendances :
+La démo charge une instance de 50 stations, la résout avec ACE (fourni avec PyCSP3) pour les trois objectifs, puis **vérifie la solution contrainte par contrainte** :
+
+```
+Instance : celar_50_7_10_5_0.800000_0.json
+  50 stations, 58 interférences, 5 liaisons, 7 régions
+
+Objectif                               Statut   Valeur  Solution valide  Temps (s)
+-------------------------------------  -------  ------  ---------------  ---------
+FO1 : nombre de fréquences distinctes  OPTIMUM  6       oui              2.0
+FO2 : fréquence maximale               OPTIMUM  350     oui              0.7
+FO3 : largeur de bande (max - min)     OPTIMUM  336     oui              0.8
+```
+
+Autre instance ou autre temps limite : `python demo.py donnees/donnees_cop/<instance>.json --time 60`.
+
+---
+
+## Interface web
+
+Le dossier [`docs/`](docs/) contient une page interactive, sans dépendance, qui explique le problème et permet de tester les solutions :
+
+- la problématique et les objectifs, illustrés (bac à sable avec deux stations voisines),
+- un **laboratoire** sur 10 instances réelles (50 et 150 stations) : réseau des stations coloré par région, spectre utilisé, contraintes vérifiées en direct,
+- la solution optimale calculée par ACE pour chaque objectif,
+- un petit solveur par recherche locale qui tourne dans le navigateur, pour comparer avec ACE,
+- la modification manuelle des fréquences d'une station, avec le détail des contraintes respectées ou violées.
+
+Pour l'ouvrir en local :
 
 ```bash
-pip install pycsp3 matplotlib
+python -m http.server -d docs 8000   # puis http://localhost:8000
 ```
 
-## 2.2. Java
-
-Les solveurs Choco et ACE nécessitent Java :
-
-```bash
-java -version
-```
-
-→ Java 11+ recommandé.
-
-## 2.3. Solveurs Choco & ACE
-
-### Choco (XCSP3)
-
-Téléchargement :  
-https://github.com/xcsp3team/pycsp3/tree/master/pycsp3/solvers/choco
-
-Chemin utilisé dans le projet :
-
-```
-C:/solveurs/choco/choco-parsers-4.10.15-beta.jar
-```
-
-À modifier dans `src/run_xml_solvers.py` :
-
-```python
-CHOCO_JAR = r"C:\solveurs\choco\choco-parsers-4.10.15-beta.jar"
-```
-
-### ACE
-
-Dépôt :  
-https://github.com/xcsp3team/pycsp3/tree/master/pycsp3/solvers/ace
-
-Chemin utilisé :
-
-```
-C:/solveurs/ace/ACE-2.5.jar
-```
-
-À modifier dans `src/run_xml_solvers.py` :
-
-```python
-ACE_JAR = r"C:\solveurs\ace\ACE-2.5.jar"
-```
+Les données de la page (`docs/data/`) sont produites par `python src/export_web_data.py`, qui résout chaque instance avec ACE.
 
 ---
 
-### Toulbar2 
-Dépôt :  
-https://github.com/toulbar2/toulbar2
+## Modèle (`src/csp_model.py`)
 
-Installer les dépendances :
- ```bash
- pip install toulbar2 
-```
----
-
-# 3. Données (JSON)
-
-Les données du problème COP sont dans :
-
-```
-donnees/donnees_cop/
-```
-
-Structure JSON :
-- stations (domaines, delta, région)
-- interférences
-- liaisons bidirectionnelles
-- capacités régionales
-
-Lecture assurée par :
-
-```
-problem_io.load_problem_from_file()
-```
-
----
-
-#  4. Modélisation (csp_model.py)
-
-Variables :
-- `e[i]` : fréquence émetteur station *i*
-- `r[i]` : fréquence récepteur station *i*
+Variables, pour chaque station *i* :
+- `e[i]` : fréquence de l'émetteur, dans le domaine propre à la station,
+- `r[i]` : fréquence du récepteur, dans le domaine propre à la station.
 
 Contraintes :
-1. `|e[i] - r[i]| = delta_i`  
-2. Interférences (4 combinaisons)
-3. Liaisons bidirectionnelles
-4. Fréquences distinctes ≤ capacité régionale
+1. écart interne : `|e[i] - r[i]| = delta_i`,
+2. interférences entre stations voisines *i*, *j* : les 4 combinaisons (e/r × e/r) doivent être écartées d'au moins `delta_ij`,
+3. liaisons bidirectionnelles : `e[i] = r[j]` et `e[j] = r[i]`,
+4. capacité régionale : nombre de fréquences distinctes de la région ≤ sa capacité.
 
 Objectifs :
-- **FO1** : minimiser le nombre total de fréquences distinctes  
-- **FO2** : minimiser la fréquence maximale  
-- **FO3** : minimiser `max(freq) - min(freq)`
-
-Génération XCSP3 :
-
-```python
-build_xcsp_instance(data, objective, out_dir)
-```
+- **FO1** : minimiser le nombre total de fréquences distinctes,
+- **FO2** : minimiser la fréquence maximale,
+- **FO3** : minimiser la largeur de bande `max - min`.
 
 ---
 
-#  5. Pipeline d’exécution (scripts principaux) pour COP
+## Résultats (COP, 20 instances, 600 s par résolution)
 
-##  Étape 1 — Générer les XML
+Instances de 50 à 500 stations. Moyennes issues de `generated_files_cop/resolutions_files/results/stats_means.csv` :
 
-Depuis `src/` :
+| Objectif | Solveur | Optimum prouvé | Temps moyen (s) |
+|---|---|---|---|
+| FO1 | Choco | 4 / 20 | 524,5 |
+| FO1 | ACE | **20 / 20** | **101,3** |
+| FO2 | Choco | 18 / 20 | 167,0 |
+| FO2 | ACE | **20 / 20** | **1,5** |
+| FO3 | Choco | 15 / 20 | 294,2 |
+| FO3 | ACE | **20 / 20** | **8,6** |
+
+ACE prouve l'optimalité sur toutes les instances et reste nettement plus rapide que Choco, surtout pour FO2 et FO3.
+
+![Temps moyens par solveur](generated_files_cop/resolutions_files/results/mean_times_all.png)
+
+> **Note :** ces résultats ont été obtenus avec une version précédente du modèle, où les domaines de toutes les stations étaient fusionnés en un domaine commun (c'est ainsi que PyCSP3 interprète une liste de listes). Le modèle actuel utilise le domaine propre à chaque station. Sur l'instance de la démo, les valeurs optimales sont identiques ; pour les autres, relancer le pipeline ci-dessous pour mettre les résultats à jour.
+
+---
+
+## Organisation
+
+```
+.
+├── demo.py                         # démo : résolution + vérification d'une instance
+├── docs/                           # interface web (index.html, app.js, style.css, data/)
+├── requirements.txt
+├── donnees/
+│   ├── donnees_cop/                # 20 instances JSON (partie COP)
+│   ├── donnees_wcsp/               # 20 instances JSON (partie WCSP)
+│   ├── exemple.json                # exemple de format
+│   └── reference/CELAR6-SUB0.wcsp  # instance de référence CELAR
+├── src/
+│   ├── problem_io.py               # lecture JSON → ProblemData
+│   ├── csp_model.py                # modèle COP (PyCSP3)
+│   ├── generate_xmls.py            # génération des fichiers XCSP3
+│   ├── run_xml_solvers.py          # exécution de Choco et ACE
+│   ├── stats.py                    # analyse statistique et graphiques
+│   ├── export_web_data.py          # données de l'interface web (solutions ACE)
+│   ├── generate_wcsp.py            # génération des fichiers .wcsp
+│   └── resolution_with_toulbar2.py # exécution de toulbar2
+└── generated_files_cop/
+    └── resolutions_files/
+        ├── logs/                   # sorties brutes de Choco et ACE
+        └── results/                # summary.csv/.txt, stats_means.csv, graphiques
+```
+
+Les fichiers XCSP3 (`generated_files_cop/XML_files/`) et WCSP (`generated_files_wcsp/`) ne sont pas versionnés : ils se régénèrent avec les scripts ci-dessous.
+
+---
+
+## Installation
 
 ```bash
-python generate_xmls.py
+python -m venv .venv
+source .venv/bin/activate        # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+java -version                    # Java 11+ requis pour Choco et ACE
 ```
 
-Cela génère pour chaque instance :
-
-```
-generated_files_cop/XML_files/<instance>/instance_FO1.xml
-generated_files_cop/XML_files/<instance>/instance_FO2.xml
-generated_files_cop/XML_files/<instance>/instance_FO3.xml
-```
-
----
-
-## Étape 2 — Lancer Choco & ACE
+Les jars de **Choco** et **ACE** sont fournis avec PyCSP3 et utilisés par défaut. Pour utiliser d'autres versions :
 
 ```bash
-python run_xml_solvers.py
+export CHOCO_JAR=/chemin/vers/choco-parsers.jar
+export ACE_JAR=/chemin/vers/ACE.jar
 ```
 
-Sorties principales :
-
-```
-generated_files_cop/resolutions_files/results/summary.txt
-generated_files_cop/resolutions_files/results/summary.csv
-```
-
-Les logs complets des solveurs sont dans :
-
-```
-generated_files_cop/resolutions_files/logs/
-```
+Pour la partie WCSP, installer [toulbar2](https://github.com/toulbar2/toulbar2) (par exemple `sudo apt install toulbar2`) et vérifier que la commande `toulbar2` est dans le PATH.
 
 ---
 
-##  Étape 3 — Analyse statistique
+## Pipeline COP (Choco / ACE)
+
+Toutes les commandes se lancent depuis la racine du projet.
 
 ```bash
-python stats.py
+python src/generate_xmls.py     # 1. JSON → XCSP3 (FO1, FO2, FO3 pour chaque instance)
+python src/run_xml_solvers.py   # 2. résolution par Choco et ACE → logs/ et results/summary.*
+python src/stats.py             # 3. statistiques et graphiques → results/
 ```
 
-Cela génère :
-- `stats_means.csv`
-- `mean_times_all.png`
-- `mean_times_optimal.png`
+Le temps limite par résolution est de 600 s ; il se change avec `TIME_LIMIT_SEC` (par exemple `TIME_LIMIT_SEC=60 python src/run_xml_solvers.py`).
 
-Ces résultats correspondent à l’analyse du rapport (comparaison ACE vs Choco).
-
----
-
-
-#   5. Pipeline d’exécution (scripts principaux) pour CSPV
-
-##  Étape 1 — Générer les WCSP
-
-Depuis `src/` :
+## Pipeline WCSP (toulbar2)
 
 ```bash
-python3 ../generate_wcsp.py c1 c2 c3 
-```
-avec 
-    c1=cout contrainte liaison ,
-    c2= cout contrainte interne ,
-    c3= cout contraint interference
-Cela génère pour chaque instance :
-
-```
-files_wcsp/cellar[0-19].wcsp
-```
----
-## Étape 2 — Lancer toulbar2
-
-```bash
-python resolution_with_toulbar2.py
+python src/generate_wcsp.py 1 10 100        # coûts : liaison, écart interne, interférence
+python src/resolution_with_toulbar2.py 600  # temps limite en secondes
 ```
 
-Sorties principales :
-
-```
-affiche les resultats dans le terminal 
-```
-
----
-#   7. Notes
-
-- Les chemins des solveurs sont modifiables dans `run_xml_solvers.py`.  
-- Le pipeline final officiel utilise uniquement :
-  1. `generate_xmls.py`
-  2. `run_xml_solvers.py`
-  3. `stats.py`  
-
+Le premier script écrit `generated_files_wcsp/cellar0.wcsp` à `cellar19.wcsp` ; le second lance toulbar2 sur chacun et affiche les résultats.

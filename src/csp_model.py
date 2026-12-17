@@ -33,8 +33,10 @@ def define_vars(data: ProblemData):
     Les domaines sont récupérés depuis data.stations[i].e_dom / r_dom.
     """
     n = len(data.stations)
-    emeteur = VarArray(size=n, dom=[data.stations[i].e_dom for i in range(n)], id="e")
-    recepteur = VarArray(size=n, dom=[data.stations[i].r_dom for i in range(n)], id="r")
+    # Domaine propre à chaque station : avec PyCSP3 il faut passer une fonction
+    # de l'indice (une liste de listes serait fusionnée en un seul domaine commun).
+    emeteur = VarArray(size=n, dom=lambda i: data.stations[i].e_dom, id="e")
+    recepteur = VarArray(size=n, dom=lambda i: data.stations[i].r_dom, id="r")
     return emeteur, recepteur
 
 
@@ -112,6 +114,18 @@ def functions_objs(emeteur, recepteur, i: int):
         minimize(Maximum(emeteur + recepteur) - Minimum(emeteur + recepteur))
 
 
+def build_model(data: ProblemData, i: int):
+    """
+    Construit le modèle PyCSP3 complet (variables, contraintes, objectif i)
+    et retourne les tableaux de variables (emeteur, recepteur).
+    """
+    clear()
+    emeteur, recepteur = define_vars(data)
+    satisfy(define_constraints(emeteur, recepteur, data))
+    functions_objs(emeteur, recepteur, i)
+    return emeteur, recepteur
+
+
 def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
     """
     Construit le modèle PyCSP3 pour l'objectif i, et écrit l'instance XCSP3 sur disque.
@@ -130,10 +144,7 @@ def build_xcsp_instance(data: ProblemData, i: int, file_name: str) -> str:
     ------
     str : chemin du fichier XML généré.
     """
-    clear()
-    emeteur, recepteur = define_vars(data)
-    satisfy(define_constraints(emeteur, recepteur, data))
-    functions_objs(emeteur, recepteur, i)
+    build_model(data, i)
 
     out_dir = file_name
     os.makedirs(out_dir, exist_ok=True)

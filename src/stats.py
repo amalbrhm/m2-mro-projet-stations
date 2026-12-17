@@ -22,7 +22,8 @@ import os
 
 import matplotlib.pyplot as plt
 
-SUMMARY_PATH = os.path.join("generated_files_cop", "resolutions_files", "results", "summary.csv")
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SUMMARY_PATH = os.path.join(BASE_DIR, "generated_files_cop", "resolutions_files", "results", "summary.csv")
 
 FO_LIST = ["FO1", "FO2", "FO3"]
 SOLVERS = ["choco", "ace"]
@@ -169,7 +170,7 @@ def main():
 
     # 4) Export d'une petite table CSV pour les moyennes 
     out_means_path = os.path.join(
-        "generated_files_cop", "resolutions_files", "results", "stats_means.csv"
+        BASE_DIR, "generated_files_cop", "resolutions_files", "results", "stats_means.csv"
     )
     with open(out_means_path, "w", newline="", encoding="utf-8") as f:
         fieldnames = [
@@ -217,7 +218,7 @@ def main():
         plt.legend()
 
         out_plot1 = os.path.join(
-            "generated_files_cop", "resolutions_files", "results", "mean_times_all.png"
+            BASE_DIR, "generated_files_cop", "resolutions_files", "results", "mean_times_all.png"
         )
         plt.savefig(out_plot1, bbox_inches="tight")
         plt.close()
@@ -238,7 +239,7 @@ def main():
         plt.legend()
 
         out_plot2 = os.path.join(
-            "generated_files_cop", "resolutions_files", "results", "mean_times_optimal.png"
+            BASE_DIR, "generated_files_cop", "resolutions_files", "results", "mean_times_optimal.png"
         )
         plt.savefig(out_plot2, bbox_inches="tight")
         plt.close()
