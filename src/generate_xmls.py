@@ -15,6 +15,9 @@ import os
 from problem_io import load_problem_from_file
 from csp_model import build_xcsp_instance
 
+# Racine du projet (dossier parent de src/), pour lancer le script depuis n'importe où
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
 
 def generate_one_instance(json_path: str, objective: int):
     """
@@ -27,7 +30,7 @@ def generate_one_instance(json_path: str, objective: int):
     inst_name = os.path.splitext(base)[0]
 
     # chemin de sortie pour cette instance
-    output_dir = os.path.join("generated_files_cop", "XML_files", inst_name)
+    output_dir = os.path.join(BASE_DIR, "generated_files_cop", "XML_files", inst_name)
 
     print(f"\n=== Génération XML pour instance {inst_name}, FO{objective} ===")
 
@@ -66,8 +69,6 @@ def generate_all_from_directory(directory: str):
 
 
 if __name__ == "__main__":
-    # à lancer depuis /projetCSP avec la commande :
-    #   python src/generate_xmls.py
-    #
+    # à lancer depuis la racine du projet : python src/generate_xmls.py
     # Ici, on génère tous les XML pour les instances COP.
-    generate_all_from_directory("../projetCSP/donnees/donnees_cop")
+    generate_all_from_directory(os.path.join(BASE_DIR, "donnees", "donnees_cop"))

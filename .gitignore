@@ -1,0 +1,17 @@
+# Environnements Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Fichiers générés (régénérables avec les scripts de src/)
+generated_files_wcsp/
+generated_files_cop/XML_files/
+solver_*.log
+*.xml
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
