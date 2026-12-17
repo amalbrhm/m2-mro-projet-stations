@@ -33,6 +33,26 @@ Autre instance ou autre temps limite : `python demo.py donnees/donnees_cop/<inst
 
 ---
 
+## Interface web
+
+Le dossier [`docs/`](docs/) contient une page interactive, sans dépendance, qui explique le problème et permet de tester les solutions :
+
+- la problématique et les objectifs, illustrés (bac à sable avec deux stations voisines),
+- un **laboratoire** sur 10 instances réelles (50 et 150 stations) : réseau des stations coloré par région, spectre utilisé, contraintes vérifiées en direct,
+- la solution optimale calculée par ACE pour chaque objectif,
+- un petit solveur par recherche locale qui tourne dans le navigateur, pour comparer avec ACE,
+- la modification manuelle des fréquences d'une station, avec le détail des contraintes respectées ou violées.
+
+Pour l'ouvrir en local :
+
+```bash
+python -m http.server -d docs 8000   # puis http://localhost:8000
+```
+
+Les données de la page (`docs/data/`) sont produites par `python src/export_web_data.py`, qui résout chaque instance avec ACE.
+
+---
+
 ## Modèle (`src/csp_model.py`)
 
 Variables, pour chaque station *i* :
@@ -78,6 +98,7 @@ ACE prouve l'optimalité sur toutes les instances et reste nettement plus rapide
 ```
 .
 ├── demo.py                         # démo : résolution + vérification d'une instance
+├── docs/                           # interface web (index.html, app.js, style.css, data/)
 ├── requirements.txt
 ├── donnees/
 │   ├── donnees_cop/                # 20 instances JSON (partie COP)
@@ -90,6 +111,7 @@ ACE prouve l'optimalité sur toutes les instances et reste nettement plus rapide
 │   ├── generate_xmls.py            # génération des fichiers XCSP3
 │   ├── run_xml_solvers.py          # exécution de Choco et ACE
 │   ├── stats.py                    # analyse statistique et graphiques
+│   ├── export_web_data.py          # données de l'interface web (solutions ACE)
 │   ├── generate_wcsp.py            # génération des fichiers .wcsp
 │   └── resolution_with_toulbar2.py # exécution de toulbar2
 └── generated_files_cop/

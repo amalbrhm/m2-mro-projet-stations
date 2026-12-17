@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attribution de fréquences radio · Programmation par contraintes</title>
+<meta name="description" content="Projet de Master IAAA : attribuer des fréquences radio sans interférence avec la programmation par contraintes (PyCSP3, ACE, Choco, toulbar2).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <p class="kicker">Master IAAA · Aix-Marseille Université · Programmation par contraintes</p>
+    <h1>Attribuer des fréquences radio<br><span class="accent">sans interférence</span></h1>
+    <p class="lead">Des centaines de stations doivent partager un spectre limité. Chacune émet et reçoit sur deux fréquences, ses voisines la brouillent si elles sont trop proches, et chaque région dispose d'un nombre limité de canaux. Ce projet modélise ce casse-tête comme un problème de contraintes et le fait résoudre par des solveurs.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#labo">Tester la solution</a>
+      <a class="btn ghost" href="#probleme">Comprendre le problème</a>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" id="topnav">
+  <a href="#probleme">Problématique</a>
+  <a href="#but">But</a>
+  <a href="#modele">Modèle</a>
+  <a href="#labo">Laboratoire</a>
+  <a href="#resultats">Résultats</a>
+  <a href="https://github.com/amalbrhm/m2-mro-projet-stations" class="gh">Code source</a>
+</nav>
+
+<main>
+
+<section id="probleme" class="section">
+  <h2><span class="num">01</span> La problématique</h2>
+  <p class="intro">Le problème vient des instances <strong>CELAR</strong> (Centre d'Électronique de l'Armement), un banc d'essai classique de l'attribution de fréquences. Une instance décrit un réseau de stations et quatre familles de règles.</p>
+
+  <div class="cards four">
+    <article class="card">
+      <div class="icon" style="--c:var(--e)">
+        <svg viewBox="0 0 48 48"><path d="M24 40V18M16 40h16M24 18l-6-10M24 18l6-10" /><circle cx="24" cy="16" r="3"/></svg>
+      </div>
+      <h3>Une station, deux fréquences</h3>
+      <p>Chaque station possède un <span class="tag e">émetteur</span> et un <span class="tag r">récepteur</span>, chacun avec sa liste de fréquences autorisées. Leur écart doit valoir exactement <code>δ<sub>i</sub></code>.</p>
+    </article>
+    <article class="card">
+      <div class="icon" style="--c:var(--bad)">
+        <svg viewBox="0 0 48 48"><circle cx="14" cy="24" r="4"/><circle cx="34" cy="24" r="4"/><path d="M20 18q4 6 0 12M28 18q-4 6 0 12"/></svg>
+      </div>
+      <h3>Interférences</h3>
+      <p>Deux stations voisines se brouillent si leurs fréquences sont trop proches : les quatre combinaisons émetteur/récepteur doivent être écartées d'au moins <code>Δ<sub>ij</sub></code>.</p>
+    </article>
+    <article class="card">
+      <div class="icon" style="--c:var(--link)">
+        <svg viewBox="0 0 48 48"><circle cx="12" cy="24" r="4"/><circle cx="36" cy="24" r="4"/><path d="M16 21h16M32 27H16"/><path d="M28 17l4 4-4 4M20 23l-4 4 4 4"/></svg>
+      </div>
+      <h3>Liaisons</h3>
+      <p>Certaines paires de stations communiquent entre elles : ce que l'une émet, l'autre doit le recevoir, dans les deux sens (<code>e<sub>i</sub> = r<sub>j</sub></code> et <code>e<sub>j</sub> = r<sub>i</sub></code>).</p>
+    </article>
+    <article class="card">
+      <div class="icon" style="--c:var(--accent)">
+        <svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="6"/><path d="M8 24h32M24 10v28"/></svg>
+      </div>
+      <h3>Capacité régionale</h3>
+      <p>Les stations sont réparties en régions, et chaque région ne peut utiliser qu'un nombre limité de fréquences <em>distinctes</em>.</p>
+    </article>
+  </div>
+
+  <div class="playground">
+    <div class="pg-text">
+      <h3>Essayez : deux stations voisines</h3>
+      <p>Déplacez les curseurs. Le récepteur suit l'émetteur à distance <code>δ</code>. Dès qu'une fréquence de A s'approche à moins de <code>Δ = <span id="pg-delta-label">40</span></code> d'une fréquence de B, il y a interférence.</p>
+      <label>Émetteur de A <input type="range" id="pg-a" min="0" max="700" value="140"></label>
+      <label>Émetteur de B <input type="range" id="pg-b" min="0" max="700" value="420"></label>
+      <p class="pg-status" id="pg-status"></p>
+    </div>
+    <svg id="pg-svg" viewBox="0 0 640 170" role="img" aria-label="Illustration de deux stations et de leurs fréquences"></svg>
+  </div>
+</section>
+
+<section id="but" class="section">
+  <h2><span class="num">02</span> Le but</h2>
+  <p class="intro">Trouver une affectation qui respecte toutes les règles, puis la meilleure selon l'un des trois critères suivants. Moins le spectre est occupé, plus il reste de place pour d'autres réseaux.</p>
+  <div class="cards three">
+    <article class="card objective">
+      <span class="fo">FO1</span>
+      <h3>Moins de fréquences</h3>
+      <p>Minimiser le nombre de fréquences <em>distinctes</em> utilisées par tout le réseau.</p>
+      <div class="mini-spectrum" data-kind="1"></div>
+    </article>
+    <article class="card objective">
+      <span class="fo">FO2</span>
+      <h3>Fréquence maximale la plus basse</h3>
+      <p>Minimiser la plus haute fréquence utilisée, pour libérer le haut du spectre.</p>
+      <div class="mini-spectrum" data-kind="2"></div>
+    </article>
+    <article class="card objective">
+      <span class="fo">FO3</span>
+      <h3>Bande la plus étroite</h3>
+      <p>Minimiser l'écart entre la plus haute et la plus basse fréquence utilisées.</p>
+      <div class="mini-spectrum" data-kind="3"></div>
+    </article>
+  </div>
+</section>
+
+<section id="modele" class="section">
+  <h2><span class="num">03</span> Le modèle</h2>
+  <div class="model">
+    <div class="model-col">
+      <h3>Variables</h3>
+      <p>Pour chaque station <code>i</code> : <code>e[i] ∈ E<sub>i</sub></code> (émetteur) et <code>r[i] ∈ R<sub>i</sub></code> (récepteur), dans les domaines propres à la station.</p>
+      <h3>Contraintes</h3>
+      <ol class="constraints">
+        <li><code>|e[i] − r[i]| = δ<sub>i</sub></code></li>
+        <li><code>|x[i] − y[j]| ≥ Δ<sub>ij</sub></code> pour <code>x, y ∈ {e, r}</code></li>
+        <li><code>e[i] = r[j]</code> et <code>e[j] = r[i]</code> pour chaque liaison</li>
+        <li><code>NValues(e, r de la région k) ≤ cap<sub>k</sub></code></li>
+      </ol>
+    </div>
+    <div class="model-col">
+      <h3>Chaîne d'outils</h3>
+      <div class="pipeline">
+        <div class="step"><b>JSON</b><span>instance</span></div>
+        <div class="arrow"></div>
+        <div class="step"><b>PyCSP3</b><span>modèle COP</span></div>
+        <div class="arrow"></div>
+        <div class="step"><b>XCSP3</b><span>fichier XML</span></div>
+        <div class="arrow"></div>
+        <div class="step split"><b>ACE</b><b>Choco</b><span>solveurs</span></div>
+      </div>
+      <p class="note">Une seconde approche relâche les contraintes en <strong>WCSP</strong> : chaque violation a un coût (liaison, écart interne, interférence) et <strong>toulbar2</strong> minimise le coût total.</p>
+    </div>
+  </div>
+</section>
+
+<section id="labo" class="section labo">
+  <h2><span class="num">04</span> Laboratoire</h2>
+  <p class="intro">Choisissez une instance réelle du projet. Chargez la solution optimale trouvée par ACE, lancez le petit solveur qui tourne dans votre navigateur, ou modifiez vous-même les fréquences d'une station : chaque contrainte est vérifiée en direct.</p>
+
+  <div class="toolbar">
+    <label>Instance <select id="inst"></select></label>
+    <label>Objectif <select id="fo">
+      <option value="FO1">FO1 · fréquences distinctes</option>
+      <option value="FO2">FO2 · fréquence maximale</option>
+      <option value="FO3">FO3 · largeur de bande</option>
+    </select></label>
+    <div class="btn-group">
+      <button class="btn primary" id="btn-opt">Solution optimale (ACE)</button>
+      <button class="btn" id="btn-solve">Résoudre dans le navigateur</button>
+      <button class="btn ghost" id="btn-random">Affectation aléatoire</button>
+    </div>
+  </div>
+
+  <div class="lab-grid">
+    <div class="panel graph-panel">
+      <div class="panel-head">
+        <h3>Réseau</h3>
+        <div class="legend">
+          <span><i class="sw bad"></i>interférence violée</span>
+          <span><i class="sw ok"></i>interférence respectée</span>
+          <span><i class="sw link"></i>liaison</span>
+        </div>
+      </div>
+      <svg id="graph" viewBox="0 0 800 560"></svg>
+      <p class="hint">Couleur = région. Un anneau rouge signale une station en conflit. Cliquez sur une station pour la modifier.</p>
+    </div>
+
+    <div class="side">
+      <div class="panel score">
+        <div class="verdict" id="verdict">Chargement…</div>
+        <div class="metrics">
+          <div class="metric"><span class="label">Violations</span><span class="value" id="m-viol">–</span></div>
+          <div class="metric"><span class="label">Fréquences distinctes</span><span class="value" id="m-fo1">–</span></div>
+          <div class="metric"><span class="label">Fréquence max</span><span class="value" id="m-fo2">–</span></div>
+          <div class="metric"><span class="label">Largeur de bande</span><span class="value" id="m-fo3">–</span></div>
+        </div>
+        <div class="optref" id="optref"></div>
+        <ul class="viol-list" id="viol-breakdown"></ul>
+      </div>
+
+      <div class="panel station-panel" id="station-panel">
+        <h3>Station <span id="st-id">–</span></h3>
+        <p class="muted" id="st-info">Cliquez sur une station du réseau.</p>
+        <div id="st-edit" hidden>
+          <label>Couple (émetteur, récepteur) possible
+            <select id="st-pair"></select>
+          </label>
+          <ul class="st-constraints" id="st-constraints"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel spectrum-panel">
+    <div class="panel-head">
+      <h3>Spectre utilisé</h3>
+      <div class="legend">
+        <span><i class="sw e"></i>émetteurs</span>
+        <span><i class="sw r"></i>récepteurs</span>
+      </div>
+    </div>
+    <svg id="spectrum" viewBox="0 0 1000 150" preserveAspectRatio="none"></svg>
+  </div>
+</section>
+
+<section id="resultats" class="section">
+  <h2><span class="num">05</span> Résultats</h2>
+  <p class="intro">20 instances de 50 à 500 stations, chacune résolue pour les trois objectifs avec une limite de 10 minutes par résolution.</p>
+  <div class="results">
+    <div class="panel">
+      <h3>Optimums prouvés (sur 20)</h3>
+      <div id="chart-opt" class="chart"></div>
+    </div>
+    <div class="panel">
+      <h3>Temps moyen de résolution (s)</h3>
+      <div id="chart-time" class="chart"></div>
+    </div>
+  </div>
+  <p class="takeaway"><strong>ACE prouve l'optimalité sur toutes les instances</strong> et reste nettement plus rapide que Choco : 1,5 s en moyenne contre 167 s pour FO2, 8,6 s contre 294 s pour FO3.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Projet réalisé dans le module Modélisation &amp; Programmation par Contraintes, Master IAAA, Aix-Marseille Université.</p>
+  <p><a href="https://github.com/amalbrhm/m2-mro-projet-stations">Code source sur GitHub</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
