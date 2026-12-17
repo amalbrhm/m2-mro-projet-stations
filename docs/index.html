@@ -139,6 +139,12 @@
   <h2><span class="num">04</span> Laboratoire</h2>
   <p class="intro">Choisissez une instance réelle du projet. Chargez la solution optimale trouvée par ACE, lancez le petit solveur qui tourne dans votre navigateur, ou modifiez vous-même les fréquences d'une station : chaque contrainte est vérifiée en direct.</p>
 
+  <ol class="steps">
+    <li><b>1</b>Choisissez une instance et un objectif.</li>
+    <li><b>2</b>Partez d'une affectation aléatoire (pleine de conflits), puis résolvez ou chargez l'optimum.</li>
+    <li><b>3</b>Cliquez sur une station pour voir ses voisines et changer ses fréquences.</li>
+  </ol>
+
   <div class="toolbar">
     <label>Instance <select id="inst"></select></label>
     <label>Objectif <select id="fo">
@@ -156,15 +162,25 @@
   <div class="lab-grid">
     <div class="panel graph-panel">
       <div class="panel-head">
-        <h3>Réseau</h3>
-        <div class="legend">
-          <span><i class="sw bad"></i>interférence violée</span>
-          <span><i class="sw ok"></i>interférence respectée</span>
-          <span><i class="sw link"></i>liaison</span>
-        </div>
+        <h3>Réseau des stations</h3>
+        <span class="muted small">Chaque point est une station. Cliquez-en une pour voir et changer ses fréquences.</span>
       </div>
-      <svg id="graph" viewBox="0 0 800 560"></svg>
-      <p class="hint">Couleur = région. Un anneau rouge signale une station en conflit. Cliquez sur une station pour la modifier.</p>
+      <div class="graph-wrap">
+        <svg id="graph" viewBox="0 0 800 560" role="img" aria-label="Réseau des stations"></svg>
+        <div class="graph-status" id="graph-status"></div>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+      <div class="regions-box">
+        <div class="regions-title">Régions : fréquences distinctes utilisées / maximum autorisé</div>
+        <div class="regions" id="regions"></div>
+      </div>
+      <div class="graph-legend">
+        <span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#38d1c5"/></svg>Station (couleur = région)</span>
+        <span><svg viewBox="0 0 28 20"><line x1="2" y1="10" x2="26" y2="10" stroke="#5a6699" stroke-width="2"/></svg>Voisines : risque de brouillage</span>
+        <span><svg viewBox="0 0 28 20"><line x1="2" y1="10" x2="26" y2="10" stroke="#ff5c7a" stroke-width="3"/></svg>Brouillage : fréquences trop proches</span>
+        <span><svg viewBox="0 0 28 20"><line x1="2" y1="10" x2="26" y2="10" stroke="#c38bff" stroke-width="2" stroke-dasharray="4 3"/></svg>Liaison : elles communiquent</span>
+        <span><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5" fill="#7c8cff"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="#ff5c7a" stroke-width="2"/></svg>Station en conflit</span>
+      </div>
     </div>
 
     <div class="side">

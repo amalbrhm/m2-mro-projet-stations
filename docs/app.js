@@ -287,7 +287,7 @@ function regionExcess(k) {
 }
 function evaluate() {
   const { stations, interferences, links, regions } = lab.inst;
-  const res = { internal: 0, domain: 0, interf: 0, link: 0, region: 0, badNodes: new Set(), badEdges: new Set(), badLinks: new Set(), badRegions: new Set() };
+  const res = { internal: 0, domain: 0, interf: 0, link: 0, region: 0, badNodes: new Set(), solverBad: new Set(), badEdges: new Set(), badLinks: new Set(), badRegions: new Set() };
   stations.forEach((s, i) => {
     if (!s.e_dom.includes(lab.e[i]) || !s.r_dom.includes(lab.r[i])) { res.domain++; res.badNodes.add(i); }
     if (Math.abs(lab.e[i] - lab.r[i]) !== s.delta) { res.internal++; res.badNodes.add(i); }
@@ -301,8 +301,9 @@ function evaluate() {
   });
   regions.forEach((_, k) => {
     const { excess } = regionExcess(k);
-    if (excess) { res.region += excess; res.badRegions.add(k); lab.regionStations[k].forEach((s) => res.badNodes.add(s)); }
+    if (excess) { res.region += excess; res.badRegions.add(k); lab.regionStations[k].forEach((s) => res.solverBad.add(s)); }
   });
+  res.badNodes.forEach((i) => res.solverBad.add(i));
   res.total = res.internal + res.domain + res.interf + res.link + res.region;
   const all = lab.e.concat(lab.r);
   res.fo1 = new Set(all).size;
@@ -316,6 +317,7 @@ const objectiveValue = (fo, all) => {
   return fo === "FO2" ? mx : mx - Math.min(...all);
 };
 
+/* ---------- Mise en page du réseau (force dirigée) ---------- */
 /* ---------- Mise en page du réseau (force dirigée) ---------- */
 function layoutGraph() {
   const { stations, interferences, links } = lab.inst;
@@ -361,22 +363,50 @@ function layoutGraph() {
   lab.pos = p;
 }
 
+function convexHull(pts) {
+  const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (P.length < 3) return P;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = [], upper = [];
+  for (const p of P) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop(); lower.push(p); }
+  for (const p of P.slice().reverse()) { while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop(); upper.push(p); }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+}
+
 function drawGraph() {
   const svg = $("#graph");
   svg.innerHTML = "";
   const { stations, interferences, links } = lab.inst;
-  const gE = el("g", {}, svg), gL = el("g", {}, svg), gN = el("g", {}, svg);
+  const gH = el("g", {}, svg), gE = el("g", {}, svg), gL = el("g", {}, svg), gN = el("g", {}, svg);
+  lab.labelLayer = el("g", {}, svg);
+  const bg = el("rect", { x: 0, y: 0, width: 800, height: 560, fill: "transparent" }, gH);
+  bg.addEventListener("click", () => { if (lab.sel !== null) selectStation(lab.sel); });
   lab.edgeEls = interferences.map((it) => el("line", { class: "edge", x1: lab.pos[it.i][0], y1: lab.pos[it.i][1], x2: lab.pos[it.j][0], y2: lab.pos[it.j][1] }, gE));
   lab.linkEls = links.map(([i, j]) => el("line", { class: "link", x1: lab.pos[i][0], y1: lab.pos[i][1], x2: lab.pos[j][0], y2: lab.pos[j][1] }, gL));
   const rad = stations.length > 100 ? 8 : 11;
+  const tip = $("#tooltip");
+  tip.hidden = true;
   lab.nodeEls = stations.map((s, i) => {
     const g = el("g", { class: "node", transform: `translate(${lab.pos[i][0]},${lab.pos[i][1]})`, tabindex: 0, role: "button", "aria-label": `Station ${i}` }, gN);
     el("circle", { class: "halo", r: rad + 4 }, g);
     el("circle", { class: "core", r: rad, fill: regionColor(s.region) }, g);
     if (rad > 9) el("text", {}, g).textContent = i;
-    const t = el("title", {}, g); t.textContent = `Station ${i} · région ${s.region}`;
-    g.addEventListener("click", () => selectStation(i));
+    g.addEventListener("click", (ev) => { ev.stopPropagation(); selectStation(i); });
     g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") selectStation(i); });
+    g.addEventListener("mouseenter", () => {
+      const res = lab.lastEval;
+      const conflicts = lab.nbrs[i].filter(([j, d]) => interfViol(i, j, d)).length;
+      const linkBad = lab.linkNbrs[i].filter((j) => lab.e[i] !== lab.r[j] || lab.e[j] !== lab.r[i]).length;
+      tip.innerHTML = `<b>Station ${i}</b> · région ${s.region}<br>émetteur <b class="e">${lab.e[i]}</b> · récepteur <b class="r">${lab.r[i]}</b><br>` +
+        `${lab.nbrs[i].length} voisine${lab.nbrs[i].length > 1 ? "s" : ""}, ${lab.linkNbrs[i].length} liaison${lab.linkNbrs[i].length > 1 ? "s" : ""}<br>` +
+        (res && res.badNodes.has(i) ? `<span class="bad">✗ ${conflicts ? conflicts + " brouillage" + (conflicts > 1 ? "s" : "") : ""}${conflicts && linkBad ? ", " : ""}${linkBad ? "liaison non respectée" : ""}</span>` : `<span class="ok">✓ aucun conflit</span>`);
+      const wrap = $("#graph").getBoundingClientRect(), sc = wrap.width / 800;
+      let x = lab.pos[i][0] * sc + 16, y = lab.pos[i][1] * sc + 12;
+      if (x > wrap.width - 200) x -= 220;
+      if (y > wrap.height - 100) y -= 110;
+      tip.style.left = x + "px"; tip.style.top = y + "px"; tip.hidden = false;
+    });
+    g.addEventListener("mouseleave", () => (tip.hidden = true));
     return g;
   });
 }
@@ -388,6 +418,25 @@ function refresh() {
   lab.edgeEls.forEach((l, k) => l.classList.toggle("bad", res.badEdges.has(k)));
   lab.linkEls.forEach((l, k) => l.classList.toggle("bad", res.badLinks.has(k)));
   lab.nodeEls.forEach((g, i) => { g.classList.toggle("bad", res.badNodes.has(i)); g.classList.toggle("sel", lab.sel === i); });
+  $("#regions").innerHTML = lab.inst.regions.map((cap, k) => {
+    const { used } = regionExcess(k);
+    const bad = used > cap;
+    const sel = lab.sel !== null && lab.inst.stations[lab.sel].region === k;
+    return `<div class="reg${bad ? " bad" : ""}${sel ? " sel" : ""}" title="Région ${k} : ${used} fréquences distinctes utilisées sur ${cap} autorisées">
+      <span class="chip" style="background:${regionColor(k)}"></span><span class="rname">R${k}</span>
+      <span class="gauge"><i style="width:${Math.min(100, (used / cap) * 100)}%;background:${bad ? "var(--bad)" : regionColor(k)}"></i></span>
+      <span class="rval">${used}/${cap}</span></div>`;
+  }).join("");
+  drawFocus(res);
+  const gs = $("#graph-status");
+  if (res.total === 0) { gs.textContent = "✓ Aucun conflit"; gs.className = "graph-status ok"; }
+  else {
+    const parts = [];
+    if (res.badEdges.size) parts.push(`${res.badEdges.size} brouillage${res.badEdges.size > 1 ? "s" : ""}`);
+    if (res.badLinks.size) parts.push(`${res.badLinks.size} liaison${res.badLinks.size > 1 ? "s" : ""} rompue${res.badLinks.size > 1 ? "s" : ""}`);
+    if (res.badRegions.size) parts.push(`${res.badRegions.size} région${res.badRegions.size > 1 ? "s" : ""} saturée${res.badRegions.size > 1 ? "s" : ""}`);
+    gs.textContent = "✗ " + parts.join(" · "); gs.className = "graph-status bad";
+  }
 
   const v = $("#verdict");
   if (res.total === 0) { v.textContent = "✓ Solution valide : toutes les contraintes sont respectées"; v.className = "verdict ok"; }
@@ -442,6 +491,34 @@ function drawSpectrum() {
     el("rect", { x: X(+f) - 3, y: 68, width: 6, height: h, rx: 2, fill: "#ffb547", opacity: sel !== null && lab.r[sel] !== +f ? 0.35 : 0.95 }, svg);
   }
   el("text", { x: X(mn), y: 20, "text-anchor": "start", style: "fill:#a3b1ff" }, svg).textContent = `bande ${mn} → ${mx}`;
+}
+
+/* Mise en avant de la station sélectionnée : voisines, liaisons et écarts. */
+function drawFocus(res) {
+  const svg = $("#graph");
+  const layer = lab.labelLayer;
+  layer.innerHTML = "";
+  const i = lab.sel;
+  svg.classList.toggle("focus", i !== null);
+  lab.nodeEls.forEach((g) => g.classList.remove("nb"));
+  lab.edgeEls.forEach((l) => l.classList.remove("nb"));
+  lab.linkEls.forEach((l) => l.classList.remove("nb"));
+  if (i === null) return;
+  lab.inst.interferences.forEach((it, k) => {
+    if (it.i !== i && it.j !== i) return;
+    const j = it.i === i ? it.j : it.i;
+    lab.edgeEls[k].classList.add("nb");
+    lab.nodeEls[j].classList.add("nb");
+    const gap = Math.min(...[[lab.e[i], lab.e[j]], [lab.e[i], lab.r[j]], [lab.r[i], lab.e[j]], [lab.r[i], lab.r[j]]].map(([a, b]) => Math.abs(a - b)));
+    const ok = gap >= it.delta;
+    const [x, y] = [lab.pos[i][0] * 0.3 + lab.pos[j][0] * 0.7, lab.pos[i][1] * 0.3 + lab.pos[j][1] * 0.7];
+    el("text", { class: "gap-label", x, y: y - 14, fill: ok ? "#3ddc84" : "#ff5c7a" }, layer).textContent = `${ok ? "✓" : "✗"} ${gap} ${ok ? "≥" : "<"} ${it.delta}`;
+  });
+  lab.inst.links.forEach(([a, b], k) => {
+    if (a !== i && b !== i) return;
+    lab.linkEls[k].classList.add("nb");
+    lab.nodeEls[a === i ? b : a].classList.add("nb");
+  });
 }
 
 /* ---------- Panneau station ---------- */
@@ -519,7 +596,7 @@ function stopSolver() {
 }
 function badUnits(movable) {
   const res = evaluate();
-  return movable.filter((u) => u.members.some((m) => res.badNodes.has(m) || freqPenalty(m) > 0));
+  return movable.filter((u) => u.members.some((m) => res.solverBad.has(m) || freqPenalty(m) > 0));
 }
 /* Un pas de min-conflicts sur une unité en conflit. Retourne false si plus aucun conflit. */
 function repairStep(movable) {
