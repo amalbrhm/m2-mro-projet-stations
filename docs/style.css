@@ -212,3 +212,14 @@ footer { text-align: center; color: var(--muted); padding: 50px 20px 70px; borde
 .hero-stats b { font-size: 1.7rem; font-weight: 800; background: linear-gradient(90deg, var(--e), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-stats span { font-size: .8rem; color: var(--muted); line-height: 1.35; }
 @media (max-width: 760px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.brand img { filter: drop-shadow(0 6px 18px #7c8cff55); }
+.brand span { font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
+.brand b { margin-left: 4px; background: linear-gradient(90deg, var(--e), var(--accent), var(--link)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topnav { align-items: center; }
+.nav-logo { display: inline-flex; }
+.nav-logo img { display: block; }
+.topnav .portfolio { color: #fff; background: linear-gradient(135deg, var(--accent), #5a6bff); padding: 4px 14px; border-radius: 999px; }
+.topnav .portfolio:hover { color: #fff; filter: brightness(1.1); }
+.foot-logo { opacity: .9; }

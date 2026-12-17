@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attribution de fréquences radio · Programmation par contraintes</title>
 <meta name="description" content="Projet de Master IAAA : attribuer des fréquences radio sans interférence avec la programmation par contraintes (PyCSP3, ACE, Choco, toulbar2).">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +13,7 @@
 <header class="hero">
   <canvas id="waves" aria-hidden="true"></canvas>
   <div class="hero-content">
+    <div class="brand"><img src="logo.svg" alt="" width="56" height="56"><span>Fréquences<b>CSP</b></span></div>
     <p class="kicker">Master IAAA · Aix-Marseille Université · Programmation par contraintes</p>
     <h1>Attribuer des fréquences radio<br><span class="accent">sans interférence</span></h1>
     <p class="lead">Des centaines de stations doivent partager un spectre limité. Chacune émet et reçoit sur deux fréquences, ses voisines la brouillent si elles sont trop proches, et chaque région dispose d'un nombre limité de canaux. Ce projet modélise ce casse-tête comme un problème de contraintes et le fait résoudre par des solveurs.</p>
@@ -24,17 +26,20 @@
     <div class="hero-actions">
       <a class="btn primary" href="#labo">Tester la solution</a>
       <a class="btn ghost" href="#probleme">Comprendre le problème</a>
+      <a class="btn ghost" href="https://amalbrhm.github.io/">Voir mon portfolio ↗</a>
     </div>
   </div>
 </header>
 
 <nav class="topnav" id="topnav">
+  <a href="#" class="nav-logo" aria-label="Haut de page"><img src="logo.svg" alt="" width="28" height="28"></a>
   <a href="#probleme">Problématique</a>
   <a href="#but">But</a>
   <a href="#modele">Modèle</a>
   <a href="#labo">Laboratoire</a>
   <a href="#resultats">Résultats</a>
   <a href="https://github.com/amalbrhm/m2-mro-projet-stations" class="gh">Code source</a>
+  <a href="https://amalbrhm.github.io/" class="portfolio">Mon portfolio ↗</a>
 </nav>
 
 <main>
@@ -247,7 +252,8 @@
 
 <footer>
   <p>Projet réalisé dans le module Modélisation &amp; Programmation par Contraintes, Master IAAA, Aix-Marseille Université.</p>
-  <p><a href="https://github.com/amalbrhm/m2-mro-projet-stations">Code source sur GitHub</a></p>
+  <p><img src="logo.svg" alt="" width="36" height="36" class="foot-logo"></p>
+  <p><a href="https://github.com/amalbrhm/m2-mro-projet-stations">Code source sur GitHub</a> · <a href="https://amalbrhm.github.io/">Mon portfolio</a></p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

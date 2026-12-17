@@ -1,6 +1,8 @@
+<img src="docs/logo.svg" alt="Logo" width="72" align="right">
+
 # Attribution de fréquences radio par programmation par contraintes
 
-Projet du module **Modélisation & Programmation par Contraintes** du Master IAAA (Aix-Marseille Université).
+Par [Amy](https://amalbrhm.github.io/) · projet du module **Modélisation & Programmation par Contraintes** du Master IAAA (Aix-Marseille Université).
 
 On attribue des fréquences d'émission et de réception à un réseau de stations radio (instances de type **CELAR**) en respectant des contraintes d'écart, d'interférence, de liaison et de capacité régionale. Le problème est traité de deux façons :
 
