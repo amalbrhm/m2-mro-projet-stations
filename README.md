@@ -7,6 +7,20 @@ On attribue des fréquences d'émission et de réception à un réseau de statio
 - **COP** (problème d'optimisation sous contraintes) : modèle **PyCSP3**, export **XCSP3**, résolution et comparaison des solveurs **Choco** et **ACE** sur trois fonctions objectives.
 - **WCSP** (CSP valué) : génération de fichiers `.wcsp` avec des coûts sur les contraintes, résolution avec **toulbar2**.
 
+### Gains et résultats en bref
+
+Moyennes sur 20 instances de 50 à 500 stations, solutions optimales prouvées par ACE :
+
+| | Spectre disponible | Solution optimale | Gain |
+|---|---|---|---|
+| **FO1** : fréquences distinctes | 52 fréquences | **6,9** fréquences | **−87 %** |
+| **FO2** : fréquence maximale | jusqu'à 728 | **353** | **−52 %**, le haut du spectre est libéré |
+| **FO3** : largeur de bande | 714 | **339** | **−53 %** |
+
+- **ACE prouve l'optimum sur 60 résolutions sur 60**, contre 37 sur 60 pour Choco (limite de 10 min).
+- ACE est **5× plus rapide** que Choco pour FO1, **34×** pour FO3 et **114×** pour FO2 (1,5 s contre 167 s en moyenne).
+- Toutes les contraintes sont respectées : les solutions sont vérifiées une à une (`demo.py` et interface web).
+
 ---
 
 ## Démo rapide
